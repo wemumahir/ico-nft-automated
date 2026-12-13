@@ -1,0 +1,37 @@
+{
+  "node-1-level-1": {
+    "image": "node-1-level-1.jpg",
+    "image_cid": "bafkreifspbjhoahz652ncobkwoe5zd2wraq6xnnwp3forattrtfpcilcby",
+    "metadata": "node-1-level-1.json",
+    "metadata_cid": "bafkreibbrknaddzyradj2emic3yi3vljw5vfjafws3ysga772zt3j25sve",
+    "token_uri": "ipfs://bafkreibbrknaddzyradj2emic3yi3vljw5vfjafws3ysga772zt3j25sve"
+  },
+  "node-1-level-2": {
+    "image": "node-1-level-2.jpg",
+    "image_cid": "bafkreiexkcykaaen64kb4dq34mias4hzhkbxyogirjjxch65wj4uqaaoee",
+    "metadata": "node-1-level-2.json",
+    "metadata_cid": "bafkreic6zx25tk4wtvwyievabo5c2psvwreyziy67a7v4pnmllvadbrh3y",
+    "token_uri": "ipfs://bafkreic6zx25tk4wtvwyievabo5c2psvwreyziy67a7v4pnmllvadbrh3y"
+  },
+  "node-3-level-1": {
+    "image": "node-3-level-1.jpg",
+    "image_cid": "bafkreid3g4inulg7asjliyuiz5pbnppvfhycsw4ehdokw3wmfgxzmye4xm",
+    "metadata": "node-3-level-1.json",
+    "metadata_cid": "bafkreibcuikdjtyv7ojkipja7ph5rmydael5d2jwxhj2xw4xb4lkmjwwy4",
+    "token_uri": "ipfs://bafkreibcuikdjtyv7ojkipja7ph5rmydael5d2jwxhj2xw4xb4lkmjwwy4"
+  },
+  "node-4-level-1": {
+    "image": "node-4-level-1.jpg",
+    "image_cid": "bafkreia6pb4n5w2qzl2gpdw52uqfcnkvem67sothvypr5eaczxueot7pgi",
+    "metadata": "node-4-level-1.json",
+    "metadata_cid": "bafkreih66m22d6witual7m5au3bgb2zginez6virgw3dlv7tvjxftwiznq",
+    "token_uri": "ipfs://bafkreih66m22d6witual7m5au3bgb2zginez6virgw3dlv7tvjxftwiznq"
+  },
+  "node-2-level-1": {
+    "image": "node-2-level-1.jpg",
+    "image_cid": "bafkreihvjirzvmpamyjd5i6346wt4e7dddwb6pyudgazozvkxalrknerr4",
+    "metadata": "node-2-level-1.json",
+    "metadata_cid": "bafkreify2rhfrjtoznxtmp6d3ediu27glr3bf33ujoqmfb7y472logriau",
+    "token_uri": "ipfs://bafkreify2rhfrjtoznxtmp6d3ediu27glr3bf33ujoqmfb7y472logriau"
+  }
+}

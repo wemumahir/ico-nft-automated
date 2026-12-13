@@ -1,0 +1,95 @@
+name: ICO & NFT CI/CD (Polygon Amoy)
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy_target:
+        description: "Contracts to deploy to Polygon Amoy (requires secrets)"
+        required: true
+        default: "ico-only"
+        type: choice
+        options:
+          - ico-only
+          - nft-and-token
+
+jobs:
+  compile-and-test:
+    name: Compile Solidity & Run Hardhat Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 2-NFT POLYGON
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: 2-NFT POLYGON/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compile smart contracts
+        run: npm run compile
+
+      - name: Run full Hardhat test suite (PortunusCoin, SentientNodes, PortunusICO)
+        run: npm test
+
+  deploy-amoy:
+    name: Deploy to Polygon Amoy Testnet
+    needs: compile-and-test
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: polygon-amoy
+    defaults:
+      run:
+        working-directory: 2-NFT POLYGON
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: 2-NFT POLYGON/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compile contracts
+        run: npm run compile
+
+      - name: Preflight balance check & deploy to Polygon Amoy (80002)
+        env:
+          AMOY_RPC_URL: ${{ secrets.AMOY_RPC_URL }}
+          DEPLOYER_PRIVATE_KEY: ${{ secrets.DEPLOYER_PRIVATE_KEY }}
+          ORACLE_ADDRESS: ${{ secrets.ORACLE_ADDRESS }}
+        run: |
+          if [ -z "$AMOY_RPC_URL" ] || [ -z "$DEPLOYER_PRIVATE_KEY" ]; then
+            echo "::error::Missing AMOY_RPC_URL or DEPLOYER_PRIVATE_KEY secret."
+            exit 1
+          fi
+          npm run preflight:amoy
+          if [ "${{ inputs.deploy_target }}" = "ico-only" ]; then
+            npx hardhat run scripts/deploy-ico-amoy.js --network amoy
+          else
+            npm run deploy:amoy
+            npm run check:amoy
+          fi
+
+      - name: Upload Polygon Amoy deployment record
+        uses: actions/upload-artifact@v4
+        with:
+          name: polygon-amoy-deployments
+          path: 2-NFT POLYGON/deployments/*.json

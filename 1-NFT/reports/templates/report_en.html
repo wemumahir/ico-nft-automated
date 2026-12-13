@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>{{cfg.title}}</title>
+<link rel="stylesheet" href="../templates/fonts.css">
+<link rel="stylesheet" href="../templates/report.css">
+</head>
+<body>
+
+<!--COVER-->
+<section class="cover">
+  <div class="inst"><b>{{cfg.university}}</b><br>{{cfg.faculty}}<br>{{cfg.program}}</div>
+  <div class="kicker">Project report · Module “{{cfg.module}}”</div>
+  <h1>PortunusCOIN × SentientNodes</h1>
+  <div class="sub">AI-generated university reward NFTs on Ethereum:<br>an ERC-20 reward token, an ERC-721 badge collection, IPFS metadata and a Stable Diffusion pipeline, built and tested with Ganache and Remix Desktop.</div>
+  <div class="nfts">
+    <img src="../../ai-pipeline/output/images/node-1-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-2-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-3-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-4-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-1-level-2.jpg" alt="">
+  </div>
+  <div class="tags"><span>Solidity 0.8.34</span><span>OpenZeppelin 5.4.0</span><span>ERC-20 · ERC-721 · ERC-4906</span><span>IPFS CIDv1</span><span>Stable Diffusion Turbo</span><span>Ganache 2.7.1</span><span>Remix Desktop 1.3.0</span></div>
+  <div class="meta">
+    <span class="k">Prepared by</span><span class="v">{{cfg.student_name}}</span>
+    <span class="k">Supervised by</span><span class="v">{{cfg.supervisor}}</span>
+    <span class="k">Module</span><span class="v">{{cfg.module}}</span>
+    <span class="k">Academic year</span><span class="v">{{cfg.academic_year}}</span>
+    <span class="k">Date</span><span class="v">{{cfg.date}}</span>
+  </div>
+</section>
+<!--/COVER-->
+
+<h2 id="abstract" class="no-toc">Abstract</h2>
+<div class="abstract">
+<p>This project builds a complete, working prototype of a <b>university reward system</b> that combines blockchain technology with generative artificial intelligence. Students earn a fixed-supply ERC-20 token, <b>PortunusCOIN (PTC)</b>, from a rate-limited faucet or as merit rewards granted by the university, and spend it to mint <b>SentientNodes (SNODE)</b>, ERC-721 badges whose artwork is produced by an AI image model. The artwork and its ERC-721 metadata are content-addressed with IPFS identifiers (CIDs); only the resulting <code>ipfs://</code> URI is stored on-chain, which cryptographically binds each token to the exact AI output, including the model, prompt and random seed that produced it.</p>
+<p>The two smart contracts were written in Solidity on top of OpenZeppelin 5.4.0 and deployed to a local Ethereum blockchain (<b>Ganache 2.7.1</b>, Merge hardfork) from <b>Remix Desktop 1.3.0</b>. The AI pipeline runs <b>Stable Diffusion Turbo</b> locally on a CPU and turns NFT traits into a prompt, an image, IPFS CIDs and metadata; a dynamic-NFT mechanism lets an authorised “AI oracle” evolve a badge when its owner earns new achievements (ERC-4906). Every step was executed for real and is documented with 34 screenshots. The contracts pass <b>32/32 automated tests</b> and <b>9/9 security checks</b> run against the live Ganache deployment, including a reentrancy attack that is correctly blocked. The report closes with an analysis of security, tokenomics and the synergy between AI and blockchain, and with the limitations that a production deployment would have to address.</p>
+<p class="keywords"><b>Keywords:</b> blockchain, Ethereum, smart contracts, ERC-20, ERC-721, ERC-4906, NFT, IPFS, content addressing, generative AI, diffusion models, Stable Diffusion Turbo, Ganache, Remix, reproducibility.</p>
+</div>
+
+<h2 id="toc" class="no-toc">Table of Contents</h2>
+<!--TOC-->
+
+<h2 id="lof" class="no-toc">List of Figures</h2>
+<!--LOF-->
+
+<!-- ===================================================================== 1 -->
+<h2 id="ch1"><span class="num">1</span> Introduction</h2>
+<h3 id="s1-1"><span class="num">1.1</span> Context and motivation</h3>
+<p>Universities reward students in many ways (grades, certificates, prizes, badges), but these rewards are usually locked inside a single institution’s database: they cannot be verified independently, transferred, or combined into a portable record of achievement. Public blockchains offer an alternative: a shared ledger on which ownership and transfers are enforced by code rather than by an administrator, and on which every action leaves a permanent, auditable trace.</p>
+<p>At the same time, generative AI makes it possible to produce a <i>unique</i> visual artefact for every achievement. The combination is attractive but raises a classic question: how can an image that is far too large to be stored on a blockchain still be bound, in a verifiable way, to the token that represents it? This project answers that question with content addressing (IPFS) and records the AI provenance of each image inside the token metadata.</p>
+
+<h3 id="s1-2"><span class="num">1.2</span> Objectives</h3>
+<ol>
+  <li>Design a <b>fixed-supply reward currency</b> (ERC-20) with a public faucet for testing and an owner-only, on-chain-justified reward function.</li>
+  <li>Design an <b>NFT badge collection</b> (ERC-721) whose minting must be paid in that currency and whose metadata lives on IPFS.</li>
+  <li>Build an <b>AI pipeline</b> that turns badge traits into artwork and standard-compliant metadata, with reproducible, auditable provenance.</li>
+  <li>Support <b>dynamic NFTs</b>: let a designated AI oracle evolve a badge without giving it any power over funds.</li>
+  <li>Deploy and test everything locally with <b>Ganache</b> and <b>Remix Desktop</b>, document each step with screenshots, and verify the security properties with automated tests.</li>
+</ol>
+
+<h3 id="s1-3"><span class="num">1.3</span> Deliverables and project structure</h3>
+<table class="data">
+<thead><tr><th>Folder / file</th><th>Content</th></tr></thead>
+<tbody>
+<tr><td><code>contracts/PortunusCoin.sol</code></td><td>ERC-20 reward token (PTC): fixed supply, faucet, merit rewards.</td></tr>
+<tr><td><code>contracts/SentientNodes.sol</code></td><td>ERC-721 badge collection (SNODE): paid minting, IPFS URIs, AI-oracle evolution.</td></tr>
+<tr><td><code>contracts/test/ReentrantMinter.sol</code></td><td>Test-only attacker contract used to prove the reentrancy protection.</td></tr>
+<tr><td><code>ai-pipeline/generate_nft.py</code></td><td>Traits → prompt → Stable Diffusion Turbo image → IPFS CID → metadata JSON → tokenURI.</td></tr>
+<tr><td><code>ai-pipeline/output/</code></td><td>The five generated images, their metadata files and <code>manifest.json</code> (all CIDs).</td></tr>
+<tr><td><code>tests/</code></td><td>Automated test suite (32 checks), live security checks (9), Ganache transaction summary.</td></tr>
+<tr><td><code>screenshots/</code></td><td>The 34 screenshots reproduced in this report.</td></tr>
+<tr><td><code>reports/</code></td><td>This report (English and Arabic) and the script that builds it.</td></tr>
+</tbody></table>
+
+<h3 id="s1-4"><span class="num">1.4</span> Methodology</h3>
+<p>The work follows a <b>local-first</b> approach. A personal blockchain (Ganache) gives instant blocks, ten pre-funded accounts and full visibility of every block and transaction, at zero cost and without depending on a public faucet. Remix Desktop provides the compiler, the deployment interface and an integrated terminal in a single application. Once the system behaves correctly locally, the very same contracts can be deployed to a public testnet such as Sepolia (see Chapter 12). Each design decision was validated by running it, and every claim in this report is backed by a screenshot, a transaction on the local chain or an automated test.</p>
+
+<!-- ===================================================================== 2 -->
+<h2 id="ch2"><span class="num">2</span> Background</h2>
+<h3 id="s2-1"><span class="num">2.1</span> Blockchain and Ethereum</h3>
+<p>A blockchain is an append-only ledger replicated across many nodes. Transactions are grouped into blocks; each block contains the hash of the previous one, so altering history would require recomputing every following block and convincing the rest of the network. Ethereum extends this idea with a general-purpose virtual machine: an account can hold <i>code</i> (a smart contract) and <i>storage</i>, and any transaction sent to it executes that code deterministically on every node. Each operation consumes <b>gas</b>, which is paid in ether (ETH) and protects the network against unbounded computation. Accounts are identified by 20-byte addresses derived from public keys; a transaction is valid only if it is signed by the private key of its sender.</p>
+
+<h3 id="s2-2"><span class="num">2.2</span> Smart contracts, the EVM and hardforks</h3>
+<p>Smart contracts are written in a high-level language such as Solidity and compiled to EVM bytecode. The instruction set of the EVM evolves through network upgrades (<i>hardforks</i>): Shanghai added <code>PUSH0</code> (EIP-3855) and Cancun added <code>MCOPY</code> (EIP-5656) and transient storage <code>TLOAD</code>/<code>TSTORE</code> (EIP-1153). A compiler targeting a recent EVM version may emit opcodes that an older chain does not understand. This matters directly for this project: Ganache 2.7.1 implements the <b>Merge</b> hardfork, so the contracts must be compiled for the matching EVM version, <b>paris</b>, and must use a library version that does not rely on Cancun opcodes (Section 4.1).</p>
+
+<h3 id="s2-3"><span class="num">2.3</span> Token standards: ERC-20, ERC-721 and ERC-4906</h3>
+<p><b>ERC-20</b> defines fungible tokens: balances (<code>balanceOf</code>), transfers (<code>transfer</code>) and delegated spending through an allowance (<code>approve</code> + <code>transferFrom</code>). The allowance mechanism is what lets a second contract collect a payment on behalf of a user, with the user’s explicit consent. <b>ERC-721</b> defines non-fungible tokens: every token has a unique identifier, a single owner (<code>ownerOf</code>) and a <code>tokenURI</code> pointing to a JSON metadata document (name, description, image, attributes). <b>ERC-4906</b> adds a <code>MetadataUpdate</code> event so that wallets and marketplaces know when a token’s metadata has changed, which is the basis of <i>dynamic NFTs</i>.</p>
+
+<h3 id="s2-4"><span class="num">2.4</span> IPFS and content addressing</h3>
+<p>The InterPlanetary File System (IPFS) identifies data by <i>what it is</i> rather than <i>where it is</i>. A file’s <b>CID</b> (Content IDentifier) is derived from a cryptographic hash of its bytes. A CIDv1 is the concatenation of a version number, a codec identifier and a <i>multihash</i> (hash function code, digest length, digest), encoded in base32. For a file of at most 256 KiB, IPFS stores it as a single <i>raw</i> block, so its CIDv1 is simply <code>0x01 0x55 0x12 0x20 ‖ SHA-256(file)</code> in base32 (prefix <code>bafkrei…</code>). Changing a single byte of the file changes the CID; a URI of the form <code>ipfs://&lt;CID&gt;</code> is therefore a commitment to exact content, unlike an <code>https://</code> link whose target can be silently replaced.</p>
+
+<h3 id="s2-5"><span class="num">2.5</span> Generative AI: diffusion models and SD-Turbo</h3>
+<p>Diffusion models generate images by learning to reverse a gradual noising process: starting from random noise, a neural network repeatedly predicts and removes noise, guided by a text embedding of the prompt. <i>Latent</i> diffusion (Stable Diffusion) performs this process in a compressed latent space produced by a variational auto-encoder, which makes it practical on ordinary hardware. Standard samplers need 20–50 denoising steps. <b>Stable Diffusion Turbo</b> (SD-Turbo) is distilled with <i>Adversarial Diffusion Distillation</i> so that it produces usable 512×512 images in only 1–4 steps without classifier-free guidance. That is what makes it possible to run the whole pipeline on a laptop CPU in under a minute and a half per image. The text encoder (CLIP) reads at most 77 tokens, so prompts must be kept short enough not to be silently truncated.</p>
+
+<!-- ===================================================================== 3 -->
+<h2 id="ch3"><span class="num">3</span> System Architecture</h2>
+<h3 id="s3-1"><span class="num">3.1</span> Overview</h3>
+<p>The system has four parts: the <b>users</b> (students, the university administrator and the AI oracle, all represented by Ethereum accounts), the <b>AI pipeline</b> that produces artwork and metadata off-chain, <b>IPFS</b> which stores those files by content, and the <b>blockchain</b> which holds balances, ownership and the rules. Figure {{fig:f-arch}} shows how they interact.</p>
+
+<figure id="f-arch">
+<svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, Arial" font-size="11">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker>
+  </defs>
+  <rect x="20" y="20" width="185" height="78" rx="10" fill="#ecfeff" stroke="#0e7490" stroke-width="1.5"/>
+  <text x="112" y="47" text-anchor="middle" font-weight="700" fill="#0f172a">Students &amp; Admin</text>
+  <text x="112" y="65" text-anchor="middle" fill="#334155">Ethereum accounts</text>
+  <text x="112" y="81" text-anchor="middle" fill="#334155">Remix Desktop / wallet</text>
+  <rect x="248" y="20" width="185" height="78" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="340" y="47" text-anchor="middle" font-weight="700" fill="#0f172a">AI pipeline (off-chain)</text>
+  <text x="340" y="65" text-anchor="middle" fill="#334155">traits → prompt → SD-Turbo</text>
+  <text x="340" y="81" text-anchor="middle" fill="#334155">CID + ERC-721 metadata</text>
+  <rect x="476" y="20" width="185" height="78" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="568" y="47" text-anchor="middle" font-weight="700" fill="#0f172a">IPFS</text>
+  <text x="568" y="65" text-anchor="middle" fill="#334155">node-N.jpg → bafkrei…</text>
+  <text x="568" y="81" text-anchor="middle" fill="#334155">node-N.json → bafkrei…</text>
+  <rect x="20" y="170" width="641" height="160" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="104" y="190" font-weight="700" fill="#0f172a">Ethereum (local: Ganache 2.7.1, chain id 1337, Merge hardfork)</text>
+  <rect x="40" y="210" width="255" height="100" rx="10" fill="#fff" stroke="#0e7490" stroke-width="1.5"/>
+  <text x="167" y="236" text-anchor="middle" font-weight="700" fill="#0e7490">PortunusCoin (ERC-20)</text>
+  <text x="167" y="256" text-anchor="middle" fill="#334155">fixed supply 1,000,000 PTC</text>
+  <text x="167" y="273" text-anchor="middle" fill="#334155">claimFaucet() · rewardStudent()</text>
+  <text x="167" y="290" text-anchor="middle" fill="#334155">approve / transferFrom</text>
+  <rect x="386" y="210" width="255" height="100" rx="10" fill="#fff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="513" y="236" text-anchor="middle" font-weight="700" fill="#6d28d9">SentientNodes (ERC-721)</text>
+  <text x="513" y="256" text-anchor="middle" fill="#334155">mint(ipfs://CID) for 50 PTC</text>
+  <text x="513" y="273" text-anchor="middle" fill="#334155">tokenURI(id) · max 1,000</text>
+  <text x="513" y="290" text-anchor="middle" fill="#334155">evolveNode() → ERC-4906</text>
+  <line x1="386" y1="262" x2="297" y2="262" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="341" y="254" text-anchor="middle" font-size="9.5" fill="#334155">transferFrom</text>
+  <text x="341" y="276" text-anchor="middle" font-size="9.5" fill="#334155">50 PTC</text>
+  <line x1="205" y1="48" x2="246" y2="48" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="433" y1="48" x2="474" y2="48" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="248" y1="78" x2="207" y2="78" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="90" y1="98" x2="90" y2="208" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="170" y1="98" x2="450" y2="208" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="600" y1="210" x2="600" y2="100" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ah)"/>
+  <rect x="386" y="355" width="255" height="48" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="513" y="376" text-anchor="middle" font-weight="700" fill="#0f172a">AI Oracle account</text>
+  <text x="513" y="393" text-anchor="middle" fill="#334155">regenerates art, then evolves token</text>
+  <line x1="513" y1="355" x2="513" y2="312" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#ahp)"/>
+  <path d="M386,378 C300,378 300,110 330,100" fill="none" stroke="#6d28d9" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ahp)"/>
+  <g font-size="9" font-weight="700" fill="#fff">
+    <circle cx="226" cy="36" r="8" fill="#0e7490"/><text x="226" y="39" text-anchor="middle">1</text>
+    <circle cx="454" cy="36" r="8" fill="#0e7490"/><text x="454" y="39" text-anchor="middle">2</text>
+    <circle cx="226" cy="90" r="8" fill="#0e7490"/><text x="226" y="93" text-anchor="middle">3</text>
+    <circle cx="76" cy="150" r="8" fill="#0e7490"/><text x="76" y="153" text-anchor="middle">4</text>
+    <circle cx="300" cy="150" r="8" fill="#0e7490"/><text x="300" y="153" text-anchor="middle">5</text>
+    <circle cx="614" cy="150" r="8" fill="#b45309"/><text x="614" y="153" text-anchor="middle">6</text>
+    <circle cx="527" cy="333" r="8" fill="#6d28d9"/><text x="527" y="336" text-anchor="middle">7</text>
+  </g>
+  <g font-size="9.5" fill="#0f172a">
+    <text x="104" y="135">approve · claimFaucet</text>
+    <text x="316" y="141">mint(ipfs://CID)</text>
+    <text x="606" y="128" text-anchor="end">tokenURI resolves</text>
+    <text x="606" y="140" text-anchor="end">to IPFS content</text>
+    <text x="541" y="340">evolveNode(id, URI)</text>
+  </g>
+</svg>
+<figcaption>System architecture. Numbers follow the data flow of Section 3.3; dashed lines are off-chain reads.</figcaption>
+</figure>
+
+<h3 id="s3-2"><span class="num">3.2</span> Components</h3>
+<table class="data">
+<thead><tr><th>Component</th><th>Technology</th><th>Responsibility</th><th>Why it lives there</th></tr></thead>
+<tbody>
+<tr><td>PortunusCoin</td><td>Solidity, ERC-20</td><td>Balances, faucet, rewards, payments</td><td>Value transfer must be trustless and auditable.</td></tr>
+<tr><td>SentientNodes</td><td>Solidity, ERC-721 + ERC-4906</td><td>Ownership, minting rules, metadata pointer</td><td>Ownership and scarcity must be enforced by consensus.</td></tr>
+<tr><td>AI pipeline</td><td>Python, diffusers, SD-Turbo</td><td>Artwork, metadata, CIDs</td><td>Heavy computation and models cannot run on-chain.</td></tr>
+<tr><td>IPFS</td><td>CIDv1 (raw, SHA-256)</td><td>Storage of images and JSON</td><td>On-chain storage costs ~20,000 gas per 32 bytes; a 150 KB image would need ~94 M gas, 14× Ganache’s block limit.</td></tr>
+<tr><td>Ganache</td><td>Ganache UI 2.7.1 (core 7.7.3)</td><td>Local Ethereum network</td><td>Free, instant, fully observable development chain.</td></tr>
+<tr><td>Remix Desktop</td><td>Remix IDE 2.5.1 in Electron</td><td>Compile, deploy, interact, terminal</td><td>Single tool for the whole contract life-cycle.</td></tr>
+</tbody></table>
+
+<h3 id="s3-3"><span class="num">3.3</span> End-to-end data flow</h3>
+<ol class="steps">
+  <li><b>Traits.</b> An achievement (e.g. “Blockchain Pioneer”) is translated into badge traits: node class, core colour, evolution level.</li>
+  <li><b>Generation and pinning.</b> The AI pipeline builds a prompt from the traits, renders the artwork with SD-Turbo, computes the image CID, writes the ERC-721 metadata JSON (with an <code>ai_provenance</code> block) and computes its CID. Both files are then pinned on IPFS.</li>
+  <li><b>tokenURI.</b> The pipeline returns <code>ipfs://&lt;metadata CID&gt;</code>.</li>
+  <li><b>Payment approval.</b> The student owns PTC (faucet or reward) and calls <code>approve(SentientNodes, 50 PTC)</code> on PortunusCoin.</li>
+  <li><b>Mint.</b> The student calls <code>mint(uri)</code>. SentientNodes validates the URI, pulls 50 PTC to the treasury with <code>transferFrom</code>, mints the next token ID and stores the URI.</li>
+  <li><b>Display.</b> Any wallet calls <code>tokenURI(id)</code>, resolves the IPFS URI, reads the JSON and loads the image.</li>
+  <li><b>Evolution.</b> When the student earns a new achievement, the AI oracle regenerates level-2 artwork and calls <code>evolveNode(id, newURI)</code>; the contract emits ERC-4906 <code>MetadataUpdate</code>.</li>
+</ol>
+
+<h3 id="s3-4"><span class="num">3.4</span> Trust model and the oracle problem</h3>
+<p>A smart contract cannot observe the outside world: it cannot check that an image was really produced by an AI model, nor that a student really obtained a grade. Any component that brings such information on-chain is an <b>oracle</b> and must be trusted. The design therefore keeps the oracle’s power deliberately small. The <code>aiOracle</code> account can only change the metadata pointer of <i>existing</i> tokens, through <code>evolveNode</code>; it cannot mint, move tokens, move PTC, or change prices. Rewards in PTC are restricted to the contract owner (the university) and every reward carries a public reason in its event log. Section 12 discusses how signatures, trusted execution environments or zero-knowledge proofs of inference could reduce this trust further.</p>
+
+<!-- ===================================================================== 4 -->
+<h2 id="ch4"><span class="num">4</span> Smart Contract Design</h2>
+<h3 id="s4-1"><span class="num">4.1</span> Engineering choices</h3>
+<table class="data">
+<thead><tr><th>Choice</th><th>Value</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td>Library</td><td>OpenZeppelin Contracts <b>5.4.0</b>, imports pinned (<code>@openzeppelin/contracts@5.4.0/…</code>)</td><td>Audited, industry-standard implementations; pinning guarantees reproducible builds in Remix.</td></tr>
+<tr><td>Library version</td><td>5.4.0, not 5.6.x</td><td>OpenZeppelin ≥ 5.5 uses <code>MCOPY</code>/<code>TLOAD</code> (Cancun). We verified that 5.0.2–5.4.0 compile for <code>paris</code> while 5.5.0 and 5.6.1 do not.</td></tr>
+<tr><td>Compiler / EVM</td><td>solc 0.8.34, EVM <b>paris</b>, optimizer 200 runs</td><td>Ganache 2.7.1 runs the Merge hardfork (no <code>PUSH0</code>, <code>MCOPY</code>, <code>TSTORE</code>).</td></tr>
+<tr><td>Reentrancy guard</td><td><code>ReentrancyGuard</code> (storage-based)</td><td>The transient-storage variant needs Cancun.</td></tr>
+<tr><td>Errors</td><td>Custom errors (<code>FaucetCooldownActive</code>, …)</td><td>Cheaper than revert strings, decodable with arguments.</td></tr>
+</tbody></table>
+
+<h3 id="s4-2"><span class="num">4.2</span> PortunusCoin (ERC-20)</h3>
+<p>PortunusCoin mints its entire supply once, in the constructor: 500,000 PTC to the deployer (the university treasury) and 500,000 PTC to the contract itself, which acts as the faucet and reward reserve. There is <b>no public mint function</b>, so the supply can never increase. The faucet and rewards only <i>transfer</i> tokens out of the reserve.</p>
+<table class="data">
+<thead><tr><th>Function</th><th>Caller</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>claimFaucet()</code></td><td>anyone</td><td>Sends <code>faucetAmount</code> (100 PTC) from the reserve; one claim per address per <code>faucetCooldown</code> (24 h).</td></tr>
+<tr><td><code>rewardStudent(student, amount, reason)</code></td><td>owner</td><td>Pays a student from the reserve and emits <code>StudentRewarded</code> with a textual reason.</td></tr>
+<tr><td><code>setFaucetSettings(amount, cooldown)</code></td><td>owner</td><td>Tunes the faucet without touching the supply.</td></tr>
+<tr><td><code>faucetReserve()</code>, <code>nextClaimTime(a)</code></td><td>view</td><td>Remaining reserve; next allowed claim time.</td></tr>
+<tr><td>ERC-20 standard</td><td>anyone</td><td><code>transfer</code>, <code>approve</code>, <code>transferFrom</code>, <code>balanceOf</code>, <code>allowance</code>, …</td></tr>
+</tbody></table>
+<p>The faucet follows the <i>checks-effects-interactions</i> pattern: it checks the cooldown and the reserve, records the claim time, and only then moves the tokens:</p>
+<!--EXCERPT contracts/PortunusCoin.sol solidity | function claimFaucet()-->
+
+<h3 id="s4-3"><span class="num">4.3</span> SentientNodes (ERC-721)</h3>
+<p>SentientNodes inherits <code>ERC721</code>, <code>ERC721URIStorage</code> (per-token URIs and ERC-4906 events), <code>Ownable</code> and <code>ReentrancyGuard</code>. The payment token is <code>immutable</code>; the collection is capped at <code>MAX_SUPPLY = 1,000</code>; token IDs start at 1.</p>
+<table class="data">
+<thead><tr><th>Function</th><th>Caller</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>mint(metadataURI)</code></td><td>anyone (after <code>approve</code>)</td><td>Checks supply and <code>ipfs://</code> prefix, pulls <code>mintPrice</code> PTC to the treasury, mints the next ID, stores the URI, emits <code>NodeMinted</code>.</td></tr>
+<tr><td><code>evolveNode(id, newURI)</code></td><td>owner or <code>aiOracle</code></td><td>Replaces the metadata URI of an existing token; emits <code>MetadataUpdate</code> + <code>NodeEvolved</code>.</td></tr>
+<tr><td><code>setMintPrice</code>, <code>setTreasury</code>, <code>setAIOracle</code></td><td>owner</td><td>Administration.</td></tr>
+<tr><td><code>tokenURI</code>, <code>ownerOf</code>, <code>totalMinted</code></td><td>view</td><td>Read access.</td></tr>
+</tbody></table>
+<p>Figure {{fig:f-seq}} details the mint transaction. Note that the token counter is advanced before any external call, and that the function is <code>nonReentrant</code>, because <code>_safeMint</code> calls back into the receiver if it is a contract.</p>
+
+<figure id="f-seq">
+<svg viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, Arial" font-size="10.5">
+  <defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <g font-weight="700" text-anchor="middle">
+    <rect x="30" y="12" width="130" height="30" rx="6" fill="#ecfeff" stroke="#0e7490"/><text x="95" y="31">Student</text>
+    <rect x="275" y="12" width="130" height="30" rx="6" fill="#ecfeff" stroke="#0e7490"/><text x="340" y="31">PortunusCoin</text>
+    <rect x="520" y="12" width="130" height="30" rx="6" fill="#f5f3ff" stroke="#6d28d9"/><text x="585" y="31">SentientNodes</text>
+  </g>
+  <g stroke="#94a3b8" stroke-dasharray="4 4"><line x1="95" y1="42" x2="95" y2="350"/><line x1="340" y1="42" x2="340" y2="350"/><line x1="585" y1="42" x2="585" y2="350"/></g>
+  <g stroke="#334155" stroke-width="1.4" fill="none">
+    <line x1="95" y1="70" x2="338" y2="70" marker-end="url(#sa)"/>
+    <line x1="95" y1="115" x2="583" y2="115" marker-end="url(#sa)"/>
+    <line x1="585" y1="205" x2="342" y2="205" marker-end="url(#sa)"/>
+    <line x1="585" y1="318" x2="97" y2="318" stroke-dasharray="5 3" marker-end="url(#sa)"/>
+  </g>
+  <text x="105" y="64">1. approve(SentientNodes, 50 PTC) → Approval</text>
+  <text x="105" y="109">2. mint("ipfs://bafkrei…")</text>
+  <rect x="595" y="130" width="80" height="58" rx="5" fill="#fff" stroke="#cbd5e1"/>
+  <text x="600" y="145" font-size="9">checks: supply,</text><text x="600" y="157" font-size="9">ipfs:// prefix</text>
+  <text x="600" y="173" font-size="9">effects: next ID</text><text x="600" y="184" font-size="9">nonReentrant</text>
+  <text x="350" y="199">3. transferFrom(student, treasury, 50 PTC) → Transfer</text>
+  <rect x="595" y="222" width="80" height="80" rx="5" fill="#fff" stroke="#cbd5e1"/>
+  <text x="600" y="238" font-size="9">4. _safeMint</text><text x="600" y="250" font-size="9">→ Transfer</text>
+  <text x="600" y="266" font-size="9">5. _setTokenURI</text><text x="600" y="278" font-size="9">→ MetadataUpdate</text>
+  <text x="600" y="294" font-size="9">6. NodeMinted</text>
+  <text x="105" y="312">returns tokenId (4 events in one atomic transaction)</text>
+</svg>
+<figcaption>Sequence of the paid mint. Steps 2–6 are a single transaction: if any check or the payment fails, nothing is minted.</figcaption>
+</figure>
+
+<!--EXCERPT contracts/SentientNodes.sol solidity | function mint(string calldata metadataURI)-->
+<p>The dynamic-metadata function and the URI validation:</p>
+<!--EXCERPT contracts/SentientNodes.sol solidity | function evolveNode(-->
+<!--EXCERPT contracts/SentientNodes.sol solidity | function _isIpfsURI(-->
+
+<h3 id="s4-4"><span class="num">4.4</span> Events and errors</h3>
+<table class="data">
+<thead><tr><th>Contract</th><th>Events</th><th>Custom errors</th></tr></thead>
+<tbody>
+<tr><td>PortunusCoin</td><td><code>FaucetClaimed</code>, <code>StudentRewarded</code>, <code>FaucetSettingsUpdated</code> (+ ERC-20 <code>Transfer</code>, <code>Approval</code>)</td><td><code>FaucetCooldownActive(nextClaimAt)</code>, <code>InsufficientReserve(available, requested)</code></td></tr>
+<tr><td>SentientNodes</td><td><code>NodeMinted</code>, <code>NodeEvolved</code>, <code>MintPriceUpdated</code>, <code>TreasuryUpdated</code>, <code>AIOracleUpdated</code> (+ <code>Transfer</code>, <code>MetadataUpdate</code>)</td><td><code>MaxSupplyReached</code>, <code>InvalidMetadataURI</code>, <code>ZeroAddress</code>, <code>NotAuthorized</code> (+ OpenZeppelin errors)</td></tr>
+</tbody></table>
+
+<!-- ===================================================================== 5 -->
+<h2 id="ch5"><span class="num">5</span> AI Generation Pipeline</h2>
+<h3 id="s5-1"><span class="num">5.1</span> Pipeline stages</h3>
+<figure id="f-pipe">
+<svg viewBox="0 0 680 150" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, Arial" font-size="10.5">
+  <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <g text-anchor="middle">
+    <rect x="5" y="20" width="98" height="52" rx="8" fill="#ecfeff" stroke="#0e7490"/><text x="54" y="42" font-weight="700">Traits</text><text x="54" y="58" font-size="9">class · colour · level</text>
+    <rect x="118" y="20" width="98" height="52" rx="8" fill="#ecfeff" stroke="#0e7490"/><text x="167" y="42" font-weight="700">Prompt</text><text x="167" y="58" font-size="9">template ≤ 77 tokens</text>
+    <rect x="231" y="20" width="98" height="52" rx="8" fill="#f5f3ff" stroke="#6d28d9"/><text x="280" y="42" font-weight="700">SD-Turbo</text><text x="280" y="58" font-size="9">4 steps · seed</text>
+    <rect x="344" y="20" width="98" height="52" rx="8" fill="#f5f3ff" stroke="#6d28d9"/><text x="393" y="42" font-weight="700">Image</text><text x="393" y="58" font-size="9">512² JPEG ≤ 256 KiB</text>
+    <rect x="457" y="20" width="98" height="52" rx="8" fill="#fffbeb" stroke="#b45309"/><text x="506" y="42" font-weight="700">Image CID</text><text x="506" y="58" font-size="9">CIDv1 raw sha-256</text>
+    <rect x="570" y="20" width="105" height="52" rx="8" fill="#fffbeb" stroke="#b45309"/><text x="622" y="42" font-weight="700">Metadata</text><text x="622" y="58" font-size="9">JSON + provenance</text>
+    <rect x="457" y="96" width="218" height="44" rx="8" fill="#0f172a"/><text x="566" y="123" fill="#fff" font-weight="700">tokenURI = ipfs://&lt;metadata CID&gt;</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.4"><line x1="103" y1="46" x2="116" y2="46" marker-end="url(#pa)"/><line x1="216" y1="46" x2="229" y2="46" marker-end="url(#pa)"/><line x1="329" y1="46" x2="342" y2="46" marker-end="url(#pa)"/><line x1="442" y1="46" x2="455" y2="46" marker-end="url(#pa)"/><line x1="555" y1="46" x2="568" y2="46" marker-end="url(#pa)"/><line x1="622" y1="72" x2="622" y2="94" marker-end="url(#pa)"/></g>
+</svg>
+<figcaption>Stages of <code>ai-pipeline/generate_nft.py</code>. One command produces the image, both CIDs, the metadata and the tokenURI used by <code>mint()</code>.</figcaption>
+</figure>
+
+<h3 id="s5-2"><span class="num">5.2</span> Trait-driven prompt engineering</h3>
+<p>The prompt is not written by hand for each badge. It is produced from a fixed template whose slots are filled from the NFT attributes, so the picture and the on-chain attribute list always agree:</p>
+<pre class="code"><code><span class="ln">futuristic 3D isometric collector's badge of decentralized artificial intelligence,</span><span class="ln">{CLASS_MOTIF}, glowing neural network nodes linked by golden blockchain cubes, {EVOLUTION},</span><span class="ln">dark obsidian background, {CORE_COLOR} and purple rim lighting, Octane render, 8k,</span><span class="ln">Unreal Engine 5 style, centered NFT avatar</span></code></pre>
+<table class="data">
+<thead><tr><th>Trait</th><th>Value → text inserted in the prompt</th></tr></thead>
+<tbody>
+<tr><td>Node Class</td><td>Oracle → “a radiant all-seeing eye at its core” · Sentinel → “a crystalline shield lattice” · Scholar → “holographic books orbiting the core” · Architect → “precise geometric scaffolding”</td></tr>
+<tr><td>Core Color</td><td>Neon Cyan · Solar Gold · Emerald · Crimson</td></tr>
+<tr><td>Evolution Level</td><td>1 → “a sparse network of a few nodes” · 2 → “a dense branching network with brighter energy” · 3 → “a vast radiant constellation of nodes with a halo”</td></tr>
+</tbody></table>
+<p>A first version of the template exceeded the 77-token limit of the CLIP text encoder, and the model silently ignored its last words. The final template was measured with the model’s own tokenizer: the longest combination is <b>73 tokens</b>, so no trait is ever lost.</p>
+
+<h3 id="s5-3"><span class="num">5.3</span> Model and parameters</h3>
+<table class="data kv">
+<tbody>
+<tr><td>Model</td><td><code>stabilityai/sd-turbo</code> (Hugging Face), fp16 weights up-cast to fp32 for CPU inference</td></tr>
+<tr><td>Libraries</td><td>diffusers 0.35.1, transformers 4.57.1, PyTorch 2.14.1 (CPU)</td></tr>
+<tr><td>Sampling</td><td>4 inference steps, guidance scale 0.0 (SD-Turbo is trained without classifier-free guidance), 512 × 512</td></tr>
+<tr><td>Randomness</td><td><code>torch.Generator("cpu").manual_seed(seed)</code>; the seed is stored in the metadata</td></tr>
+<tr><td>Output</td><td>JPEG quality 92, 88–149 KB per image (below the 256 KiB single-block limit of IPFS)</td></tr>
+<tr><td>Speed</td><td>42–65 s per image when the model is already loaded; ≈ 85 s for a full run including model loading (laptop CPU)</td></tr>
+<tr><td>Seed selection</td><td>Three seeds were rendered for each class and the most legible one was kept (curation is part of the creative process; the chosen seed is recorded)</td></tr>
+</tbody></table>
+
+<h3 id="s5-4"><span class="num">5.4</span> Reproducibility</h3>
+<p>Because the generator is seeded and the computation runs on CPU, generation is deterministic. We verified this experimentally: the candidate images produced during seed selection and the final images produced later by the pipeline, in separate processes, are <b>byte-for-byte identical</b>, and therefore have identical CIDs. Anyone holding the model, the prompt and the seed recorded in <code>ai_provenance</code> can regenerate the image and check that it hashes to the CID referenced on-chain. This makes the AI origin of each badge independently auditable.</p>
+
+<h3 id="s5-5"><span class="num">5.5</span> Content addressing and metadata</h3>
+<p>The pipeline computes CIDs itself with the formula of Section 2.4. To make sure that these are exactly the identifiers IPFS assigns, the function was cross-checked against the official IPFS JavaScript importer (<code>ipfs-unixfs-importer</code>, CIDv1, raw leaves), which produced identical CIDs for the same files. Uploading the files to any IPFS pinning service in CIDv1 mode (for example Pinata) therefore yields the CIDs already stored on-chain. The metadata follows the ERC-721 metadata JSON schema used by wallets and marketplaces, with an additional <code>ai_provenance</code> object:</p>
+<!--CODE ai-pipeline/output/metadata/node-1-level-1.json json-->
+
+<h3 id="s5-6"><span class="num">5.6</span> The generated collection</h3>
+<figure id="f-gallery">
+<div class="gallery">
+  <div><img src="../../ai-pipeline/output/images/node-1-level-1.jpg"><div class="cap"><b>#1 Oracle</b> · Neon Cyan · seed 2026<br><span class="cid">{{m.node-1-level-1.image_cid}}</span></div></div>
+  <div><img src="../../ai-pipeline/output/images/node-2-level-1.jpg"><div class="cap"><b>#2 Sentinel</b> · Solar Gold · seed 777<br><span class="cid">{{m.node-2-level-1.image_cid}}</span></div></div>
+  <div><img src="../../ai-pipeline/output/images/node-3-level-1.jpg"><div class="cap"><b>#3 Scholar</b> · Emerald · seed 2026<br><span class="cid">{{m.node-3-level-1.image_cid}}</span></div></div>
+  <div><img src="../../ai-pipeline/output/images/node-4-level-1.jpg"><div class="cap"><b>#4 Architect</b> · Crimson · seed 421337<br><span class="cid">{{m.node-4-level-1.image_cid}}</span></div></div>
+  <div><img src="../../ai-pipeline/output/images/node-1-level-2.jpg"><div class="cap"><b>#1 evolved</b> · level 2 · seed 2026<br><span class="cid">{{m.node-1-level-2.image_cid}}</span></div></div>
+</div>
+<figcaption>The five artworks generated by the pipeline with SD-Turbo, with their seeds and image CIDs. Badges #1 and #2 were minted on Ganache; #1 was later evolved to level 2.</figcaption>
+</figure>
+<table class="data">
+<thead><tr><th>Badge</th><th>Achievement</th><th>tokenURI (metadata CID)</th></tr></thead>
+<tbody>
+<tr><td>#1 Lattice of First Light (level 1)</td><td>Blockchain Pioneer</td><td><code>ipfs://{{m.node-1-level-1.metadata_cid}}</code></td></tr>
+<tr><td>#1 Lattice of First Light (level 2)</td><td>Top Grade – Blockchain Midterm</td><td><code>ipfs://{{m.node-1-level-2.metadata_cid}}</code></td></tr>
+<tr><td>#2 The Golden Bastion</td><td>Smart Contract Security Award</td><td><code>ipfs://{{m.node-2-level-1.metadata_cid}}</code></td></tr>
+<tr><td>#3 The Emerald Codex</td><td>AI Research Excellence</td><td><code>ipfs://{{m.node-3-level-1.metadata_cid}}</code></td></tr>
+<tr><td>#4 The Crimson Blueprint</td><td>DApp Architecture Prize</td><td><code>ipfs://{{m.node-4-level-1.metadata_cid}}</code></td></tr>
+</tbody></table>
+
+<!-- ===================================================================== 6 -->
+<h2 id="ch6"><span class="num">6</span> Development Environment</h2>
+<h3 id="s6-1"><span class="num">6.1</span> Ganache: a personal Ethereum blockchain</h3>
+<p>Ganache UI 2.7.1 was used to create a dedicated, persistent workspace named <b>PortunusCOIN-SentientNodes</b>. Figures {{fig:f-g1}}–{{fig:f-g5}} show its configuration. The important parameters are the RPC endpoint (<code>http://127.0.0.1:7545</code>), the network ID (5777, chain ID 1337), ten accounts funded with 100 test ETH each, a block gas limit of 6,721,975 and the <b>Merge</b> hardfork, which is the newest one this version of Ganache supports.</p>
+<figure id="f-g1"><img src="../../screenshots/01_ganache_workspace.png"><figcaption>Creating the Ganache workspace “PortunusCOIN-SentientNodes”.</figcaption></figure>
+<figure id="f-g2"><img src="../../screenshots/02_ganache_server.png"><figcaption>Server settings: RPC on 127.0.0.1, port 7545, network ID 5777.</figcaption></figure>
+<figure id="f-g3"><img src="../../screenshots/03_ganache_accounts_keys.png"><figcaption>Accounts and keys: 10 accounts with 100 ETH each, generated from an HD mnemonic (test-only, never to be used on a real network).</figcaption></figure>
+<figure id="f-g4"><img src="../../screenshots/04_ganache_chain_hardfork.png"><figcaption>Chain settings: gas limit 6,721,975, gas price 20 gwei, hardfork Merge, which dictates the <code>paris</code> EVM target.</figcaption></figure>
+<figure id="f-g5"><img src="../../screenshots/05_ganache_running_accounts.png"><figcaption>The running blockchain (block 0) with its ten pre-funded accounts.</figcaption></figure>
+
+<h3 id="s6-2"><span class="num">6.2</span> Remix Desktop</h3>
+<p>Remix Desktop 1.3.0 (Remix IDE 2.5.1) opens the project folder directly from disk, so the contracts edited in Remix are the files of the project. It downloads the pinned OpenZeppelin sources into <code>.deps/</code> and writes compilation artefacts into <code>artifacts/</code>. Its integrated terminal (Git Bash) was also used to run the AI pipeline and the security checks, so the whole project is driven from one application.</p>
+
+<h3 id="s6-3"><span class="num">6.3</span> Accounts and roles</h3>
+<p>Four of the ten Ganache accounts were given a role and renamed in Remix (Figure {{fig:f-r5}}):</p>
+<table class="data">
+<thead><tr><th>Role</th><th>Ganache index</th><th>Address</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>University Admin</td><td>0</td><td><code>{{cfg.admin}}</code></td><td>Deploys both contracts, owns them, grants rewards</td></tr>
+<tr><td>Student Alice</td><td>1</td><td><code>{{cfg.alice}}</code></td><td>Claims PTC, mints badge #1</td></tr>
+<tr><td>Student Bob</td><td>2</td><td><code>{{cfg.bob}}</code></td><td>Claims PTC, mints badge #2</td></tr>
+<tr><td>AI Oracle</td><td>3</td><td><code>{{cfg.oracle}}</code></td><td>Evolves badge metadata</td></tr>
+</tbody></table>
+
+<!-- ===================================================================== 7 -->
+<h2 id="ch7"><span class="num">7</span> Implementation Step by Step</h2>
+<p>This chapter replays the complete scenario as it was executed. All addresses, block numbers and gas values are the real ones from the local chain.</p>
+
+<h3 id="s7-1"><span class="num">7.1</span> Opening and compiling the contracts</h3>
+<ol class="steps">
+  <li>In Remix Desktop, open the project folder (<b>Open Folder</b> → <code>NFT</code>). The contracts appear under <code>contracts/</code> (Figure {{fig:f-r1}}).</li>
+  <li>In the <b>Solidity Compiler</b> panel, keep compiler 0.8.34, open <b>Advanced Configurations</b>, set <b>EVM version = paris</b> and enable the optimizer with 200 runs.</li>
+  <li>Compile <code>PortunusCoin.sol</code> and <code>SentientNodes.sol</code>; a green check confirms success (Figures {{fig:f-r2}} and {{fig:f-r3}}).</li>
+</ol>
+<figure id="f-r1"><img src="../../screenshots/06_remix_project_opened.png"><figcaption>The project opened in Remix Desktop: file explorer and <code>PortunusCoin.sol</code>.</figcaption></figure>
+<figure id="f-r2"><img src="../../screenshots/07_remix_compile_portunuscoin.png"><figcaption>Compiler configuration (0.8.34, EVM paris, optimization 200) and successful compilation of PortunusCoin.</figcaption></figure>
+<figure id="f-r3"><img src="../../screenshots/08_remix_compile_sentientnodes.png"><figcaption>Successful compilation of SentientNodes with the same configuration.</figcaption></figure>
+
+<h3 id="s7-2"><span class="num">7.2</span> Connecting Remix to Ganache</h3>
+<p>In <b>Deploy &amp; Run Transactions</b>, the environment is set to <b>Dev → Ganache Provider</b> and the endpoint changed from the default port 8545 to Ganache’s <code>http://127.0.0.1:7545</code> (Figure {{fig:f-r4}}). Remix then lists the ten Ganache accounts with their 100 ETH; the first four were renamed with their roles (Figure {{fig:f-r5}}). The “Verify Contract on Explorers” option was switched off because a local chain has no block explorer.</p>
+<figure id="f-r4"><img src="../../screenshots/09_remix_ganache_provider.png"><figcaption>Selecting the Ganache Provider and its JSON-RPC endpoint (port 7545).</figcaption></figure>
+<figure id="f-r5"><img src="../../screenshots/10_remix_ganache_accounts.png"><figcaption>Ganache accounts inside Remix, renamed University Admin, Student Alice, Student Bob and AI Oracle.</figcaption></figure>
+
+<h3 id="s7-3"><span class="num">7.3</span> Deploying PortunusCoin</h3>
+<p>From the University Admin account, PortunusCoin is deployed without constructor arguments. The transaction is mined in <b>block 1</b> (936,993 gas) and the contract receives the address <code>{{cfg.ptc_address}}</code>. Reading the contract confirms the tokenomics: total supply 1,000,000 PTC, 500,000 PTC held by the admin and 500,000 PTC in the faucet reserve (values are shown in base units, 1 PTC = 10<sup>18</sup>).</p>
+<figure id="f-r6"><img src="../../screenshots/11_remix_portunuscoin_deployed.png"><figcaption>PortunusCoin deployed on Ganache (block 1, 3 logs: ownership and the two initial mints).</figcaption></figure>
+<figure id="f-r7"><img src="../../screenshots/12_remix_portunuscoin_reads.png"><figcaption>Read calls: <code>totalSupply</code>, <code>balanceOf(admin)</code> and <code>faucetReserve</code>.</figcaption></figure>
+
+<h3 id="s7-4"><span class="num">7.4</span> Deploying SentientNodes</h3>
+<p>SentientNodes takes two constructor arguments: the PortunusCoin address and the mint price in base units (<code>50000000000000000000</code> = 50 PTC). It is deployed in <b>block 2</b> (1,740,011 gas) at <code>{{cfg.sn_address}}</code>. After a restart of Remix, an already deployed contract is re-attached with <b>Add Contract / At Address</b>, using the compiled source as ABI (Figure {{fig:f-r10}}).</p>
+<figure id="f-r8"><img src="../../screenshots/13_remix_deploy_sentientnodes_args.png"><figcaption>Constructor arguments of SentientNodes: payment token address and mint price.</figcaption></figure>
+<figure id="f-r9"><img src="../../screenshots/14_remix_sentientnodes_deployed.png"><figcaption>SentientNodes deployed on Ganache (block 2).</figcaption></figure>
+<figure id="f-r10"><img src="../../screenshots/15_remix_at_address.png"><figcaption>Re-attaching the deployed PortunusCoin with “Add a deployed contract” (At Address).</figcaption></figure>
+
+<h3 id="s7-5"><span class="num">7.5</span> Generating the artwork and the metadata</h3>
+<p>The AI pipeline is run from Remix Desktop’s integrated terminal. Figure {{fig:f-ai1}} shows the real run that produced badge #2: the image is generated in 84.7 s, its CID and the metadata CID are computed, and the tokenURI to pass to <code>mint()</code> is printed. Figure {{fig:f-ai2}} shows the resulting metadata opened in the Remix editor, including the <code>ai_provenance</code> block.</p>
+<figure id="f-ai1"><img src="../../screenshots/16_ai_pipeline_run.png"><figcaption>Running <code>generate_nft.py</code> for badge #2 (Sentinel, Solar Gold, seed 777) in the Remix Desktop terminal.</figcaption></figure>
+<figure id="f-ai2"><img src="../../screenshots/17_ai_metadata_json.png"><figcaption>ERC-721 metadata of badge #1 with its image CID, attributes and AI provenance.</figcaption></figure>
+
+<h3 id="s7-6"><span class="num">7.6</span> Student flow: claim, approve, mint</h3>
+<ol class="steps">
+  <li><b>Claim.</b> Student Alice calls <code>claimFaucet()</code> (block 3, 79,211 gas) and her balance becomes 100 PTC (Figure {{fig:f-s1}}).</li>
+  <li><b>Approve.</b> She authorises SentientNodes to spend 50 PTC: <code>approve({{cfg.sn_address}}, 50000000000000000000)</code> (block 4, Figure {{fig:f-s2}}).</li>
+  <li><b>Mint.</b> She calls <code>mint("ipfs://{{m.node-1-level-1.metadata_cid}}")</code> (block 5, 192,693 gas, Figure {{fig:f-s3}}).</li>
+  <li><b>Verify.</b> <code>ownerOf(1)</code> returns Alice’s address and <code>tokenURI(1)</code> returns the IPFS URI (Figure {{fig:f-s4}}). The decoded transaction (Figure {{fig:f-s5}}) shows the four events of Figure {{fig:f-seq}}: PTC <code>Transfer</code> of 50 PTC to the treasury, NFT <code>Transfer</code> from the zero address, <code>MetadataUpdate</code> and <code>NodeMinted</code>.</li>
+</ol>
+<figure id="f-s1"><img src="../../screenshots/18_alice_claim_faucet.png"><figcaption>Alice claims 100 PTC from the faucet; <code>balanceOf</code> confirms the new balance.</figcaption></figure>
+<figure id="f-s2"><img src="../../screenshots/19_alice_approve.png"><figcaption>Alice approves SentientNodes to collect the 50 PTC mint price.</figcaption></figure>
+<figure id="f-s3"><img src="../../screenshots/20_alice_mint.png"><figcaption>Alice mints badge #1 with the AI-generated metadata URI (block 5, 4 logs).</figcaption></figure>
+<figure id="f-s4"><img src="../../screenshots/21_tokenuri_ownerof.png"><figcaption><code>tokenURI(1)</code> returns the IPFS metadata URI of the minted badge.</figcaption></figure>
+<figure id="f-s5"><img src="../../screenshots/22_mint_tx_details.png"><figcaption>Decoded mint transaction: status, gas, decoded input and the emitted events.</figcaption></figure>
+
+<h3 id="s7-7"><span class="num">7.7</span> Administration and AI oracle flow</h3>
+<p>The University Admin rewards Alice with 25 PTC and the reason <i>“Top grade - Blockchain midterm”</i> (block 7). The reason is part of the transaction input and of the <code>StudentRewarded</code> event, giving a permanent public record (Figure {{fig:f-o1}}). The admin then appoints the AI Oracle account with <code>setAIOracle</code> (block 8, Figure {{fig:f-o2}}). Because of the new achievement, the oracle generates the level-2 artwork of badge #1 and calls <code>evolveNode(1, "ipfs://{{m.node-1-level-2.metadata_cid}}")</code> (block 9). The contract emits <code>MetadataUpdate</code> (ERC-4906) and <code>NodeEvolved</code>, and <code>tokenURI(1)</code> now returns the new URI (Figures {{fig:f-o3}} and {{fig:f-evolve}}).</p>
+<figure id="f-o1"><img src="../../screenshots/23_admin_reward_student.png"><figcaption><code>rewardStudent</code> with an on-chain reason (block 7, 40,169 gas).</figcaption></figure>
+<figure id="f-o2"><img src="../../screenshots/24_admin_set_ai_oracle.png"><figcaption>The admin designates the AI Oracle account; <code>aiOracle()</code> returns its address.</figcaption></figure>
+<figure id="f-o3"><img src="../../screenshots/25_oracle_evolve_node.png"><figcaption>The AI Oracle evolves badge #1: decoded input and the <code>MetadataUpdate</code> and <code>NodeEvolved</code> events; <code>tokenURI(1)</code> shows the new URI.</figcaption></figure>
+<figure id="f-evolve">
+<div class="evolve" style="max-width:62%; margin:0 auto;">
+  <img src="../../ai-pipeline/output/images/node-1-level-1.jpg"><div class="arrow">→</div><img src="../../ai-pipeline/output/images/node-1-level-2.jpg">
+</div>
+<figcaption>Dynamic NFT: badge #1 before (level 1, “a sparse network of a few nodes”) and after evolution (level 2, “a dense branching network”), same seed 2026.</figcaption>
+</figure>
+
+<h3 id="s7-8"><span class="num">7.8</span> A second student</h3>
+<p>Student Bob repeats the student flow (blocks 10–12) with the Sentinel artwork generated in Figure {{fig:f-ai1}}. <code>totalMinted()</code> returns 2 and <code>ownerOf(2)</code> returns Bob’s address (Figure {{fig:f-bob}}).</p>
+<figure id="f-bob"><img src="../../screenshots/26_bob_mint_node2.png"><figcaption>Bob mints badge #2; the collection now holds two tokens.</figcaption></figure>
+
+<h3 id="s7-9"><span class="num">7.9</span> The result seen from Ganache</h3>
+<p>Ganache shows the same history from the blockchain’s point of view: 14 blocks, the transaction count of each account, the contract creations and calls with their gas, and the raw calldata of each transaction. Table 1 lists every transaction of the scenario, decoded with the contract ABIs by <code>tests/ganache-summary.js</code>.</p>
+<figure id="f-gx1"><img src="../../screenshots/30_ganache_accounts_after.png"><figcaption>Accounts after the scenario: ETH spent on gas and transaction counts per account.</figcaption></figure>
+<figure id="f-gx2"><img src="../../screenshots/31_ganache_blocks.png"><figcaption>The 14 mined blocks (automining: one transaction per block).</figcaption></figure>
+<figure id="f-gx3"><img src="../../screenshots/32_ganache_transactions.png"><figcaption>Transactions list: contract creation of the test attacker, Bob’s mint, approve and claim.</figcaption></figure>
+<figure id="f-gx4"><img src="../../screenshots/33_ganache_mint_tx_detail.png"><figcaption>Alice’s mint transaction in Ganache: sender, contract, 192,693 gas, block 5 and ABI-encoded calldata.</figcaption></figure>
+<figure id="f-gx5"><img src="../../screenshots/34_ganache_logs.png"><figcaption>Ganache server log: start-up configuration (Merge, port 7545) and incoming JSON-RPC requests.</figcaption></figure>
+<p><b>Table 1.</b> All transactions of the scenario on the local chain.</p>
+<!--TXTABLE-->
+
+<!-- ===================================================================== 8 -->
+<h2 id="ch8"><span class="num">8</span> Testing and Validation</h2>
+<h3 id="s8-1"><span class="num">8.1</span> Automated test suite</h3>
+<p>The folder <code>tests/</code> contains a self-contained suite (<code>npm install</code>, then <code>npm test</code>). It compiles the contracts with the same settings as Remix (solc 0.8.34, EVM paris, optimizer 200), runs them on an in-process chain configured with the Merge hardfork like Ganache, and checks 32 properties. All 32 pass. The gas values it measures for the deployments are identical to those recorded by Ganache, which confirms that both environments run the same bytecode.</p>
+<table class="data">
+<thead><tr><th>Group</th><th>Checks</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>PortunusCoin</td><td class="num">11</td><td>supply split, faucet amount, 24 h cooldown, owner-only rewards, reserve limit</td></tr>
+<tr><td>SentientNodes</td><td class="num">12</td><td>ERC-721 + ERC-4906 interfaces, approve required, <code>ipfs://</code> only, payment to treasury, allowance consumed</td></tr>
+<tr><td>Dynamic metadata</td><td class="num">4</td><td>only owner/oracle can evolve, nonexistent token rejected, events emitted</td></tr>
+<tr><td>Closed-loop economy</td><td class="num">2</td><td>treasury = token contract recycles payments into the reserve</td></tr>
+<tr><td>Reentrancy</td><td class="num">1</td><td>malicious receiver re-entering <code>mint()</code> is blocked</td></tr>
+<tr><td>Max supply</td><td class="num">2</td><td>1,000 tokens minted, token #1001 rejected</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>32 / 32</b></td><td></td></tr>
+</tbody></table>
+
+<h3 id="s8-2"><span class="num">8.2</span> Security checks against the live Ganache deployment</h3>
+<p>When a transaction is going to fail, Remix first warns that gas estimation failed (Figure {{fig:f-sec1}}). Sending it anyway produces a reverted transaction that is mined but changes nothing except the gas spent (block 6, Figure {{fig:f-sec2}}). Ganache does not return the revert payload to Remix, so the custom error name is not shown there. The script <code>tests/security-check.js</code> therefore reproduces each forbidden action as a read-only call against the real contracts and decodes the custom error from the revert data. With <code>--reentrancy</code>, it also deploys the attacker contract, funds it and simulates the attack. All nine checks pass (Figure {{fig:f-sec3}}).</p>
+<figure id="f-sec1"><img src="../../screenshots/27_security_gas_estimation_failed.png"><figcaption>Remix warns before sending a transaction that would revert (second faucet claim within 24 h).</figcaption></figure>
+<figure id="f-sec2"><img src="../../screenshots/28_security_forced_revert.png"><figcaption>Forcing the transaction: Ganache mines it as reverted and the state is unchanged.</figcaption></figure>
+<figure id="f-sec3"><img src="../../screenshots/29_security_checks.png"><figcaption><code>security-check.js --reentrancy</code> run in Remix Desktop against the deployed contracts: 9/9 checks pass with the expected custom errors.</figcaption></figure>
+<table class="data">
+<thead><tr><th>#</th><th>Attempt</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Alice claims the faucet twice within 24 h</td><td><code>FaucetCooldownActive(nextClaimAt)</code></td></tr>
+<tr><td>2</td><td>Mint with a mutable <code>https://</code> URI</td><td><code>InvalidMetadataURI()</code></td></tr>
+<tr><td>3</td><td>Mint without approving PTC</td><td><code>ERC20InsufficientAllowance(spender, 0, 50 PTC)</code></td></tr>
+<tr><td>4</td><td>Student calls <code>rewardStudent</code></td><td><code>OwnableUnauthorizedAccount(student)</code></td></tr>
+<tr><td>5</td><td>Student changes the mint price</td><td><code>OwnableUnauthorizedAccount(student)</code></td></tr>
+<tr><td>6</td><td>Token holder evolves her own badge</td><td><code>NotAuthorized()</code></td></tr>
+<tr><td>7</td><td>Admin evolves a nonexistent token</td><td><code>ERC721NonexistentToken(999)</code></td></tr>
+<tr><td>8</td><td>Reward larger than the reserve</td><td><code>InsufficientReserve(available, requested)</code></td></tr>
+<tr><td>9</td><td>Reentrancy through <code>onERC721Received</code></td><td><code>ReentrancyGuardReentrantCall()</code></td></tr>
+</tbody></table>
+
+<h3 id="s8-3"><span class="num">8.3</span> Gas measurements</h3>
+<div class="stat-row">
+  <div class="stat"><div class="v">936,993</div><div class="l">deploy PortunusCoin</div></div>
+  <div class="stat"><div class="v">1,740,011</div><div class="l">deploy SentientNodes</div></div>
+  <div class="stat"><div class="v">79,211</div><div class="l">claimFaucet()</div></div>
+  <div class="stat"><div class="v">192,693</div><div class="l">mint(ipfs://…)</div></div>
+</div>
+<p>Minting is the most expensive user action because it writes the token owner, the balance, the 66-byte URI string (one length slot plus three data slots) and moves PTC. Even the SentientNodes deployment uses only 26% of Ganache’s 6.7 M block gas limit. By contrast, storing a single 150 KB image on-chain would cost roughly 94 M gas, which confirms the choice of IPFS.</p>
+
+<!-- ===================================================================== 9 -->
+<h2 id="ch9"><span class="num">9</span> Security Analysis</h2>
+<table class="data">
+<thead><tr><th>Threat</th><th>Mitigation in the contracts</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Token inflation (incl. stolen owner key)</td><td>No mint function: supply fixed at deployment; rewards come from a finite reserve</td><td>Tests “faucet does not change total supply”</td></tr>
+<tr><td>Taking user funds</td><td>Pull payment with explicit <code>approve</code>; exact amount; <code>SafeERC20</code>; atomic mint</td><td>Check 3, Figure {{fig:f-s5}}</td></tr>
+<tr><td>Reentrancy during <code>_safeMint</code></td><td>Checks-effects-interactions + <code>nonReentrant</code></td><td>Check 9, unit test</td></tr>
+<tr><td>Unauthorised administration</td><td><code>Ownable</code> on all admin functions; separate least-privilege oracle role</td><td>Checks 4–6</td></tr>
+<tr><td>Mutable or broken artwork links</td><td>Only <code>ipfs://</code> URIs accepted (content-addressed)</td><td>Check 2</td></tr>
+<tr><td>Faucet draining by one address</td><td>24 h cooldown per address and finite reserve</td><td>Checks 1, 8</td></tr>
+<tr><td>Over-minting</td><td><code>MAX_SUPPLY = 1,000</code></td><td>Unit test “mint #1001 reverts”</td></tr>
+<tr><td>Supply-chain / build drift</td><td>Exact library version pinned in every import</td><td>Identical gas in Remix and tests</td></tr>
+</tbody></table>
+<div class="warn"><span class="callout-title">Known limitations</span>
+<p>(1) The faucet can be farmed with many addresses (a Sybil attack); acceptable on a test network, but production would require identity (university SSO allowlist or signed claims). (2) Users choose their own metadata URI; a production version should require an EIP-712 signature from the AI pipeline. (3) A single owner key is a central point of failure; a multisig wallet and a timelock should own the contracts. (4) Files must remain pinned on IPFS (several pinning services or Filecoin storage deals).</p></div>
+
+<!-- ===================================================================== 10 -->
+<h2 id="ch10"><span class="num">10</span> Tokenomics</h2>
+<div class="stat-row">
+  <div class="stat"><div class="v">1,000,000</div><div class="l">PTC total supply (fixed)</div></div>
+  <div class="stat"><div class="v">100 / 24 h</div><div class="l">faucet per address</div></div>
+  <div class="stat"><div class="v">50 PTC</div><div class="l">mint price</div></div>
+  <div class="stat"><div class="v">1,000</div><div class="l">max badges</div></div>
+</div>
+<figure id="f-econ">
+<svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, Arial" font-size="10.5">
+  <defs><marker id="ea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <g text-anchor="middle">
+    <rect x="20" y="30" width="170" height="64" rx="10" fill="#ecfeff" stroke="#0e7490"/><text x="105" y="55" font-weight="700">Faucet / reward reserve</text><text x="105" y="74">PortunusCoin contract</text><text x="105" y="88" font-size="9.5">500,000 PTC at start</text>
+    <rect x="255" y="30" width="170" height="64" rx="10" fill="#f8fafc" stroke="#334155"/><text x="340" y="58" font-weight="700">Students</text><text x="340" y="77">earn · hold · spend</text>
+    <rect x="490" y="30" width="170" height="64" rx="10" fill="#f5f3ff" stroke="#6d28d9"/><text x="575" y="55" font-weight="700">SentientNodes</text><text x="575" y="74">mint = 50 PTC</text><text x="575" y="88" font-size="9.5">badge (scarce, max 1,000)</text>
+    <rect x="255" y="150" width="170" height="64" rx="10" fill="#fffbeb" stroke="#b45309"/><text x="340" y="175" font-weight="700">Treasury</text><text x="340" y="194">university account</text><text x="340" y="208" font-size="9.5">500,000 PTC at start</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.5" fill="none">
+    <line x1="190" y1="55" x2="253" y2="55" marker-end="url(#ea)"/>
+    <line x1="425" y1="55" x2="488" y2="55" marker-end="url(#ea)"/>
+    <path d="M575,94 L575,182 L427,182" marker-end="url(#ea)"/>
+    <path d="M255,182 L105,182 L105,96" stroke-dasharray="5 3" marker-end="url(#ea)"/>
+  </g>
+  <g font-size="9.5" fill="#0f172a" text-anchor="middle">
+    <text x="221" y="46">faucet 100/24 h</text><text x="221" y="70">+ rewards</text>
+    <text x="457" y="46">pays 50 PTC</text>
+    <text x="600" y="140" text-anchor="start">transferFrom</text>
+    <text x="180" y="174">optional recycling:</text><text x="180" y="200">setTreasury(PTC)</text>
+  </g>
+</svg>
+<figcaption>Token flows. Sources (faucet, rewards) and sink (minting) are separated; setting the treasury to the token contract closes the loop without any inflation.</figcaption>
+</figure>
+<ul>
+  <li><b>Scarcity by code.</b> The supply is fixed at 1,000,000 PTC; nobody, including the owner, can mint more.</li>
+  <li><b>Sources and sink.</b> PTC enters circulation through the faucet (rate-limited) and merit rewards (owner-only, justified on-chain); it leaves circulation when students pay for badges. The 500,000 PTC reserve covers 5,000 faucet claims.</li>
+  <li><b>Badge scarcity.</b> At 50 PTC, the whole collection of 1,000 badges absorbs 50,000 PTC (5% of supply); the owner can change the price but not the supply.</li>
+  <li><b>Recycling versus burning.</b> Sending mint payments to the reserve (<code>setTreasury(PortunusCoin)</code>) makes the reward programme sustainable indefinitely (verified by a unit test). Burning them would instead make PTC deflationary until the reserve runs dry.</li>
+  <li><b>After the demonstration</b> the reserve holds 499,775 PTC (500,000 − 100 − 25 − 100), exactly the value reported by check 8, and the treasury is back to 500,000 PTC (+50 +50 from the two mints, −100 sent to the test attacker).</li>
+</ul>
+<div class="note"><p>PTC is a <b>utility token for an educational reward programme</b>: its value comes from what it unlocks (badges), not from speculation, and it should not be presented as a financial asset.</p></div>
+
+<!-- ===================================================================== 11 -->
+<h2 id="ch11"><span class="num">11</span> AI × Blockchain Synergy</h2>
+<ul>
+  <li><b>AI creates, the blockchain certifies.</b> The model supplies uniqueness: each badge’s artwork is derived from the student’s real achievement. The blockchain supplies what the model cannot: ownership, scarcity, transferability and a public history.</li>
+  <li><b>IPFS is the cryptographic bridge.</b> Because a CID is a hash of the content, the on-chain <code>tokenURI</code> commits to the exact AI output. Changing one pixel of the image would change its CID, which would no longer match the CID inside the metadata or the metadata CID stored on-chain.</li>
+  <li><b>Verifiable AI provenance.</b> Model, prompt, seed and parameters are stored with the token. The generation was shown to be deterministic, so the provenance can be checked by regenerating the image. This is directly relevant to current debates on the authenticity of AI-generated content.</li>
+  <li><b>Living credentials.</b> With <code>evolveNode</code> and ERC-4906, a badge can evolve with its owner’s progress; the NFT becomes a dynamic record of a learning path rather than a static picture.</li>
+  <li><b>The open problem is the oracle.</b> The chain cannot verify off-chain inference, so the oracle is trusted and its power is minimised. Signed outputs, trusted execution environments and zero-knowledge proofs of inference (zkML) are active research directions to remove this trust.</li>
+</ul>
+
+<!-- ===================================================================== 12 -->
+<h2 id="ch12"><span class="num">12</span> Limitations and Future Work</h2>
+<ul>
+  <li><b>Public testnet.</b> The same contracts can be deployed to Sepolia from Remix with MetaMask (“Injected Provider”). Sepolia supports newer EVM versions, so the same <code>paris</code> build works there unchanged.</li>
+  <li><b>Pinning.</b> Upload <code>ai-pipeline/output/images</code> and <code>metadata</code> to a pinning service (e.g. Pinata, CIDv1) so that the CIDs stored on-chain resolve on public gateways.</li>
+  <li><b>Signed minting.</b> Have the AI pipeline sign <code>(minter, tokenURI)</code> with EIP-712 and verify the signature in <code>mint()</code>, so that only genuine pipeline outputs can be minted.</li>
+  <li><b>Governance.</b> Transfer contract ownership to a multisig wallet behind a timelock; replace the faucet by allowlisted claims for real students.</li>
+  <li><b>Richer AI.</b> Use a language model to write each badge’s name and description from the student’s achievement, and add an automatic quality filter for generated images.</li>
+  <li><b>Front-end.</b> A small web dApp (ethers.js + wallet) would replace the Remix interface for end users.</li>
+</ul>
+
+<!-- ===================================================================== 13 -->
+<h2 id="ch13"><span class="num">13</span> Conclusion</h2>
+<p>The project delivered a working, end-to-end system in which generative AI and smart contracts reinforce each other. PortunusCOIN provides a fixed-supply, auditable reward currency; SentientNodes turns that currency into scarce, AI-generated badges whose content is bound to the chain through IPFS content identifiers and whose AI provenance is reproducible. The badges can evolve under the control of a deliberately limited AI oracle.</p>
+<p>Building locally with Ganache and Remix Desktop made every step observable and repeatable. It also surfaced a real engineering constraint: the EVM version of the target chain determines which compiler settings and library versions can be used. The system was validated by 32 automated tests, 9 security checks against the live deployment (including a blocked reentrancy attack) and 14 real transactions documented with screenshots. The main remaining challenges (trust in the oracle, Sybil resistance of the faucet, durable pinning and key management) are well identified, and the report proposes concrete solutions for each of them.</p>
+
+<!-- ===================================================================== refs -->
+<h2 id="refs"><span class="num">—</span> References</h2>
+<ol style="font-size:9.4pt">
+  <li>S. Nakamoto, “Bitcoin: A Peer-to-Peer Electronic Cash System,” 2008.</li>
+  <li>V. Buterin, “Ethereum: A Next-Generation Smart Contract and Decentralized Application Platform,” white paper, 2014.</li>
+  <li>G. Wood, “Ethereum: A Secure Decentralised Generalised Transaction Ledger” (Yellow Paper).</li>
+  <li>F. Vogelsteller, V. Buterin, “EIP-20: Token Standard,” 2015.</li>
+  <li>W. Entriken, D. Shirley, J. Evans, N. Sachs, “EIP-721: Non-Fungible Token Standard,” 2018.</li>
+  <li>Anders et al., “EIP-4906: EIP-721 Metadata Update Extension,” 2022.</li>
+  <li>“EIP-3855: PUSH0 instruction”, “EIP-5656: MCOPY”, “EIP-1153: Transient storage opcodes,” Ethereum Improvement Proposals.</li>
+  <li>OpenZeppelin, “OpenZeppelin Contracts 5.x documentation,” docs.openzeppelin.com/contracts/5.x.</li>
+  <li>J. Benet, “IPFS – Content Addressed, Versioned, P2P File System,” arXiv:1407.3561, 2014.</li>
+  <li>Multiformats, “CID (Content IDentifier) specification,” github.com/multiformats/cid.</li>
+  <li>R. Rombach et al., “High-Resolution Image Synthesis with Latent Diffusion Models,” CVPR 2022.</li>
+  <li>A. Sauer, D. Lorenz, A. Blattmann, R. Rombach, “Adversarial Diffusion Distillation,” arXiv:2311.17042, 2023.</li>
+  <li>A. Radford et al., “Learning Transferable Visual Models From Natural Language Supervision” (CLIP), ICML 2021.</li>
+  <li>Truffle Suite, “Ganache documentation”; Remix Project, “Remix IDE documentation,” remix-ide.readthedocs.io.</li>
+</ol>
+
+<!-- ===================================================================== appendices -->
+<h2 id="appA"><span class="num">A</span> Appendix: PortunusCoin.sol</h2>
+<!--CODE contracts/PortunusCoin.sol solidity-->
+
+<h2 id="appB"><span class="num">B</span> Appendix: SentientNodes.sol</h2>
+<!--CODE contracts/SentientNodes.sol solidity-->
+
+<h2 id="appC"><span class="num">C</span> Appendix: AI pipeline (generate_nft.py)</h2>
+<!--CODE ai-pipeline/generate_nft.py python-->
+
+<h2 id="appD"><span class="num">D</span> Appendix: How to reproduce</h2>
+<h4>1. Blockchain</h4>
+<p>Start Ganache 2.7.1 → <i>New Workspace</i> (port 7545, hardfork Merge) → <i>Start</i>.</p>
+<h4>2. Contracts (Remix Desktop)</h4>
+<p>Open the project folder → Solidity Compiler 0.8.34, EVM <code>paris</code>, optimizer 200 → compile both contracts → Deploy &amp; Run: Dev → Ganache Provider (<code>http://127.0.0.1:7545</code>) → deploy PortunusCoin, then SentientNodes(<i>PortunusCoin address</i>, <code>50000000000000000000</code>).</p>
+<h4>3. AI artwork and metadata</h4>
+<pre class="code"><code><span class="ln">cd ai-pipeline</span><span class="ln">python -m venv .venv &amp;&amp; .venv/Scripts/pip install -r requirements.txt</span><span class="ln">.venv/Scripts/python generate_nft.py --token-id 1 --name "The Lattice of First Light" \</span><span class="ln">    --node-class Oracle --core-color "Neon Cyan" --level 1 --achievement "Blockchain Pioneer" --seed 2026</span></code></pre>
+<h4>4. Mint in Remix</h4>
+<p>Student account: <code>claimFaucet()</code> → <code>approve(SentientNodes, 50000000000000000000)</code> → <code>mint("ipfs://&lt;metadata CID&gt;")</code>.</p>
+<h4>5. Tests</h4>
+<pre class="code"><code><span class="ln">cd tests &amp;&amp; npm install</span><span class="ln">npm test                                                    # 32 automated checks</span><span class="ln">node security-check.js &lt;PortunusCoin&gt; &lt;SentientNodes&gt; --reentrancy   # 9 live checks on Ganache</span><span class="ln">node ganache-summary.js                                     # decoded transaction table</span></code></pre>
+<h4>6. This report</h4>
+<pre class="code"><code><span class="ln">python reports/build_reports.py        # edit reports/report_config.json first (name, university)</span></code></pre>
+
+</body>
+</html>

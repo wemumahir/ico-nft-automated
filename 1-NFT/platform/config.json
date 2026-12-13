@@ -1,0 +1,68 @@
+{
+  "port": 3000,
+  "ganacheRpc": "http://127.0.0.1:7545",
+  "chainId": 1337,
+  "contracts": {
+    "PortunusCoin": "0x818e1A44E948B2C4cf21d504Df44342A5fe13Eca",
+    "SentientNodes": "0xee176F4240CB1861727f9f63C9a4444Ebd473F96"
+  },
+  "knownContracts": {},
+  "people": [
+    {
+      "index": 0,
+      "name": "University Admin"
+    },
+    {
+      "index": 1,
+      "name": "Alice"
+    },
+    {
+      "index": 2,
+      "name": "Bob"
+    },
+    {
+      "index": 3,
+      "name": "AI Oracle"
+    },
+    {
+      "index": 4,
+      "name": "Mahir Mohamed"
+    },
+    {
+      "index": 5,
+      "name": "Sara"
+    },
+    {
+      "index": 6,
+      "name": "Youssef"
+    },
+    {
+      "index": 7,
+      "name": "Lina"
+    },
+    {
+      "index": 8,
+      "name": "Omar"
+    },
+    {
+      "index": 9,
+      "name": "Nour"
+    }
+  ],
+  "ai": {
+    "python": "../ai-pipeline/.venv/Scripts/python.exe",
+    "script": "../ai-pipeline/generate_nft.py",
+    "serviceScript": "../ai-pipeline/ai_service.py",
+    "serviceUrl": "http://127.0.0.1:8001",
+    "oracleAccountIndex": 3,
+    "authorizationLifetimeSeconds": 3600
+  },
+  "ipfs": {
+    "localDirs": [
+      "../ai-pipeline/output",
+      "data/jobs"
+    ],
+    "publicGateway": "https://ipfs.io/ipfs/",
+    "kuboApi": "http://127.0.0.1:5001"
+  }
+}

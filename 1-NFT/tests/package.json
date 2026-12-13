@@ -1,0 +1,15 @@
+{
+  "name": "sentientnodes-tests",
+  "private": true,
+  "description": "Automated tests for PortunusCoin and SentientNodes on a local Merge-hardfork chain (same as Ganache 2.7)",
+  "scripts": {
+    "compile": "node compile.js",
+    "test": "node compile.js && hardhat run run-tests.js"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.4.0",
+    "ethers": "6.15.0",
+    "hardhat": "2.29.1",
+    "solc": "0.8.34"
+  }
+}

@@ -1,0 +1,6 @@
+ai-pipeline/.venv/
+__pycache__/
+tests/node_modules/
+tests/build/
+reports/build/
+platform/node_modules/

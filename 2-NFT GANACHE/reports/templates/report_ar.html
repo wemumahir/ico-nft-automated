@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>{{cfg.title}}</title>
+<link rel="stylesheet" href="../templates/fonts.css">
+<link rel="stylesheet" href="../templates/report.css">
+</head>
+<body>
+
+<!--COVER-->
+<section class="cover">
+  <div class="inst"><b>{{cfg.university}}</b><br>{{cfg.faculty}}<br>{{cfg.program}}</div>
+  <div class="kicker">تقرير مشروع · مادة «{{cfg.module}}»</div>
+  <h1 dir="ltr" style="text-align:right">PortunusCOIN × SentientNodes</h1>
+  <div class="sub">شارات مكافآت جامعية في صورة رموز NFT مولَّدة بالذكاء الاصطناعي على شبكة إيثريوم:<br>رمز مكافأة ERC-20، ومجموعة شارات ERC-721، وبيانات وصفية على IPFS، وخط إنتاج يعتمد على Stable Diffusion، جرى بناؤها واختبارها باستخدام Ganache و Remix Desktop.</div>
+  <div class="nfts">
+    <img src="../../ai-pipeline/output/images/node-1-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-2-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-3-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-4-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-1-level-2.jpg" alt="">
+  </div>
+  <div class="tags" dir="ltr"><span>Solidity 0.8.34</span><span>OpenZeppelin 5.4.0</span><span>ERC-20 · ERC-721 · ERC-4906</span><span>IPFS CIDv1</span><span>Stable Diffusion Turbo</span><span>Ganache 2.7.1</span><span>Remix Desktop 1.3.0</span></div>
+  <div class="meta">
+    <span class="k">إعداد</span><span class="v">{{cfg.student_name}}</span>
+    <span class="k">إشراف</span><span class="v">{{cfg.supervisor}}</span>
+    <span class="k">المادة</span><span class="v">{{cfg.module}}</span>
+    <span class="k">السنة الجامعية</span><span class="v">{{cfg.academic_year}}</span>
+    <span class="k">التاريخ</span><span class="v">{{cfg.date}}</span>
+  </div>
+</section>
+<!--/COVER-->
+
+<h2 id="abstract" class="no-toc">الملخّص</h2>
+<div class="abstract">
+<p>يقدّم هذا المشروع نموذجًا أوّليًا متكاملًا وعاملًا لـ<b>نظام مكافآت جامعي</b> يجمع بين تقنية سلسلة الكتل (البلوكشين) والذكاء الاصطناعي التوليدي. يحصل الطلبة على رمز رقمي من معيار ERC-20 ذي معروض ثابت يُسمّى <b>PortunusCOIN (PTC)</b>، إمّا من «صنبور» محدود المعدّل وإمّا كمكافأة استحقاق تمنحها الجامعة، ثم ينفقونه لسكّ شارات <b>SentientNodes (SNODE)</b> من معيار ERC-721، وهي شارات يُنتج نموذجُ ذكاء اصطناعي رسوماتها. تُعنوَن الصورة وبياناتها الوصفية بحسب المحتوى عبر معرّفات IPFS (أي CID)، ولا يُخزَّن على السلسلة سوى الرابط <code>ipfs://</code> الناتج، وهو ما يربط كل رمز ربطًا تشفيريًا بالمُخرَج الدقيق للذكاء الاصطناعي، بما في ذلك النموذج والموجِّه (prompt) والبذرة العشوائية التي أنتجته.</p>
+<p>كُتب العقدان الذكيان بلغة Solidity بالاعتماد على مكتبة OpenZeppelin 5.4.0، ونُشرا على سلسلة كتل محلية (<b>Ganache 2.7.1</b>، تحديث Merge) انطلاقًا من <b>Remix Desktop 1.3.0</b>. يشغّل خط إنتاج الذكاء الاصطناعي نموذج <b>Stable Diffusion Turbo</b> محليًا على المعالج المركزي (CPU)، فيحوّل سمات الشارة إلى موجِّه ثم إلى صورة ثم إلى معرّفات IPFS وبيانات وصفية. وتتيح آلية «الرمز غير القابل للاستبدال الديناميكي» لحساب «أوراكل الذكاء الاصطناعي» المخوَّل تطويرَ الشارة عندما يحقّق صاحبها إنجازات جديدة (ERC-4906). نُفّذت كل خطوة فعليًا ووُثّقت بـ34 لقطة شاشة. وقد اجتاز العقدان <b>32 اختبارًا آليًا من 32</b> و<b>9 فحوص أمنية من 9</b> أُجريت على النشر الفعلي في Ganache، من بينها هجوم إعادة دخول (reentrancy) جرى صدّه بنجاح. ويختتم التقرير بتحليل للأمان ولاقتصاديات الرمز وللتكامل بين الذكاء الاصطناعي والبلوكشين، وبالقيود التي ينبغي معالجتها قبل أي نشر فعلي.</p>
+<p class="keywords"><b>الكلمات المفتاحية:</b> البلوكشين، إيثريوم، العقود الذكية، ERC-20، ERC-721، ERC-4906، NFT، IPFS، العنونة بحسب المحتوى، الذكاء الاصطناعي التوليدي، نماذج الانتشار، Stable Diffusion Turbo، Ganache، Remix، قابلية إعادة الإنتاج.</p>
+</div>
+
+<h2 id="toc" class="no-toc">فهرس المحتويات</h2>
+<!--TOC-->
+
+<h2 id="lof" class="no-toc">قائمة الأشكال</h2>
+<!--LOF-->
+
+<!-- ===================================================================== 1 -->
+<h2 id="ch1"><span class="num">1</span> المقدّمة</h2>
+<h3 id="s1-1"><span class="num">1.1</span> السياق والدافع</h3>
+<p>تكافئ الجامعات طلبتها بطرق عديدة (العلامات، الشهادات، الجوائز، الشارات)، غير أنّ هذه المكافآت تبقى عادةً حبيسة قاعدة بيانات مؤسسة واحدة: فلا يمكن التحقّق منها بشكل مستقل، ولا نقلها، ولا جمعها في سجلّ إنجازات قابل للحمل. وتقدّم سلاسل الكتل العامة بديلًا عن ذلك: دفترًا مشتركًا تُفرض فيه الملكية والتحويلات بواسطة الشيفرة البرمجية لا بواسطة مسؤول، ويترك فيه كل إجراء أثرًا دائمًا قابلًا للتدقيق.</p>
+<p>وفي الوقت نفسه، يتيح الذكاء الاصطناعي التوليدي إنتاج عمل بصري <i>فريد</i> لكل إنجاز. غير أنّ الجمع بين الأمرين يطرح سؤالًا كلاسيكيًا: كيف يمكن ربط صورة أكبر بكثير من أن تُخزَّن على سلسلة الكتل، وبطريقة قابلة للتحقّق، بالرمز الذي يمثّلها؟ يجيب هذا المشروع عن السؤال بالعنونة بحسب المحتوى (IPFS)، ويسجّل مصدر كل صورة المولَّدة بالذكاء الاصطناعي داخل البيانات الوصفية للرمز.</p>
+
+<h3 id="s1-2"><span class="num">1.2</span> الأهداف</h3>
+<ol>
+  <li>تصميم <b>عملة مكافآت ذات معروض ثابت</b> (ERC-20) مع صنبور عام للاختبار ودالة مكافأة يقتصر استدعاؤها على المالك وتُسجَّل مبرّراتها على السلسلة.</li>
+  <li>تصميم <b>مجموعة شارات NFT</b> (ERC-721) يُدفع ثمن سكّها بهذه العملة وتُخزَّن بياناتها الوصفية على IPFS.</li>
+  <li>بناء <b>خط إنتاج ذكاء اصطناعي</b> يحوّل سمات الشارة إلى رسومات وبيانات وصفية مطابقة للمعايير، مع مصدر قابل لإعادة الإنتاج والتدقيق.</li>
+  <li>دعم <b>الرموز الديناميكية</b>: السماح لأوراكل ذكاء اصطناعي محدَّد بتطوير الشارة دون منحه أي سلطة على الأموال.</li>
+  <li>نشر كل شيء واختباره محليًا باستخدام <b>Ganache</b> و<b>Remix Desktop</b>، وتوثيق كل خطوة بلقطات شاشة، والتحقّق من خصائص الأمان باختبارات آلية.</li>
+</ol>
+
+<h3 id="s1-3"><span class="num">1.3</span> المُخرَجات وبنية المشروع</h3>
+<table class="data">
+<thead><tr><th>المجلد / الملف</th><th>المحتوى</th></tr></thead>
+<tbody>
+<tr><td><code>contracts/PortunusCoin.sol</code></td><td>رمز المكافأة ERC-20 ‏(PTC): معروض ثابت، صنبور، مكافآت استحقاق.</td></tr>
+<tr><td><code>contracts/SentientNodes.sol</code></td><td>مجموعة الشارات ERC-721 ‏(SNODE): سكّ مدفوع، روابط IPFS، تطوير عبر أوراكل الذكاء الاصطناعي.</td></tr>
+<tr><td><code>contracts/test/ReentrantMinter.sol</code></td><td>عقد مهاجِم مخصّص للاختبار فقط، يُستعمل لإثبات الحماية من إعادة الدخول.</td></tr>
+<tr><td><code>ai-pipeline/generate_nft.py</code></td><td>السمات ← الموجِّه ← صورة SD-Turbo ← معرّف IPFS ← ملف JSON للبيانات الوصفية ← رابط الرمز.</td></tr>
+<tr><td><code>ai-pipeline/output/</code></td><td>الصور الخمس المولَّدة وملفات بياناتها الوصفية والملف <code>manifest.json</code> (جميع المعرّفات).</td></tr>
+<tr><td><code>tests/</code></td><td>مجموعة الاختبارات الآلية (32 فحصًا)، والفحوص الأمنية الحيّة (9)، وملخّص معاملات Ganache.</td></tr>
+<tr><td><code>screenshots/</code></td><td>لقطات الشاشة الـ34 الواردة في هذا التقرير.</td></tr>
+<tr><td><code>reports/</code></td><td>هذا التقرير (بالإنجليزية والعربية) والبرنامج النصّي الذي يبنيه.</td></tr>
+</tbody></table>
+
+<h3 id="s1-4"><span class="num">1.4</span> المنهجية</h3>
+<p>اعتمد العمل مقاربة <b>«المحلّي أولًا»</b>. فسلسلة الكتل الشخصية (Ganache) توفّر كتلًا فورية وعشرة حسابات مموَّلة مسبقًا ورؤية كاملة لكل كتلة ومعاملة، دون أي تكلفة ودون الاعتماد على صنبور عام. ويوفّر Remix Desktop المترجِم وواجهة النشر وطرفية مدمجة في تطبيق واحد. وبعد التأكّد من سلامة سلوك النظام محليًا، يمكن نشر العقدين نفسيهما على شبكة اختبار عامة مثل Sepolia (انظر الفصل 12). وقد جرى التحقّق من كل قرار تصميمي بتنفيذه فعليًا، وكل ادّعاء في هذا التقرير مدعوم بلقطة شاشة أو بمعاملة على السلسلة المحلية أو باختبار آلي.</p>
+
+<!-- ===================================================================== 2 -->
+<h2 id="ch2"><span class="num">2</span> الخلفية النظرية</h2>
+<h3 id="s2-1"><span class="num">2.1</span> سلسلة الكتل وإيثريوم</h3>
+<p>سلسلة الكتل دفتر يُضاف إليه فقط ويُنسخ على عدد كبير من العُقد. تُجمَّع المعاملات في كتل، وتحتوي كل كتلة على بصمة (hash) الكتلة السابقة، بحيث يتطلّب تغيير التاريخ إعادة حساب جميع الكتل اللاحقة وإقناع بقية الشبكة. ويوسّع إيثريوم هذه الفكرة بآلة افتراضية عامة الغرض: إذ يمكن للحساب أن يحمل <i>شيفرة</i> (عقدًا ذكيًا) و<i>تخزينًا</i>، وتُنفَّذ تلك الشيفرة بشكل حتمي على كل عقدة عند إرسال معاملة إليه. وتستهلك كل عملية مقدارًا من <b>الغاز</b> يُدفع بعملة الإيثر (ETH)، مما يحمي الشبكة من الحسابات غير المحدودة. وتُعرَّف الحسابات بعناوين من 20 بايتًا مشتقّة من المفاتيح العامة، ولا تكون المعاملة صالحة إلا إذا وقّعها المفتاح الخاص للمُرسِل.</p>
+
+<h3 id="s2-2"><span class="num">2.2</span> العقود الذكية والآلة الافتراضية EVM والتحديثات الكبرى</h3>
+<p>تُكتب العقود الذكية بلغة عالية المستوى مثل Solidity وتُترجَم إلى شيفرة EVM. وتتطوّر مجموعة تعليمات هذه الآلة عبر تحديثات الشبكة (<i>hardforks</i>): فقد أضاف تحديث Shanghai التعليمة <code>PUSH0</code> ‏(EIP-3855)، وأضاف Cancun التعليمة <code>MCOPY</code> ‏(EIP-5656) والتخزين المؤقت <code>TLOAD</code>/<code>TSTORE</code> ‏(EIP-1153). وقد يُنتج مترجِمٌ يستهدف إصدارًا حديثًا من EVM تعليماتٍ لا تفهمها سلسلة أقدم. ويهمّ هذا الأمر مشروعنا مباشرة: إذ يطبّق Ganache 2.7.1 تحديث <b>Merge</b>، لذا يجب ترجمة العقدين لإصدار EVM المطابق، وهو <b>paris</b>، واستعمال إصدار من المكتبة لا يعتمد على تعليمات Cancun (القسم 4.1).</p>
+
+<h3 id="s2-3"><span class="num">2.3</span> معايير الرموز: ERC-20 و ERC-721 و ERC-4906</h3>
+<p>يعرّف معيار <b>ERC-20</b> الرموز القابلة للاستبدال: الأرصدة (<code>balanceOf</code>) والتحويلات (<code>transfer</code>) والإنفاق المفوَّض عبر «سماح» (<code>approve</code> + <code>transferFrom</code>). وآلية السماح هذه هي التي تمكّن عقدًا ثانيًا من تحصيل دفعة نيابةً عن المستخدم وبموافقته الصريحة. ويعرّف معيار <b>ERC-721</b> الرموز غير القابلة للاستبدال: لكل رمز معرّف فريد ومالك واحد (<code>ownerOf</code>) ورابط <code>tokenURI</code> يشير إلى مستند JSON للبيانات الوصفية (الاسم، الوصف، الصورة، السمات). ويضيف معيار <b>ERC-4906</b> حدث <code>MetadataUpdate</code> لإعلام المحافظ والأسواق بتغيّر البيانات الوصفية لرمز ما، وهو أساس <i>الرموز الديناميكية</i>.</p>
+
+<h3 id="s2-4"><span class="num">2.4</span> نظام IPFS والعنونة بحسب المحتوى</h3>
+<p>يُعرّف نظام الملفات بين الكواكب (IPFS) البيانات <i>بماهيتها</i> لا <i>بمكانها</i>. فمعرّف المحتوى <b>CID</b> لملفٍّ ما مشتقّ من بصمة تشفيرية لبايتاته. ويتكوّن المعرّف CIDv1 من رقم الإصدار، فمعرّف الترميز (codec)، ثم «بصمة متعددة الصيغ» (multihash: رمز دالة البصمة وطولها وقيمتها)، والجميع مرمَّز بصيغة base32. وبالنسبة إلى ملف لا يتجاوز 256 كيلوبايت، يخزّنه IPFS ككتلة <i>خام</i> واحدة، فيكون معرّفه CIDv1 ببساطة <span class="ltr"><code>0x01 0x55 0x12 0x20 ‖ SHA-256(file)</code></span> بصيغة base32 (البادئة <code>bafkrei…</code>). وتغيير بايت واحد من الملف يغيّر المعرّف؛ لذا فإنّ رابطًا من الشكل <code>ipfs://&lt;CID&gt;</code> يمثّل التزامًا بمحتوى محدّد بدقّة، بخلاف رابط <code>https://</code> الذي يمكن استبدال وجهته خفيةً.</p>
+
+<h3 id="s2-5"><span class="num">2.5</span> الذكاء الاصطناعي التوليدي: نماذج الانتشار و SD-Turbo</h3>
+<p>تولّد نماذج الانتشار (Diffusion models) الصور بتعلّم عكس عملية إضافة ضجيج تدريجية: فانطلاقًا من ضجيج عشوائي، تتنبّأ شبكة عصبية بالضجيج وتزيله مرارًا مسترشدةً بتمثيل نصّي للموجِّه. ويُجري الانتشار <i>الكامن</i> (Stable Diffusion) هذه العملية في فضاء كامن مضغوط ينتجه مُرمِّز ذاتي تبايني (VAE)، مما يجعله عمليًا على عتاد عادي. وتحتاج أساليب أخذ العيّنات التقليدية إلى ما بين 20 و50 خطوة لإزالة الضجيج، أمّا نموذج <b>Stable Diffusion Turbo</b> ‏(SD-Turbo) فقد جرى تقطيره بتقنية <i>التقطير الانتشاري التنافسي</i> (Adversarial Diffusion Distillation) ليُنتج صورًا مقبولة بدقّة 512×512 في خطوة إلى أربع خطوات فقط ودون توجيه خالٍ من المصنِّف، وهذا ما يسمح بتشغيل خط الإنتاج كاملًا على معالج حاسوب محمول في أقلّ من دقيقة ونصف للصورة. ولا يقرأ مُرمِّز النصوص (CLIP) أكثر من 77 رمزًا نصيًا (token)، لذا يجب أن تبقى الموجِّهات قصيرة بما يكفي كي لا تُقتطع بصمت.</p>
+
+<!-- ===================================================================== 3 -->
+<h2 id="ch3"><span class="num">3</span> بنية النظام</h2>
+<h3 id="s3-1"><span class="num">3.1</span> نظرة عامة</h3>
+<p>يتكوّن النظام من أربعة أجزاء: <b>المستخدمون</b> (الطلبة ومسؤول الجامعة وأوراكل الذكاء الاصطناعي، ويمثّل كلًّا منهم حسابُ إيثريوم)، و<b>خط إنتاج الذكاء الاصطناعي</b> الذي يُنتج الرسومات والبيانات الوصفية خارج السلسلة، و<b>IPFS</b> الذي يخزّن هذه الملفات بحسب محتواها، و<b>سلسلة الكتل</b> التي تحفظ الأرصدة والملكية والقواعد. ويبيّن الشكل {{fig:f-arch}} كيفية تفاعلها.</p>
+
+<figure id="f-arch">
+<svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" font-family="Noto Kufi Arabic, Inter, Segoe UI, Arial" font-size="10.5">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker>
+  </defs>
+  <rect x="20" y="20" width="185" height="78" rx="10" fill="#ecfeff" stroke="#0e7490" stroke-width="1.5"/>
+  <text x="112" y="45" text-anchor="middle" font-weight="700" fill="#0f172a">الطلبة والمسؤول</text>
+  <text x="112" y="64" text-anchor="middle" fill="#334155">حسابات إيثريوم</text>
+  <text x="112" y="82" text-anchor="middle" fill="#334155">Remix Desktop / محفظة</text>
+  <rect x="248" y="20" width="185" height="78" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="340" y="45" text-anchor="middle" font-weight="700" fill="#0f172a">خط إنتاج الذكاء الاصطناعي</text>
+  <text x="340" y="64" text-anchor="middle" fill="#334155" direction="ltr">traits → prompt → SD-Turbo</text>
+  <text x="340" y="82" text-anchor="middle" fill="#334155">CID + بيانات ERC-721</text>
+  <rect x="476" y="20" width="185" height="78" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="568" y="45" text-anchor="middle" font-weight="700" fill="#0f172a" direction="ltr">IPFS</text>
+  <text x="568" y="64" text-anchor="middle" fill="#334155" direction="ltr">node-N.jpg → bafkrei…</text>
+  <text x="568" y="82" text-anchor="middle" fill="#334155" direction="ltr">node-N.json → bafkrei…</text>
+  <rect x="20" y="170" width="641" height="160" rx="12" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="650" y="190" text-anchor="start" font-weight="700" fill="#0f172a">إيثريوم (محلي: Ganache 2.7.1، معرّف السلسلة 1337، تحديث Merge)</text>
+  <rect x="40" y="210" width="255" height="100" rx="10" fill="#fff" stroke="#0e7490" stroke-width="1.5"/>
+  <text x="167" y="235" text-anchor="middle" font-weight="700" fill="#0e7490" direction="ltr">PortunusCoin (ERC-20)</text>
+  <text x="167" y="255" text-anchor="middle" fill="#334155">معروض ثابت ⁦1,000,000 PTC⁩</text>
+  <text x="167" y="273" text-anchor="middle" fill="#334155" direction="ltr">claimFaucet() · rewardStudent()</text>
+  <text x="167" y="290" text-anchor="middle" fill="#334155" direction="ltr">approve / transferFrom</text>
+  <rect x="386" y="210" width="255" height="100" rx="10" fill="#fff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="513" y="235" text-anchor="middle" font-weight="700" fill="#6d28d9" direction="ltr">SentientNodes (ERC-721)</text>
+  <text x="513" y="255" text-anchor="middle" fill="#334155">⁦mint(ipfs://CID)⁩ مقابل ⁦50 PTC⁩</text>
+  <text x="513" y="273" text-anchor="middle" fill="#334155">⁦tokenURI(id)⁩ · الحد الأقصى 1,000</text>
+  <text x="513" y="290" text-anchor="middle" fill="#334155" direction="ltr">evolveNode() → ERC-4906</text>
+  <line x1="386" y1="262" x2="297" y2="262" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="341" y="254" text-anchor="middle" font-size="9" fill="#334155" direction="ltr">transferFrom</text>
+  <text x="341" y="276" text-anchor="middle" font-size="9" fill="#334155" direction="ltr">50 PTC</text>
+  <line x1="205" y1="48" x2="246" y2="48" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="433" y1="48" x2="474" y2="48" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="248" y1="78" x2="207" y2="78" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="90" y1="98" x2="90" y2="208" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="170" y1="98" x2="450" y2="208" stroke="#334155" stroke-width="1.6" marker-end="url(#ah)"/>
+  <line x1="600" y1="210" x2="600" y2="100" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ah)"/>
+  <rect x="386" y="355" width="255" height="48" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="513" y="375" text-anchor="middle" font-weight="700" fill="#0f172a">حساب أوراكل الذكاء الاصطناعي</text>
+  <text x="513" y="393" text-anchor="middle" fill="#334155">يعيد توليد الرسم ثم يطوّر الرمز</text>
+  <line x1="513" y1="355" x2="513" y2="312" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#ahp)"/>
+  <path d="M386,378 C300,378 300,110 330,100" fill="none" stroke="#6d28d9" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ahp)"/>
+  <g font-size="9" font-weight="700" fill="#fff" font-family="Inter, Segoe UI, Arial">
+    <circle cx="226" cy="36" r="8" fill="#0e7490"/><text x="226" y="39" text-anchor="middle" direction="ltr">1</text>
+    <circle cx="454" cy="36" r="8" fill="#0e7490"/><text x="454" y="39" text-anchor="middle" direction="ltr">2</text>
+    <circle cx="226" cy="90" r="8" fill="#0e7490"/><text x="226" y="93" text-anchor="middle" direction="ltr">3</text>
+    <circle cx="76" cy="150" r="8" fill="#0e7490"/><text x="76" y="153" text-anchor="middle" direction="ltr">4</text>
+    <circle cx="300" cy="150" r="8" fill="#0e7490"/><text x="300" y="153" text-anchor="middle" direction="ltr">5</text>
+    <circle cx="614" cy="150" r="8" fill="#b45309"/><text x="614" y="153" text-anchor="middle" direction="ltr">6</text>
+    <circle cx="527" cy="333" r="8" fill="#6d28d9"/><text x="527" y="336" text-anchor="middle" direction="ltr">7</text>
+  </g>
+  <g font-size="9.5" fill="#0f172a">
+    <text x="104" y="135" direction="ltr" text-anchor="start">approve · claimFaucet</text>
+    <text x="316" y="141" direction="ltr" text-anchor="start">mint(ipfs://CID)</text>
+    <text x="606" y="126" text-anchor="start">يُحَلّ tokenURI</text>
+    <text x="606" y="140" text-anchor="start">إلى محتوى IPFS</text>
+    <text x="541" y="340" direction="ltr" text-anchor="start">evolveNode(id, URI)</text>
+  </g>
+</svg>
+<figcaption>بنية النظام. تتبع الأرقام مسار البيانات الموصوف في القسم 3.3، وتمثّل الخطوط المتقطّعة عمليات قراءة خارج السلسلة.</figcaption>
+</figure>
+
+<h3 id="s3-2"><span class="num">3.2</span> المكوّنات</h3>
+<table class="data">
+<thead><tr><th>المكوّن</th><th>التقنية</th><th>المسؤولية</th><th>سبب وضعه في هذا الموقع</th></tr></thead>
+<tbody>
+<tr><td>PortunusCoin</td><td>Solidity، ERC-20</td><td>الأرصدة، الصنبور، المكافآت، المدفوعات</td><td>يجب أن يكون نقل القيمة غير معتمد على الثقة وقابلًا للتدقيق.</td></tr>
+<tr><td>SentientNodes</td><td>Solidity، ERC-721 + ERC-4906</td><td>الملكية، قواعد السكّ، مؤشّر البيانات الوصفية</td><td>يجب أن تُفرض الملكية والندرة بالإجماع.</td></tr>
+<tr><td>خط إنتاج الذكاء الاصطناعي</td><td>Python، diffusers، SD-Turbo</td><td>الرسومات، البيانات الوصفية، المعرّفات</td><td>لا يمكن تشغيل الحسابات الثقيلة والنماذج على السلسلة.</td></tr>
+<tr><td>IPFS</td><td>CIDv1 (raw، SHA-256)</td><td>تخزين الصور وملفات JSON</td><td>يكلّف التخزين على السلسلة نحو 20,000 وحدة غاز لكل 32 بايتًا؛ وصورة بحجم 150 كيلوبايت تتطلّب نحو 94 مليون وحدة غاز، أي 14 ضعف حدّ الكتلة في Ganache.</td></tr>
+<tr><td>Ganache</td><td>Ganache UI 2.7.1 (النواة 7.7.3)</td><td>شبكة إيثريوم محلية</td><td>سلسلة تطوير مجانية وفورية وقابلة للمراقبة بالكامل.</td></tr>
+<tr><td>Remix Desktop</td><td>Remix IDE 2.5.1 ضمن Electron</td><td>الترجمة، النشر، التفاعل، الطرفية</td><td>أداة واحدة لدورة حياة العقد كاملة.</td></tr>
+</tbody></table>
+
+<h3 id="s3-3"><span class="num">3.3</span> مسار البيانات من البداية إلى النهاية</h3>
+<ol class="steps">
+  <li><b>السمات.</b> يُترجَم الإنجاز (مثل «Blockchain Pioneer») إلى سمات للشارة: صنف العقدة، واللون الأساسي، ومستوى التطوّر.</li>
+  <li><b>التوليد والتثبيت.</b> يبني خط الإنتاج موجِّهًا من السمات، ويرسم الصورة بنموذج SD-Turbo، ويحسب معرّفها، ثم يكتب ملف JSON للبيانات الوصفية وفق ERC-721 (مع كتلة <code>ai_provenance</code>) ويحسب معرّفه. ثم يُثبَّت الملفان على IPFS.</li>
+  <li><b>رابط الرمز.</b> يُعيد خط الإنتاج الرابط <code>ipfs://&lt;metadata CID&gt;</code>.</li>
+  <li><b>الموافقة على الدفع.</b> يمتلك الطالب رموز PTC (من الصنبور أو المكافأة) فيستدعي <code>approve(SentientNodes, 50 PTC)</code> على عقد PortunusCoin.</li>
+  <li><b>السكّ.</b> يستدعي الطالب <code>mint(uri)</code>، فيتحقّق عقد SentientNodes من الرابط، ويسحب 50 PTC إلى الخزينة عبر <code>transferFrom</code>، ويسكّ المعرّف التالي ويخزّن الرابط.</li>
+  <li><b>العرض.</b> تستدعي أي محفظة <code>tokenURI(id)</code> وتحلّ رابط IPFS وتقرأ ملف JSON وتحمّل الصورة.</li>
+  <li><b>التطوّر.</b> عندما يحقّق الطالب إنجازًا جديدًا، يعيد الأوراكل توليد رسم المستوى الثاني ويستدعي <code>evolveNode(id, newURI)</code>، فيُطلق العقد حدث <code>MetadataUpdate</code> المعرَّف في ERC-4906.</li>
+</ol>
+
+<h3 id="s3-4"><span class="num">3.4</span> نموذج الثقة ومشكلة الأوراكل</h3>
+<p>لا يستطيع العقد الذكي رصد العالم الخارجي: فهو لا يستطيع التحقّق من أنّ صورة ما أنتجها نموذج ذكاء اصطناعي فعلًا، ولا من أنّ طالبًا قد حصل على علامة معيّنة فعلًا. وكل مكوّن يُدخل مثل هذه المعلومات إلى السلسلة يُسمّى <b>أوراكل</b> ولا بدّ من الوثوق به. لذلك أبقى التصميم سلطة الأوراكل ضيّقة عمدًا: فحساب <code>aiOracle</code> لا يستطيع إلا تغيير مؤشّر البيانات الوصفية لرموز <i>موجودة</i> عبر <code>evolveNode</code>، ولا يمكنه السكّ ولا نقل الرموز ولا تحريك PTC ولا تغيير الأسعار. كما أنّ مكافآت PTC محصورة في مالك العقد (الجامعة)، ويحمل كل منها مبرّرًا علنيًا في سجلّ أحداثه. ويناقش الفصل 12 كيف يمكن للتواقيع أو بيئات التنفيذ الموثوقة أو براهين المعرفة الصفرية للاستدلال أن تقلّل هذه الثقة أكثر.</p>
+
+<!-- ===================================================================== 4 -->
+<h2 id="ch4"><span class="num">4</span> تصميم العقود الذكية</h2>
+<h3 id="s4-1"><span class="num">4.1</span> الخيارات الهندسية</h3>
+<table class="data">
+<thead><tr><th>الخيار</th><th>القيمة</th><th>المبرّر</th></tr></thead>
+<tbody>
+<tr><td>المكتبة</td><td>OpenZeppelin Contracts <b>5.4.0</b> مع تثبيت الإصدار في الاستيراد (<code>@openzeppelin/contracts@5.4.0/…</code>)</td><td>تطبيقات قياسية مدقَّقة؛ ويضمن تثبيت الإصدار ترجمة قابلة لإعادة الإنتاج في Remix.</td></tr>
+<tr><td>إصدار المكتبة</td><td>5.4.0 وليس 5.6.x</td><td>تستعمل الإصدارات ≥ 5.5 التعليمات <code>MCOPY</code>/<code>TLOAD</code> ‏(Cancun). وقد تحقّقنا من أنّ الإصدارات 5.0.2–5.4.0 تُترجَم لـ<code>paris</code> بينما لا يُترجَم الإصداران 5.5.0 و5.6.1.</td></tr>
+<tr><td>المترجِم / EVM</td><td>solc 0.8.34، ‏EVM ‏<b>paris</b>، المُحسِّن 200 دورة</td><td>يشغّل Ganache 2.7.1 تحديث Merge (دون <code>PUSH0</code> و<code>MCOPY</code> و<code>TSTORE</code>).</td></tr>
+<tr><td>الحماية من إعادة الدخول</td><td><code>ReentrancyGuard</code> (قائم على التخزين)</td><td>النسخة القائمة على التخزين المؤقت تتطلّب Cancun.</td></tr>
+<tr><td>الأخطاء</td><td>أخطاء مخصّصة (<code>FaucetCooldownActive</code>، …)</td><td>أرخص من رسائل الإلغاء النصية، ويمكن فكّ ترميزها مع وسائطها.</td></tr>
+</tbody></table>
+
+<h3 id="s4-2"><span class="num">4.2</span> العقد PortunusCoin ‏(ERC-20)</h3>
+<p>يسكّ PortunusCoin معروضه كاملًا مرة واحدة في دالة الإنشاء (constructor): ‏500,000 PTC للناشر (خزينة الجامعة) و500,000 PTC للعقد نفسه الذي يؤدّي دور احتياطي الصنبور والمكافآت. ولا توجد <b>أي دالة سكّ عامة</b>، لذا لا يمكن أن يزداد المعروض أبدًا؛ فالصنبور والمكافآت <i>ينقلان</i> الرموز من الاحتياطي فحسب.</p>
+<table class="data">
+<thead><tr><th>الدالة</th><th>المستدعي</th><th>الأثر</th></tr></thead>
+<tbody>
+<tr><td><code>claimFaucet()</code></td><td>أي شخص</td><td>يرسل <code>faucetAmount</code> (100 PTC) من الاحتياطي؛ مطالبة واحدة لكل عنوان كل <code>faucetCooldown</code> (24 ساعة).</td></tr>
+<tr><td><code>rewardStudent(student, amount, reason)</code></td><td>المالك</td><td>يدفع للطالب من الاحتياطي ويُطلق الحدث <code>StudentRewarded</code> مع مبرّر نصي.</td></tr>
+<tr><td><code>setFaucetSettings(amount, cooldown)</code></td><td>المالك</td><td>يضبط الصنبور دون المساس بالمعروض.</td></tr>
+<tr><td><code>faucetReserve()</code>، <code>nextClaimTime(a)</code></td><td>قراءة</td><td>الاحتياطي المتبقي؛ والموعد التالي المسموح فيه بالمطالبة.</td></tr>
+<tr><td>معيار ERC-20</td><td>أي شخص</td><td><code>transfer</code>، <code>approve</code>، <code>transferFrom</code>، <code>balanceOf</code>، <code>allowance</code>، …</td></tr>
+</tbody></table>
+<p>يتّبع الصنبور نمط <i>«التحقّق ثم التأثير ثم التفاعل»</i>: يتحقّق من فترة التهدئة ومن الاحتياطي، ثم يسجّل وقت المطالبة، ولا ينقل الرموز إلا بعد ذلك:</p>
+<!--EXCERPT contracts/PortunusCoin.sol solidity | function claimFaucet()-->
+
+<h3 id="s4-3"><span class="num">4.3</span> العقد SentientNodes ‏(ERC-721)</h3>
+<p>يرث SentientNodes كلًّا من <code>ERC721</code> و<code>ERC721URIStorage</code> (روابط خاصة بكل رمز وأحداث ERC-4906) و<code>Ownable</code> و<code>ReentrancyGuard</code>. رمز الدفع ثابت (<code>immutable</code>)، والمجموعة محدودة بـ<code>MAX_SUPPLY = 1,000</code>، وتبدأ معرّفات الرموز من 1.</p>
+<table class="data">
+<thead><tr><th>الدالة</th><th>المستدعي</th><th>الأثر</th></tr></thead>
+<tbody>
+<tr><td><code>mint(metadataURI)</code></td><td>أي شخص (بعد <code>approve</code>)</td><td>يتحقّق من المعروض ومن البادئة <code>ipfs://</code>، ويسحب <code>mintPrice</code> من PTC إلى الخزينة، ويسكّ المعرّف التالي، ويخزّن الرابط، ويُطلق <code>NodeMinted</code>.</td></tr>
+<tr><td><code>evolveNode(id, newURI)</code></td><td>المالك أو <code>aiOracle</code></td><td>يستبدل رابط البيانات الوصفية لرمز موجود، ويُطلق <code>MetadataUpdate</code> و<code>NodeEvolved</code>.</td></tr>
+<tr><td><code>setMintPrice</code>، <code>setTreasury</code>، <code>setAIOracle</code></td><td>المالك</td><td>الإدارة.</td></tr>
+<tr><td><code>tokenURI</code>، <code>ownerOf</code>، <code>totalMinted</code></td><td>قراءة</td><td>الاطّلاع على البيانات.</td></tr>
+</tbody></table>
+<p>يفصّل الشكل {{fig:f-seq}} معاملة السكّ. ونلاحظ أنّ عدّاد الرموز يتقدّم قبل أي استدعاء خارجي، وأنّ الدالة محميّة بـ<code>nonReentrant</code> لأنّ <code>_safeMint</code> يستدعي المستلِم إن كان عقدًا.</p>
+
+<figure id="f-seq">
+<svg viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg" font-family="Noto Kufi Arabic, Inter, Segoe UI, Arial" font-size="10">
+  <defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <g font-weight="700" text-anchor="middle">
+    <rect x="30" y="12" width="130" height="30" rx="6" fill="#ecfeff" stroke="#0e7490"/><text x="95" y="31">الطالب</text>
+    <rect x="275" y="12" width="130" height="30" rx="6" fill="#ecfeff" stroke="#0e7490"/><text x="340" y="31" direction="ltr">PortunusCoin</text>
+    <rect x="520" y="12" width="130" height="30" rx="6" fill="#f5f3ff" stroke="#6d28d9"/><text x="585" y="31" direction="ltr">SentientNodes</text>
+  </g>
+  <g stroke="#94a3b8" stroke-dasharray="4 4"><line x1="95" y1="42" x2="95" y2="350"/><line x1="340" y1="42" x2="340" y2="350"/><line x1="585" y1="42" x2="585" y2="350"/></g>
+  <g stroke="#334155" stroke-width="1.4" fill="none">
+    <line x1="95" y1="70" x2="338" y2="70" marker-end="url(#sa)"/>
+    <line x1="95" y1="115" x2="583" y2="115" marker-end="url(#sa)"/>
+    <line x1="585" y1="205" x2="342" y2="205" marker-end="url(#sa)"/>
+    <line x1="585" y1="318" x2="97" y2="318" stroke-dasharray="5 3" marker-end="url(#sa)"/>
+  </g>
+  <text x="105" y="64" direction="ltr" text-anchor="start">1. approve(SentientNodes, 50 PTC) → Approval</text>
+  <text x="105" y="109" direction="ltr" text-anchor="start">2. mint("ipfs://bafkrei…")</text>
+  <rect x="590" y="128" width="88" height="62" rx="5" fill="#fff" stroke="#cbd5e1"/>
+  <g font-size="8.5" text-anchor="middle"><text x="634" y="143">تحقّق: المعروض</text><text x="634" y="156">والبادئة ⁦ipfs://⁩</text><text x="634" y="171">تأثير: المعرّف التالي</text><text x="634" y="184" direction="ltr">nonReentrant</text></g>
+  <text x="350" y="199" direction="ltr" text-anchor="start">3. transferFrom(student, treasury, 50 PTC) → Transfer</text>
+  <rect x="590" y="220" width="88" height="84" rx="5" fill="#fff" stroke="#cbd5e1"/>
+  <g font-size="8.5" text-anchor="middle" font-family="Inter, Segoe UI, Arial"><text x="634" y="236" direction="ltr">4. _safeMint</text><text x="634" y="248" direction="ltr">→ Transfer</text><text x="634" y="264" direction="ltr">5. _setTokenURI</text><text x="634" y="276" direction="ltr">→ MetadataUpdate</text><text x="634" y="294" direction="ltr">6. NodeMinted</text></g>
+  <text x="575" y="312" text-anchor="start">يُعاد tokenId (أربعة أحداث في معاملة ذرّية واحدة)</text>
+</svg>
+<figcaption>تسلسل السكّ المدفوع. الخطوات من 2 إلى 6 معاملة واحدة: فإذا فشل أي تحقّق أو فشل الدفع، لا يُسكّ أي شيء.</figcaption>
+</figure>
+
+<!--EXCERPT contracts/SentientNodes.sol solidity | function mint(string calldata metadataURI)-->
+<p>دالة البيانات الوصفية الديناميكية والتحقّق من الرابط:</p>
+<!--EXCERPT contracts/SentientNodes.sol solidity | function evolveNode(-->
+<!--EXCERPT contracts/SentientNodes.sol solidity | function _isIpfsURI(-->
+
+<h3 id="s4-4"><span class="num">4.4</span> الأحداث والأخطاء</h3>
+<table class="data">
+<thead><tr><th>العقد</th><th>الأحداث</th><th>الأخطاء المخصّصة</th></tr></thead>
+<tbody>
+<tr><td>PortunusCoin</td><td><code>FaucetClaimed</code>، <code>StudentRewarded</code>، <code>FaucetSettingsUpdated</code> (+ أحداث ERC-20: <code>Transfer</code>، <code>Approval</code>)</td><td><code>FaucetCooldownActive(nextClaimAt)</code>، <code>InsufficientReserve(available, requested)</code></td></tr>
+<tr><td>SentientNodes</td><td><code>NodeMinted</code>، <code>NodeEvolved</code>، <code>MintPriceUpdated</code>، <code>TreasuryUpdated</code>، <code>AIOracleUpdated</code> (+ <code>Transfer</code>، <code>MetadataUpdate</code>)</td><td><code>MaxSupplyReached</code>، <code>InvalidMetadataURI</code>، <code>ZeroAddress</code>، <code>NotAuthorized</code> (+ أخطاء OpenZeppelin)</td></tr>
+</tbody></table>
+
+<!-- ===================================================================== 5 -->
+<h2 id="ch5"><span class="num">5</span> خط إنتاج الذكاء الاصطناعي</h2>
+<h3 id="s5-1"><span class="num">5.1</span> مراحل خط الإنتاج</h3>
+<figure id="f-pipe">
+<svg viewBox="0 0 680 150" xmlns="http://www.w3.org/2000/svg" font-family="Noto Kufi Arabic, Inter, Segoe UI, Arial" font-size="10.5">
+  <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <g text-anchor="middle">
+    <rect x="5" y="20" width="98" height="52" rx="8" fill="#ecfeff" stroke="#0e7490"/><text x="54" y="42" font-weight="700">السمات</text><text x="54" y="60" font-size="8.5">الصنف · اللون · المستوى</text>
+    <rect x="118" y="20" width="98" height="52" rx="8" fill="#ecfeff" stroke="#0e7490"/><text x="167" y="42" font-weight="700">الموجِّه</text><text x="167" y="60" font-size="8.5">قالب ≤ 77 رمزًا</text>
+    <rect x="231" y="20" width="98" height="52" rx="8" fill="#f5f3ff" stroke="#6d28d9"/><text x="280" y="42" font-weight="700" direction="ltr">SD-Turbo</text><text x="280" y="60" font-size="8.5">4 خطوات · بذرة</text>
+    <rect x="344" y="20" width="98" height="52" rx="8" fill="#f5f3ff" stroke="#6d28d9"/><text x="393" y="42" font-weight="700">الصورة</text><text x="393" y="60" font-size="8.5" direction="ltr">JPEG ‏512² ≤ 256 KiB</text>
+    <rect x="457" y="20" width="98" height="52" rx="8" fill="#fffbeb" stroke="#b45309"/><text x="506" y="42" font-weight="700">معرّف الصورة</text><text x="506" y="60" font-size="8.5" direction="ltr">CIDv1 raw sha-256</text>
+    <rect x="570" y="20" width="105" height="52" rx="8" fill="#fffbeb" stroke="#b45309"/><text x="622" y="42" font-weight="700">البيانات الوصفية</text><text x="622" y="60" font-size="8.5">JSON + المصدر</text>
+    <rect x="457" y="96" width="218" height="44" rx="8" fill="#0f172a"/><text x="566" y="123" fill="#fff" font-weight="700" font-family="Inter, Segoe UI, Arial" direction="ltr">tokenURI = ipfs://&lt;metadata CID&gt;</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.4"><line x1="103" y1="46" x2="116" y2="46" marker-end="url(#pa)"/><line x1="216" y1="46" x2="229" y2="46" marker-end="url(#pa)"/><line x1="329" y1="46" x2="342" y2="46" marker-end="url(#pa)"/><line x1="442" y1="46" x2="455" y2="46" marker-end="url(#pa)"/><line x1="555" y1="46" x2="568" y2="46" marker-end="url(#pa)"/><line x1="622" y1="72" x2="622" y2="94" marker-end="url(#pa)"/></g>
+</svg>
+<figcaption>مراحل البرنامج <code>ai-pipeline/generate_nft.py</code>. يُنتج أمر واحد الصورة والمعرّفين والبيانات الوصفية ورابط الرمز المستعمل في <code>mint()</code>.</figcaption>
+</figure>
+
+<h3 id="s5-2"><span class="num">5.2</span> هندسة الموجِّه المعتمدة على السمات</h3>
+<p>لا يُكتب الموجِّه يدويًا لكل شارة، بل يُنتَج من قالب ثابت تُملأ خاناته من سمات الرمز، فتتطابق الصورة دائمًا مع قائمة السمات المسجّلة على السلسلة:</p>
+<pre class="code"><code><span class="ln">futuristic 3D isometric collector's badge of decentralized artificial intelligence,</span><span class="ln">{CLASS_MOTIF}, glowing neural network nodes linked by golden blockchain cubes, {EVOLUTION},</span><span class="ln">dark obsidian background, {CORE_COLOR} and purple rim lighting, Octane render, 8k,</span><span class="ln">Unreal Engine 5 style, centered NFT avatar</span></code></pre>
+<table class="data">
+<thead><tr><th>السمة</th><th>القيمة ← النص المُدرَج في الموجِّه</th></tr></thead>
+<tbody>
+<tr><td>صنف العقدة (Node Class)</td><td dir="ltr" style="text-align:left">Oracle → “a radiant all-seeing eye at its core” · Sentinel → “a crystalline shield lattice” · Scholar → “holographic books orbiting the core” · Architect → “precise geometric scaffolding”</td></tr>
+<tr><td>اللون الأساسي (Core Color)</td><td dir="ltr" style="text-align:left">Neon Cyan · Solar Gold · Emerald · Crimson</td></tr>
+<tr><td>مستوى التطوّر (Evolution Level)</td><td dir="ltr" style="text-align:left">1 → “a sparse network of a few nodes” · 2 → “a dense branching network with brighter energy” · 3 → “a vast radiant constellation of nodes with a halo”</td></tr>
+</tbody></table>
+<p>تجاوزت النسخة الأولى من القالب حدّ 77 رمزًا نصيًا لمُرمِّز CLIP، فتجاهل النموذج كلماته الأخيرة دون أي تنبيه. أمّا القالب النهائي فقد قيس بأداة الترميز الخاصة بالنموذج نفسه: أطول تركيبة ممكنة تبلغ <b>73 رمزًا</b>، فلا تضيع أي سمة أبدًا.</p>
+
+<h3 id="s5-3"><span class="num">5.3</span> النموذج والمعاملات</h3>
+<table class="data kv">
+<tbody>
+<tr><td>النموذج</td><td><code>stabilityai/sd-turbo</code> (منصّة Hugging Face)، أوزان fp16 تُرفع إلى fp32 للاستدلال على المعالج المركزي</td></tr>
+<tr><td>المكتبات</td><td>diffusers 0.35.1، ‏transformers 4.57.1، ‏PyTorch 2.14.1 (CPU)</td></tr>
+<tr><td>أخذ العيّنات</td><td>4 خطوات استدلال، معامل التوجيه 0.0 (درِّب SD-Turbo دون توجيه خالٍ من المصنِّف)، الدقّة 512 × 512</td></tr>
+<tr><td>العشوائية</td><td><code>torch.Generator("cpu").manual_seed(seed)</code>، وتُحفظ البذرة في البيانات الوصفية</td></tr>
+<tr><td>المُخرَج</td><td>JPEG بجودة 92، من 88 إلى 149 كيلوبايت للصورة (دون حدّ الكتلة الواحدة في IPFS وهو 256 كيلوبايت)</td></tr>
+<tr><td>السرعة</td><td>من 42 إلى 65 ثانية للصورة عندما يكون النموذج محمَّلًا؛ ونحو 85 ثانية للتشغيل الكامل مع تحميل النموذج (معالج حاسوب محمول)</td></tr>
+<tr><td>اختيار البذرة</td><td>رُسمت ثلاث بذور لكل صنف واحتُفظ بأوضحها (فالانتقاء جزء من العملية الإبداعية، والبذرة المختارة مسجّلة)</td></tr>
+</tbody></table>
+
+<h3 id="s5-4"><span class="num">5.4</span> قابلية إعادة الإنتاج</h3>
+<p>لأنّ المولِّد مُهيَّأ ببذرة ثابتة ولأنّ الحساب يجري على المعالج المركزي، فإنّ التوليد حتمي. وقد تحقّقنا من ذلك تجريبيًا: فالصور المرشّحة التي أُنتجت أثناء اختيار البذور والصور النهائية التي أنتجها خط الإنتاج لاحقًا، في عمليات منفصلة، <b>متطابقة بايتًا ببايت</b>، ومن ثمّ لها المعرّفات نفسها. وبوسع أي شخص يملك النموذج والموجِّه والبذرة المسجّلة في <code>ai_provenance</code> أن يعيد توليد الصورة ويتحقّق من أنّ بصمتها تطابق المعرّف المشار إليه على السلسلة؛ وهو ما يجعل المصدر الذكي لكل شارة قابلًا للتدقيق المستقل.</p>
+
+<h3 id="s5-5"><span class="num">5.5</span> العنونة بحسب المحتوى والبيانات الوصفية</h3>
+<p>يحسب خط الإنتاج المعرّفات بنفسه وفق الصيغة الواردة في القسم 2.4. وللتأكّد من أنّها هي بالضبط المعرّفات التي يُسندها IPFS، قورنت الدالة بالمستورِد الرسمي لـIPFS بلغة JavaScript (<code>ipfs-unixfs-importer</code>، CIDv1، أوراق خام)، فأعطى معرّفات مطابقة للملفات نفسها. لذا فإنّ رفع الملفات إلى أي خدمة تثبيت IPFS بنمط CIDv1 (مثل Pinata) يُنتج المعرّفات المخزّنة أصلًا على السلسلة. وتتبع البيانات الوصفية مخطط JSON القياسي لـERC-721 الذي تستعمله المحافظ والأسواق، مع كائن إضافي <code>ai_provenance</code>:</p>
+<!--CODE ai-pipeline/output/metadata/node-1-level-1.json json-->
+
+<h3 id="s5-6"><span class="num">5.6</span> المجموعة المولَّدة</h3>
+<figure id="f-gallery">
+<div class="gallery">
+  <div><img src="../../ai-pipeline/output/images/node-1-level-1.jpg"><div class="cap"><b>#1 Oracle</b> · Neon Cyan · seed 2026<br><span class="cid">{{m.node-1-level-1.image_cid}}</span></div></div>
+  <div><img src="../../ai-pipeline/output/images/node-2-level-1.jpg"><div class="cap"><b>#2 Sentinel</b> · Solar Gold · seed 777<br><span class="cid">{{m.node-2-level-1.image_cid}}</span></div></div>
+  <div><img src="../../ai-pipeline/output/images/node-3-level-1.jpg"><div class="cap"><b>#3 Scholar</b> · Emerald · seed 2026<br><span class="cid">{{m.node-3-level-1.image_cid}}</span></div></div>
+  <div><img src="../../ai-pipeline/output/images/node-4-level-1.jpg"><div class="cap"><b>#4 Architect</b> · Crimson · seed 421337<br><span class="cid">{{m.node-4-level-1.image_cid}}</span></div></div>
+  <div><img src="../../ai-pipeline/output/images/node-1-level-2.jpg"><div class="cap"><b>#1 evolved</b> · level 2 · seed 2026<br><span class="cid">{{m.node-1-level-2.image_cid}}</span></div></div>
+</div>
+<figcaption>الرسومات الخمس التي أنتجها خط الإنتاج بنموذج SD-Turbo، مع بذورها ومعرّفات صورها. سُكّت الشارتان #1 و#2 على Ganache، ثم طُوِّرت الشارة #1 إلى المستوى الثاني.</figcaption>
+</figure>
+<table class="data">
+<thead><tr><th>الشارة</th><th>الإنجاز</th><th>رابط الرمز (معرّف البيانات الوصفية)</th></tr></thead>
+<tbody>
+<tr><td>#1 Lattice of First Light (المستوى 1)</td><td>Blockchain Pioneer</td><td><code>ipfs://{{m.node-1-level-1.metadata_cid}}</code></td></tr>
+<tr><td>#1 Lattice of First Light (المستوى 2)</td><td>Top Grade – Blockchain Midterm</td><td><code>ipfs://{{m.node-1-level-2.metadata_cid}}</code></td></tr>
+<tr><td>#2 The Golden Bastion</td><td>Smart Contract Security Award</td><td><code>ipfs://{{m.node-2-level-1.metadata_cid}}</code></td></tr>
+<tr><td>#3 The Emerald Codex</td><td>AI Research Excellence</td><td><code>ipfs://{{m.node-3-level-1.metadata_cid}}</code></td></tr>
+<tr><td>#4 The Crimson Blueprint</td><td>DApp Architecture Prize</td><td><code>ipfs://{{m.node-4-level-1.metadata_cid}}</code></td></tr>
+</tbody></table>
+
+<!-- ===================================================================== 6 -->
+<h2 id="ch6"><span class="num">6</span> بيئة التطوير</h2>
+<h3 id="s6-1"><span class="num">6.1</span> Ganache: سلسلة كتل إيثريوم شخصية</h3>
+<p>استُعمل Ganache UI 2.7.1 لإنشاء مساحة عمل مخصّصة ودائمة باسم <b>PortunusCOIN-SentientNodes</b>. وتعرض الأشكال {{fig:f-g1}}–{{fig:f-g5}} إعداداتها. وأهمّ المعاملات: نقطة الوصول <code>http://127.0.0.1:7545</code>، ومعرّف الشبكة 5777 (معرّف السلسلة 1337)، وعشرة حسابات مموَّلة بـ100 إيثر تجريبي لكلّ منها، وحدّ غاز الكتلة 6,721,975، وتحديث <b>Merge</b> وهو أحدث تحديث يدعمه هذا الإصدار من Ganache.</p>
+<figure id="f-g1"><img src="../../screenshots/01_ganache_workspace.png"><figcaption>إنشاء مساحة العمل «PortunusCOIN-SentientNodes» في Ganache.</figcaption></figure>
+<figure id="f-g2"><img src="../../screenshots/02_ganache_server.png"><figcaption>إعدادات الخادم: واجهة RPC على 127.0.0.1، المنفذ 7545، معرّف الشبكة 5777.</figcaption></figure>
+<figure id="f-g3"><img src="../../screenshots/03_ganache_accounts_keys.png"><figcaption>الحسابات والمفاتيح: عشرة حسابات بـ100 إيثر لكلّ منها، مولَّدة من عبارة استرجاع HD (للاختبار فقط، ولا تُستعمل أبدًا على شبكة حقيقية).</figcaption></figure>
+<figure id="f-g4"><img src="../../screenshots/04_ganache_chain_hardfork.png"><figcaption>إعدادات السلسلة: حدّ الغاز 6,721,975، سعر الغاز 20 gwei، تحديث Merge الذي يفرض استهداف EVM ‏<code>paris</code>.</figcaption></figure>
+<figure id="f-g5"><img src="../../screenshots/05_ganache_running_accounts.png"><figcaption>سلسلة الكتل قيد التشغيل (الكتلة 0) مع حساباتها العشرة المموَّلة مسبقًا.</figcaption></figure>
+
+<h3 id="s6-2"><span class="num">6.2</span> Remix Desktop</h3>
+<p>يفتح Remix Desktop 1.3.0 ‏(Remix IDE 2.5.1) مجلّد المشروع مباشرة من القرص، فتكون العقود التي تُحرَّر في Remix هي ملفات المشروع نفسها. ويُنزّل مصادر OpenZeppelin المثبَّتة في المجلّد <code>.deps/</code> ويكتب نواتج الترجمة في <code>artifacts/</code>. كما استُعملت طرفيته المدمجة (Git Bash) لتشغيل خط إنتاج الذكاء الاصطناعي والفحوص الأمنية، بحيث يُدار المشروع كلّه من تطبيق واحد.</p>
+
+<h3 id="s6-3"><span class="num">6.3</span> الحسابات والأدوار</h3>
+<p>أُسند دورٌ لأربعة من حسابات Ganache العشرة وأُعيدت تسميتها في Remix (الشكل {{fig:f-r5}}):</p>
+<table class="data">
+<thead><tr><th>الدور</th><th>الترتيب في Ganache</th><th>العنوان</th><th>الاستعمال</th></tr></thead>
+<tbody>
+<tr><td>مسؤول الجامعة (University Admin)</td><td>0</td><td><code>{{cfg.admin}}</code></td><td>ينشر العقدين ويملكهما ويمنح المكافآت</td></tr>
+<tr><td>الطالبة أليس (Student Alice)</td><td>1</td><td><code>{{cfg.alice}}</code></td><td>تطالب برموز PTC وتسكّ الشارة #1</td></tr>
+<tr><td>الطالب بوب (Student Bob)</td><td>2</td><td><code>{{cfg.bob}}</code></td><td>يطالب برموز PTC ويسكّ الشارة #2</td></tr>
+<tr><td>أوراكل الذكاء الاصطناعي (AI Oracle)</td><td>3</td><td><code>{{cfg.oracle}}</code></td><td>يطوّر البيانات الوصفية للشارات</td></tr>
+</tbody></table>
+
+<!-- ===================================================================== 7 -->
+<h2 id="ch7"><span class="num">7</span> التنفيذ خطوة بخطوة</h2>
+<p>يعيد هذا الفصل عرض السيناريو الكامل كما نُفّذ فعليًا. وجميع العناوين وأرقام الكتل وقيم الغاز حقيقية ومأخوذة من السلسلة المحلية.</p>
+
+<h3 id="s7-1"><span class="num">7.1</span> فتح العقود وترجمتها</h3>
+<ol class="steps">
+  <li>في Remix Desktop، يُفتح مجلّد المشروع (<b>Open Folder</b> ← <code>NFT</code>)، فتظهر العقود ضمن <code>contracts/</code> (الشكل {{fig:f-r1}}).</li>
+  <li>في لوحة <b>Solidity Compiler</b>، يُبقى على المترجِم 0.8.34، وتُفتح <b>Advanced Configurations</b>، ويُضبط <b>EVM version = paris</b>، ويُفعَّل المُحسِّن بـ200 دورة.</li>
+  <li>يُترجَم <code>PortunusCoin.sol</code> ثم <code>SentientNodes.sol</code>، وتؤكّد علامة خضراء نجاح العملية (الشكلان {{fig:f-r2}} و{{fig:f-r3}}).</li>
+</ol>
+<figure id="f-r1"><img src="../../screenshots/06_remix_project_opened.png"><figcaption>المشروع مفتوحًا في Remix Desktop: مستكشف الملفات والعقد <code>PortunusCoin.sol</code>.</figcaption></figure>
+<figure id="f-r2"><img src="../../screenshots/07_remix_compile_portunuscoin.png"><figcaption>إعدادات المترجِم (0.8.34، ‏EVM paris، التحسين 200) وترجمة PortunusCoin بنجاح.</figcaption></figure>
+<figure id="f-r3"><img src="../../screenshots/08_remix_compile_sentientnodes.png"><figcaption>ترجمة SentientNodes بنجاح بالإعدادات نفسها.</figcaption></figure>
+
+<h3 id="s7-2"><span class="num">7.2</span> ربط Remix بـ Ganache</h3>
+<p>في لوحة <b>Deploy &amp; Run Transactions</b>، تُضبط البيئة على <b>Dev ← Ganache Provider</b>، ويُغيَّر المنفذ الافتراضي 8545 إلى نقطة وصول Ganache ‏<code>http://127.0.0.1:7545</code> (الشكل {{fig:f-r4}}). عندئذ يعرض Remix حسابات Ganache العشرة بأرصدتها البالغة 100 إيثر، وقد أُعيدت تسمية الحسابات الأربعة الأولى بحسب أدوارها (الشكل {{fig:f-r5}}). وعُطّل خيار «Verify Contract on Explorers» لأنّ السلسلة المحلية لا تملك مستكشف كتل.</p>
+<figure id="f-r4"><img src="../../screenshots/09_remix_ganache_provider.png"><figcaption>اختيار Ganache Provider ونقطة وصول JSON-RPC الخاصة به (المنفذ 7545).</figcaption></figure>
+<figure id="f-r5"><img src="../../screenshots/10_remix_ganache_accounts.png"><figcaption>حسابات Ganache داخل Remix بعد تسميتها: University Admin وStudent Alice وStudent Bob وAI Oracle.</figcaption></figure>
+
+<h3 id="s7-3"><span class="num">7.3</span> نشر العقد PortunusCoin</h3>
+<p>يُنشر PortunusCoin من حساب مسؤول الجامعة دون وسائط إنشاء. وتُعدَّن المعاملة في <b>الكتلة 1</b> (936,993 وحدة غاز)، ويحصل العقد على العنوان <code>{{cfg.ptc_address}}</code>. وتؤكّد قراءة العقد اقتصاديات الرمز: المعروض الكلّي 1,000,000 PTC، منها 500,000 PTC لدى المسؤول و500,000 PTC في احتياطي الصنبور (تُعرض القيم بالوحدات الأساسية، حيث <span class="ltr">1 PTC = 10<sup>18</sup></span>).</p>
+<figure id="f-r6"><img src="../../screenshots/11_remix_portunuscoin_deployed.png"><figcaption>PortunusCoin منشورًا على Ganache (الكتلة 1، ثلاثة سجلات: نقل الملكية وعمليتا السكّ الأوليتان).</figcaption></figure>
+<figure id="f-r7"><img src="../../screenshots/12_remix_portunuscoin_reads.png"><figcaption>عمليات القراءة: <code>totalSupply</code> و<code>balanceOf(admin)</code> و<code>faucetReserve</code>.</figcaption></figure>
+
+<h3 id="s7-4"><span class="num">7.4</span> نشر العقد SentientNodes</h3>
+<p>يأخذ SentientNodes وسيطَي إنشاء: عنوان PortunusCoin وسعر السكّ بالوحدات الأساسية (<code>50000000000000000000</code> = 50 PTC). ويُنشر في <b>الكتلة 2</b> (1,740,011 وحدة غاز) على العنوان <code>{{cfg.sn_address}}</code>. وبعد إعادة تشغيل Remix، يُعاد ربط عقد منشور مسبقًا عبر <b>Add Contract / At Address</b> باستعمال المصدر المترجَم كواجهة ABI (الشكل {{fig:f-r10}}).</p>
+<figure id="f-r8"><img src="../../screenshots/13_remix_deploy_sentientnodes_args.png"><figcaption>وسائط إنشاء SentientNodes: عنوان رمز الدفع وسعر السكّ.</figcaption></figure>
+<figure id="f-r9"><img src="../../screenshots/14_remix_sentientnodes_deployed.png"><figcaption>SentientNodes منشورًا على Ganache (الكتلة 2).</figcaption></figure>
+<figure id="f-r10"><img src="../../screenshots/15_remix_at_address.png"><figcaption>إعادة ربط PortunusCoin المنشور عبر «Add a deployed contract» ‏(At Address).</figcaption></figure>
+
+<h3 id="s7-5"><span class="num">7.5</span> توليد الرسومات والبيانات الوصفية</h3>
+<p>يُشغَّل خط إنتاج الذكاء الاصطناعي من الطرفية المدمجة في Remix Desktop. ويبيّن الشكل {{fig:f-ai1}} التشغيل الفعلي الذي أنتج الشارة #2: تُولَّد الصورة في 84.7 ثانية، ويُحسب معرّفها ومعرّف البيانات الوصفية، ثم يُطبع رابط الرمز الذي سيُمرَّر إلى <code>mint()</code>. ويعرض الشكل {{fig:f-ai2}} البيانات الوصفية الناتجة مفتوحة في محرّر Remix، بما فيها كتلة <code>ai_provenance</code>.</p>
+<figure id="f-ai1"><img src="../../screenshots/16_ai_pipeline_run.png"><figcaption>تشغيل <code>generate_nft.py</code> للشارة #2 ‏(Sentinel، ‏Solar Gold، البذرة 777) في طرفية Remix Desktop.</figcaption></figure>
+<figure id="f-ai2"><img src="../../screenshots/17_ai_metadata_json.png"><figcaption>البيانات الوصفية ERC-721 للشارة #1 مع معرّف الصورة والسمات ومصدر الذكاء الاصطناعي.</figcaption></figure>
+
+<h3 id="s7-6"><span class="num">7.6</span> مسار الطالب: المطالبة ثم الموافقة ثم السكّ</h3>
+<ol class="steps">
+  <li><b>المطالبة.</b> تستدعي الطالبة أليس <code>claimFaucet()</code> (الكتلة 3، 79,211 وحدة غاز)، فيصبح رصيدها 100 PTC (الشكل {{fig:f-s1}}).</li>
+  <li><b>الموافقة.</b> تأذن لعقد SentientNodes بإنفاق 50 PTC: <code>approve({{cfg.sn_address}}, 50000000000000000000)</code> (الكتلة 4، الشكل {{fig:f-s2}}).</li>
+  <li><b>السكّ.</b> تستدعي <code>mint("ipfs://{{m.node-1-level-1.metadata_cid}}")</code> (الكتلة 5، 192,693 وحدة غاز، الشكل {{fig:f-s3}}).</li>
+  <li><b>التحقّق.</b> تُعيد <code>ownerOf(1)</code> عنوان أليس، وتُعيد <code>tokenURI(1)</code> رابط IPFS (الشكل {{fig:f-s4}}). وتُظهر المعاملة بعد فكّ ترميزها (الشكل {{fig:f-s5}}) الأحداث الأربعة الواردة في الشكل {{fig:f-seq}}: حدث <code>Transfer</code> لرمز PTC بقيمة 50 PTC نحو الخزينة، وحدث <code>Transfer</code> للرمز NFT من العنوان الصفري، و<code>MetadataUpdate</code>، و<code>NodeMinted</code>.</li>
+</ol>
+<figure id="f-s1"><img src="../../screenshots/18_alice_claim_faucet.png"><figcaption>أليس تطالب بـ100 PTC من الصنبور، و<code>balanceOf</code> تؤكّد الرصيد الجديد.</figcaption></figure>
+<figure id="f-s2"><img src="../../screenshots/19_alice_approve.png"><figcaption>أليس تأذن لـ SentientNodes بتحصيل سعر السكّ البالغ 50 PTC.</figcaption></figure>
+<figure id="f-s3"><img src="../../screenshots/20_alice_mint.png"><figcaption>أليس تسكّ الشارة #1 برابط البيانات الوصفية المولَّدة بالذكاء الاصطناعي (الكتلة 5، أربعة سجلات).</figcaption></figure>
+<figure id="f-s4"><img src="../../screenshots/21_tokenuri_ownerof.png"><figcaption><code>tokenURI(1)</code> تُعيد رابط IPFS للبيانات الوصفية للشارة المسكوكة.</figcaption></figure>
+<figure id="f-s5"><img src="../../screenshots/22_mint_tx_details.png"><figcaption>معاملة السكّ بعد فكّ ترميزها: الحالة، الغاز، المُدخلات المفكوكة، والأحداث المُطلَقة.</figcaption></figure>
+
+<h3 id="s7-7"><span class="num">7.7</span> مسار الإدارة وأوراكل الذكاء الاصطناعي</h3>
+<p>يكافئ مسؤول الجامعة أليس بـ25 PTC مع المبرّر <span class="ltr"><i>“Top grade - Blockchain midterm”</i></span> (الكتلة 7). ويكون المبرّر جزءًا من مُدخلات المعاملة ومن الحدث <code>StudentRewarded</code>، فيُشكّل سجلًّا علنيًا دائمًا (الشكل {{fig:f-o1}}). ثم يعيّن المسؤول حساب أوراكل الذكاء الاصطناعي عبر <code>setAIOracle</code> (الكتلة 8، الشكل {{fig:f-o2}}). وبفضل الإنجاز الجديد، يولّد الأوراكل رسم المستوى الثاني للشارة #1 ويستدعي <span class="ltr"><code>evolveNode(1, "ipfs://{{m.node-1-level-2.metadata_cid}}")</code></span> (الكتلة 9). فيُطلق العقد الحدثين <code>MetadataUpdate</code> ‏(ERC-4906) و<code>NodeEvolved</code>، وتُعيد <code>tokenURI(1)</code> الآن الرابط الجديد (الشكلان {{fig:f-o3}} و{{fig:f-evolve}}).</p>
+<figure id="f-o1"><img src="../../screenshots/23_admin_reward_student.png"><figcaption><code>rewardStudent</code> مع مبرّر مسجّل على السلسلة (الكتلة 7، 40,169 وحدة غاز).</figcaption></figure>
+<figure id="f-o2"><img src="../../screenshots/24_admin_set_ai_oracle.png"><figcaption>المسؤول يعيّن حساب أوراكل الذكاء الاصطناعي، و<code>aiOracle()</code> تُعيد عنوانه.</figcaption></figure>
+<figure id="f-o3"><img src="../../screenshots/25_oracle_evolve_node.png"><figcaption>الأوراكل يطوّر الشارة #1: المُدخلات المفكوكة والحدثان <code>MetadataUpdate</code> و<code>NodeEvolved</code>، و<code>tokenURI(1)</code> تعرض الرابط الجديد.</figcaption></figure>
+<figure id="f-evolve">
+<div class="evolve" dir="ltr" style="max-width:62%; margin:0 auto;">
+  <img src="../../ai-pipeline/output/images/node-1-level-1.jpg"><div class="arrow">→</div><img src="../../ai-pipeline/output/images/node-1-level-2.jpg">
+</div>
+<figcaption>رمز ديناميكي: الشارة #1 قبل التطوير (المستوى 1، «شبكة متفرّقة من عقد قليلة») وبعده (المستوى 2، «شبكة كثيفة متفرّعة»)، بالبذرة نفسها 2026.</figcaption>
+</figure>
+
+<h3 id="s7-8"><span class="num">7.8</span> طالب ثانٍ</h3>
+<p>يكرّر الطالب بوب مسار الطالب (الكتل 10–12) باستعمال رسم Sentinel المولَّد في الشكل {{fig:f-ai1}}. فتُعيد <code>totalMinted()</code> القيمة 2، وتُعيد <code>ownerOf(2)</code> عنوان بوب (الشكل {{fig:f-bob}}).</p>
+<figure id="f-bob"><img src="../../screenshots/26_bob_mint_node2.png"><figcaption>بوب يسكّ الشارة #2، فتضمّ المجموعة الآن رمزين.</figcaption></figure>
+
+<h3 id="s7-9"><span class="num">7.9</span> النتيجة كما يراها Ganache</h3>
+<p>يعرض Ganache التاريخ نفسه من منظور سلسلة الكتل: 14 كتلة، وعدد معاملات كل حساب، وعمليات إنشاء العقود واستدعائها مع الغاز المستهلك، والبيانات الخام لكل معاملة. ويسرد الجدول 1 جميع معاملات السيناريو بعد فكّ ترميزها بواجهات العقود عبر البرنامج <code>tests/ganache-summary.js</code>.</p>
+<figure id="f-gx1"><img src="../../screenshots/30_ganache_accounts_after.png"><figcaption>الحسابات بعد السيناريو: الإيثر المنفَق على الغاز وعدد المعاملات لكل حساب.</figcaption></figure>
+<figure id="f-gx2"><img src="../../screenshots/31_ganache_blocks.png"><figcaption>الكتل الأربع عشرة المعدَّنة (تعدين تلقائي: معاملة واحدة في كل كتلة).</figcaption></figure>
+<figure id="f-gx3"><img src="../../screenshots/32_ganache_transactions.png"><figcaption>قائمة المعاملات: إنشاء عقد المهاجِم التجريبي، ثم سكّ بوب وموافقته ومطالبته.</figcaption></figure>
+<figure id="f-gx4"><img src="../../screenshots/33_ganache_mint_tx_detail.png"><figcaption>معاملة سكّ أليس في Ganache: المُرسِل، العقد، 192,693 وحدة غاز، الكتلة 5، والبيانات المرمّزة وفق ABI.</figcaption></figure>
+<figure id="f-gx5"><img src="../../screenshots/34_ganache_logs.png"><figcaption>سجلّ خادم Ganache: إعدادات بدء التشغيل (Merge، المنفذ 7545) وطلبات JSON-RPC الواردة.</figcaption></figure>
+<p><b>الجدول 1.</b> جميع معاملات السيناريو على السلسلة المحلية.</p>
+<!--TXTABLE-->
+
+<!-- ===================================================================== 8 -->
+<h2 id="ch8"><span class="num">8</span> الاختبار والتحقّق</h2>
+<h3 id="s8-1"><span class="num">8.1</span> مجموعة الاختبارات الآلية</h3>
+<p>يحتوي المجلّد <code>tests/</code> على مجموعة اختبارات مستقلة (<code>npm install</code> ثم <code>npm test</code>). فهي تترجم العقدين بالإعدادات نفسها المستعملة في Remix ‏(solc 0.8.34، ‏EVM paris، المُحسِّن 200)، وتشغّلهما على سلسلة داخلية مضبوطة على تحديث Merge مثل Ganache، وتتحقّق من 32 خاصية، فتنجح جميعها. كما أنّ قيم الغاز التي تقيسها لعمليات النشر مطابقة تمامًا لما سجّله Ganache، مما يؤكّد أنّ البيئتين تشغّلان الشيفرة التنفيذية نفسها.</p>
+<table class="data">
+<thead><tr><th>المجموعة</th><th>عدد الفحوص</th><th>أمثلة</th></tr></thead>
+<tbody>
+<tr><td>PortunusCoin</td><td class="num">11</td><td>توزيع المعروض، مقدار الصنبور، فترة التهدئة 24 ساعة، المكافآت للمالك فقط، حدّ الاحتياطي</td></tr>
+<tr><td>SentientNodes</td><td class="num">12</td><td>واجهتا ERC-721 وERC-4906، إلزامية الموافقة، الروابط <code>ipfs://</code> فقط، الدفع إلى الخزينة، استهلاك السماح</td></tr>
+<tr><td>البيانات الوصفية الديناميكية</td><td class="num">4</td><td>التطوير للمالك أو الأوراكل فقط، رفض الرمز غير الموجود، إطلاق الأحداث</td></tr>
+<tr><td>الاقتصاد ذو الحلقة المغلقة</td><td class="num">2</td><td>جعل الخزينة هي عقد الرمز يعيد تدوير المدفوعات إلى الاحتياطي</td></tr>
+<tr><td>إعادة الدخول</td><td class="num">1</td><td>صدّ مستلِم خبيث يعيد الدخول إلى <code>mint()</code></td></tr>
+<tr><td>الحدّ الأقصى للمعروض</td><td class="num">2</td><td>سكّ 1,000 رمز، ورفض الرمز رقم 1001</td></tr>
+<tr><td><b>المجموع</b></td><td class="num"><b>32 / 32</b></td><td></td></tr>
+</tbody></table>
+
+<h3 id="s8-2"><span class="num">8.2</span> الفحوص الأمنية على النشر الفعلي في Ganache</h3>
+<p>عندما تكون معاملة ما على وشك الفشل، ينبّه Remix أولًا إلى فشل تقدير الغاز (الشكل {{fig:f-sec1}}). وإرسالها رغم ذلك يُنتج معاملة مُلغاة تُعدَّن دون أن تغيّر شيئًا سوى الغاز المنفَق (الكتلة 6، الشكل {{fig:f-sec2}}). ولأنّ Ganache لا يُعيد بيانات الإلغاء إلى Remix، فإنّ اسم الخطأ المخصّص لا يظهر هناك. لذا يعيد البرنامج <code>tests/security-check.js</code> تنفيذ كل إجراء ممنوع كاستدعاء للقراءة فقط على العقود الحقيقية، ويفكّ ترميز الخطأ المخصّص من بيانات الإلغاء. ومع الخيار <code>--reentrancy</code> ينشر أيضًا العقد المهاجِم ويموّله ويحاكي الهجوم. وتنجح الفحوص التسعة كلّها (الشكل {{fig:f-sec3}}).</p>
+<figure id="f-sec1"><img src="../../screenshots/27_security_gas_estimation_failed.png"><figcaption>Remix ينبّه قبل إرسال معاملة ستُلغى (مطالبة ثانية بالصنبور خلال 24 ساعة).</figcaption></figure>
+<figure id="f-sec2"><img src="../../screenshots/28_security_forced_revert.png"><figcaption>عند فرض الإرسال: يعدّن Ganache المعاملة بوصفها مُلغاة، وتبقى الحالة دون تغيير.</figcaption></figure>
+<figure id="f-sec3"><img src="../../screenshots/29_security_checks.png"><figcaption>تشغيل <code>security-check.js --reentrancy</code> في Remix Desktop على العقود المنشورة: نجاح الفحوص التسعة مع الأخطاء المخصّصة المتوقّعة.</figcaption></figure>
+<table class="data">
+<thead><tr><th>#</th><th>المحاولة</th><th>النتيجة</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>أليس تطالب بالصنبور مرتين خلال 24 ساعة</td><td><code>FaucetCooldownActive(nextClaimAt)</code></td></tr>
+<tr><td>2</td><td>السكّ برابط <code>https://</code> قابل للتغيير</td><td><code>InvalidMetadataURI()</code></td></tr>
+<tr><td>3</td><td>السكّ دون الموافقة على PTC</td><td><code>ERC20InsufficientAllowance(spender, 0, 50 PTC)</code></td></tr>
+<tr><td>4</td><td>طالب يستدعي <code>rewardStudent</code></td><td><code>OwnableUnauthorizedAccount(student)</code></td></tr>
+<tr><td>5</td><td>طالب يغيّر سعر السكّ</td><td><code>OwnableUnauthorizedAccount(student)</code></td></tr>
+<tr><td>6</td><td>مالكة الرمز تحاول تطوير شارتها بنفسها</td><td><code>NotAuthorized()</code></td></tr>
+<tr><td>7</td><td>المسؤول يطوّر رمزًا غير موجود</td><td><code>ERC721NonexistentToken(999)</code></td></tr>
+<tr><td>8</td><td>مكافأة تتجاوز الاحتياطي</td><td><code>InsufficientReserve(available, requested)</code></td></tr>
+<tr><td>9</td><td>إعادة الدخول عبر <code>onERC721Received</code></td><td><code>ReentrancyGuardReentrantCall()</code></td></tr>
+</tbody></table>
+
+<h3 id="s8-3"><span class="num">8.3</span> قياسات الغاز</h3>
+<div class="stat-row">
+  <div class="stat"><div class="v">936,993</div><div class="l">نشر PortunusCoin</div></div>
+  <div class="stat"><div class="v">1,740,011</div><div class="l">نشر SentientNodes</div></div>
+  <div class="stat"><div class="v">79,211</div><div class="l">claimFaucet()</div></div>
+  <div class="stat"><div class="v">192,693</div><div class="l">mint(ipfs://…)</div></div>
+</div>
+<p>السكّ هو أغلى عمليات المستخدم لأنه يكتب مالك الرمز والرصيد وسلسلة الرابط ذات 66 بايتًا (خانة للطول وثلاث خانات للبيانات)، وينقل رموز PTC. وحتى نشر SentientNodes لا يستهلك إلا 26% من حدّ غاز الكتلة في Ganache البالغ 6.7 مليون. وفي المقابل، فإنّ تخزين صورة واحدة بحجم 150 كيلوبايت على السلسلة سيكلّف نحو 94 مليون وحدة غاز، وهو ما يؤكّد صواب اختيار IPFS.</p>
+
+<!-- ===================================================================== 9 -->
+<h2 id="ch9"><span class="num">9</span> التحليل الأمني</h2>
+<table class="data">
+<thead><tr><th>التهديد</th><th>المعالجة في العقود</th><th>الدليل</th></tr></thead>
+<tbody>
+<tr><td>تضخيم المعروض (حتى مع سرقة مفتاح المالك)</td><td>لا توجد دالة سكّ: المعروض ثابت عند النشر، والمكافآت تأتي من احتياطي محدود</td><td>اختبار «الصنبور لا يغيّر المعروض الكلّي»</td></tr>
+<tr><td>الاستيلاء على أموال المستخدمين</td><td>الدفع بالسحب مع <code>approve</code> صريح، بالمبلغ الدقيق، عبر <code>SafeERC20</code>، وسكّ ذرّي</td><td>الفحص 3، الشكل {{fig:f-s5}}</td></tr>
+<tr><td>إعادة الدخول أثناء <code>_safeMint</code></td><td>نمط «التحقّق ثم التأثير ثم التفاعل» + <code>nonReentrant</code></td><td>الفحص 9، اختبار الوحدة</td></tr>
+<tr><td>الإدارة غير المصرَّح بها</td><td><code>Ownable</code> على كل دوال الإدارة، ودور أوراكل منفصل بأدنى صلاحيات</td><td>الفحوص 4–6</td></tr>
+<tr><td>روابط رسومات قابلة للتغيير أو معطوبة</td><td>لا تُقبل إلا روابط <code>ipfs://</code> (عنونة بحسب المحتوى)</td><td>الفحص 2</td></tr>
+<tr><td>استنزاف الصنبور من عنوان واحد</td><td>فترة تهدئة 24 ساعة لكل عنوان واحتياطي محدود</td><td>الفحصان 1 و8</td></tr>
+<tr><td>السكّ المفرط</td><td><code>MAX_SUPPLY = 1,000</code></td><td>اختبار «السكّ رقم 1001 يُلغى»</td></tr>
+<tr><td>انجراف البناء وسلسلة التوريد</td><td>تثبيت الإصدار الدقيق للمكتبة في كل استيراد</td><td>تطابق الغاز بين Remix والاختبارات</td></tr>
+</tbody></table>
+<div class="warn"><span class="callout-title">القيود المعروفة</span>
+<p>(1) يمكن استغلال الصنبور بعدد كبير من العناوين (هجوم «سيبل»)؛ وهذا مقبول على شبكة اختبار، لكنّ النشر الفعلي يتطلّب التحقّق من الهوية (قائمة سماح مرتبطة بحسابات الجامعة أو مطالبات موقَّعة). (2) يختار المستخدم رابط بياناته الوصفية بنفسه؛ وينبغي في النسخة الفعلية اشتراط توقيع EIP-712 صادر عن خط إنتاج الذكاء الاصطناعي. (3) المفتاح الواحد للمالك نقطة فشل مركزية؛ وينبغي أن تملك العقدين محفظة متعددة التوقيعات مع آلية تأخير زمني. (4) يجب أن تبقى الملفات مثبَّتة على IPFS (عدّة خدمات تثبيت أو عقود تخزين على Filecoin).</p></div>
+
+<!-- ===================================================================== 10 -->
+<h2 id="ch10"><span class="num">10</span> اقتصاديات الرمز</h2>
+<div class="stat-row">
+  <div class="stat"><div class="v">1,000,000</div><div class="l">المعروض الكلّي لـPTC (ثابت)</div></div>
+  <div class="stat"><div class="v">100 / 24h</div><div class="l">الصنبور لكل عنوان</div></div>
+  <div class="stat"><div class="v">50 PTC</div><div class="l">سعر السكّ</div></div>
+  <div class="stat"><div class="v">1,000</div><div class="l">الحدّ الأقصى للشارات</div></div>
+</div>
+<figure id="f-econ">
+<svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" font-family="Noto Kufi Arabic, Inter, Segoe UI, Arial" font-size="10.5">
+  <defs><marker id="ea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <g text-anchor="middle">
+    <rect x="20" y="30" width="170" height="64" rx="10" fill="#ecfeff" stroke="#0e7490"/><text x="105" y="53" font-weight="700">احتياطي الصنبور والمكافآت</text><text x="105" y="72">عقد PortunusCoin</text><text x="105" y="88" font-size="9">⁦500,000 PTC⁩ في البداية</text>
+    <rect x="255" y="30" width="170" height="64" rx="10" fill="#f8fafc" stroke="#334155"/><text x="340" y="56" font-weight="700">الطلبة</text><text x="340" y="76">كسب · احتفاظ · إنفاق</text>
+    <rect x="490" y="30" width="170" height="64" rx="10" fill="#f5f3ff" stroke="#6d28d9"/><text x="575" y="53" font-weight="700" direction="ltr">SentientNodes</text><text x="575" y="72">السكّ = ⁦50 PTC⁩</text><text x="575" y="88" font-size="9">شارة نادرة (1,000 كحدّ أقصى)</text>
+    <rect x="255" y="150" width="170" height="64" rx="10" fill="#fffbeb" stroke="#b45309"/><text x="340" y="173" font-weight="700">الخزينة</text><text x="340" y="192">حساب الجامعة</text><text x="340" y="208" font-size="9">⁦500,000 PTC⁩ في البداية</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.5" fill="none">
+    <line x1="190" y1="55" x2="253" y2="55" marker-end="url(#ea)"/>
+    <line x1="425" y1="55" x2="488" y2="55" marker-end="url(#ea)"/>
+    <path d="M575,94 L575,182 L427,182" marker-end="url(#ea)"/>
+    <path d="M255,182 L105,182 L105,96" stroke-dasharray="5 3" marker-end="url(#ea)"/>
+  </g>
+  <g font-size="9" fill="#0f172a" text-anchor="middle">
+    <text x="221" y="45">صنبور ⁦100/24h⁩</text><text x="221" y="70">+ مكافآت</text>
+    <text x="457" y="45">يدفع ⁦50 PTC⁩</text>
+    <text x="625" y="140" direction="ltr">transferFrom</text>
+    <text x="180" y="174">إعادة تدوير اختيارية:</text><text x="180" y="200" font-family="Inter, Segoe UI, Arial" direction="ltr">setTreasury(PTC)</text>
+  </g>
+</svg>
+<figcaption>تدفّقات الرمز. المصادر (الصنبور والمكافآت) منفصلة عن المصرَف (السكّ)، وجعل الخزينة هي عقد الرمز يُغلق الحلقة دون أي تضخّم.</figcaption>
+</figure>
+<ul>
+  <li><b>الندرة بالشيفرة.</b> المعروض ثابت عند 1,000,000 PTC، ولا يستطيع أحد، ولا حتى المالك، سكّ المزيد.</li>
+  <li><b>المصادر والمصرَف.</b> تدخل رموز PTC التداولَ عبر الصنبور (محدود المعدّل) ومكافآت الاستحقاق (للمالك فقط ومبرّرة على السلسلة)، وتخرج منه عندما يدفع الطلبة ثمن الشارات. ويكفي احتياطي 500,000 PTC لـ5,000 مطالبة بالصنبور.</li>
+  <li><b>ندرة الشارات.</b> بسعر 50 PTC، تمتصّ المجموعة كاملة (1,000 شارة) 50,000 PTC، أي 5% من المعروض؛ ويستطيع المالك تغيير السعر لا المعروض.</li>
+  <li><b>إعادة التدوير مقابل الحرق.</b> إرسال مدفوعات السكّ إلى الاحتياطي (<code>setTreasury(PortunusCoin)</code>) يجعل برنامج المكافآت مستدامًا إلى أجل غير محدود (وقد تحقّق ذلك باختبار وحدة)، بينما يجعل حرقها رمز PTC انكماشيًا إلى أن ينفد الاحتياطي.</li>
+  <li><b>بعد العرض التطبيقي</b> يحتوي الاحتياطي على 499,775 PTC ‏(500,000 − 100 − 25 − 100)، وهي القيمة نفسها التي أبلغ عنها الفحص 8، وتعود الخزينة إلى 500,000 PTC ‏(+50 +50 من عمليتي السكّ، و−100 أُرسلت إلى المهاجِم التجريبي).</li>
+</ul>
+<div class="note"><p>رمز PTC هو <b>رمز منفعة لبرنامج مكافآت تعليمي</b>: قيمته مستمدّة ممّا يتيحه (الشارات) لا من المضاربة، ولا ينبغي تقديمه بوصفه أصلًا ماليًا.</p></div>
+
+<!-- ===================================================================== 11 -->
+<h2 id="ch11"><span class="num">11</span> التكامل بين الذكاء الاصطناعي والبلوكشين</h2>
+<ul>
+  <li><b>الذكاء الاصطناعي يُبدع، والبلوكشين يُصادق.</b> يوفّر النموذج التفرّد: فرسم كل شارة مشتقّ من إنجاز حقيقي للطالب. وتوفّر سلسلة الكتل ما لا يستطيعه النموذج: الملكية والندرة وقابلية النقل وتاريخًا علنيًا.</li>
+  <li><b>IPFS هو الجسر التشفيري.</b> لأنّ المعرّف CID بصمة للمحتوى، فإنّ <code>tokenURI</code> المخزَّن على السلسلة يُلزِم بالمُخرَج الدقيق للذكاء الاصطناعي. وتغيير بكسل واحد من الصورة يغيّر معرّفها، فلا يعود مطابقًا للمعرّف الموجود داخل البيانات الوصفية ولا لمعرّف البيانات الوصفية المخزَّن على السلسلة.</li>
+  <li><b>مصدر ذكاء اصطناعي قابل للتحقّق.</b> يُخزَّن النموذج والموجِّه والبذرة والمعاملات مع الرمز. وقد ثبت أنّ التوليد حتمي، فيمكن التحقّق من المصدر بإعادة توليد الصورة. وهذا وثيق الصلة بالنقاشات الراهنة حول أصالة المحتوى المولَّد بالذكاء الاصطناعي.</li>
+  <li><b>شهادات حيّة.</b> بفضل <code>evolveNode</code> ومعيار ERC-4906، يمكن للشارة أن تتطوّر مع تقدّم صاحبها؛ فيصبح الرمز سجلًّا ديناميكيًا لمسار تعلّمي بدل أن يكون صورة جامدة.</li>
+  <li><b>المشكلة المفتوحة هي الأوراكل.</b> لا تستطيع السلسلة التحقّق من استدلال يجري خارجها، لذا يُوثق بالأوراكل وتُقلَّص سلطته إلى الحدّ الأدنى. وتشكّل المُخرَجات الموقَّعة وبيئات التنفيذ الموثوقة وبراهين المعرفة الصفرية للاستدلال (zkML) اتجاهات بحثية نشطة لإزالة هذه الثقة.</li>
+</ul>
+
+<!-- ===================================================================== 12 -->
+<h2 id="ch12"><span class="num">12</span> القيود والآفاق المستقبلية</h2>
+<ul>
+  <li><b>شبكة اختبار عامة.</b> يمكن نشر العقدين نفسيهما على Sepolia من Remix باستعمال MetaMask ‏(«Injected Provider»). وبما أنّ Sepolia تدعم إصدارات EVM أحدث، فإنّ البناء نفسه الموجّه لـ<code>paris</code> يعمل عليها دون تعديل.</li>
+  <li><b>التثبيت.</b> رفع <code>ai-pipeline/output/images</code> و<code>metadata</code> إلى خدمة تثبيت (مثل Pinata بنمط CIDv1) حتى تُحلّ المعرّفات المخزّنة على السلسلة عبر البوابات العامة.</li>
+  <li><b>السكّ الموقَّع.</b> جعل خط إنتاج الذكاء الاصطناعي يوقّع الزوج <span class="ltr"><code>(minter, tokenURI)</code></span> وفق EIP-712، والتحقّق من التوقيع داخل <code>mint()</code>، بحيث لا تُسكّ إلا المُخرَجات الأصلية لخط الإنتاج.</li>
+  <li><b>الحوكمة.</b> نقل ملكية العقدين إلى محفظة متعددة التوقيعات خلف آلية تأخير زمني، واستبدال الصنبور بمطالبات مقصورة على قائمة الطلبة الحقيقيين.</li>
+  <li><b>ذكاء اصطناعي أغنى.</b> استعمال نموذج لغوي لكتابة اسم كل شارة ووصفها انطلاقًا من إنجاز الطالب، وإضافة مُرشِّح جودة آلي للصور المولَّدة.</li>
+  <li><b>واجهة أمامية.</b> تطبيق ويب لامركزي صغير (ethers.js + محفظة) يحلّ محلّ واجهة Remix بالنسبة إلى المستخدمين النهائيين.</li>
+</ul>
+
+<!-- ===================================================================== 13 -->
+<h2 id="ch13"><span class="num">13</span> الخاتمة</h2>
+<p>أنجز المشروع نظامًا متكاملًا وعاملًا يتعاضد فيه الذكاء الاصطناعي التوليدي مع العقود الذكية. فـ PortunusCOIN يوفّر عملة مكافآت ثابتة المعروض وقابلة للتدقيق، ويحوّل SentientNodes هذه العملة إلى شارات نادرة مولَّدة بالذكاء الاصطناعي، يرتبط محتواها بالسلسلة عبر معرّفات IPFS المبنية على المحتوى، ويكون مصدرها الذكي قابلًا لإعادة الإنتاج، ويمكنها أن تتطوّر تحت إشراف أوراكل ذكاء اصطناعي محدود الصلاحيات عمدًا.</p>
+<p>وقد جعل البناء المحلي باستعمال Ganache و Remix Desktop كل خطوة قابلة للمراقبة والتكرار، وكشف عن قيد هندسي حقيقي: إذ يحدّد إصدار EVM للسلسلة المستهدفة إعدادات المترجِم وإصدارات المكتبات الممكن استعمالها. وتحقّقت صحة النظام عبر 32 اختبارًا آليًا، و9 فحوص أمنية على النشر الفعلي (من بينها صدّ هجوم إعادة دخول)، و14 معاملة حقيقية موثّقة بلقطات الشاشة. أمّا التحدّيات الرئيسية المتبقّية (الثقة في الأوراكل، ومقاومة الصنبور لهجمات سيبل، والتثبيت الدائم، وإدارة المفاتيح) فهي محدّدة بوضوح، ويقترح التقرير حلولًا ملموسة لكلّ منها.</p>
+
+<!-- ===================================================================== refs -->
+<h2 id="refs"><span class="num">—</span> المراجع</h2>
+<ol dir="ltr" style="font-size:9.2pt; text-align:left; font-family: 'Source Serif 4', Georgia, serif;">
+  <li>S. Nakamoto, “Bitcoin: A Peer-to-Peer Electronic Cash System,” 2008.</li>
+  <li>V. Buterin, “Ethereum: A Next-Generation Smart Contract and Decentralized Application Platform,” white paper, 2014.</li>
+  <li>G. Wood, “Ethereum: A Secure Decentralised Generalised Transaction Ledger” (Yellow Paper).</li>
+  <li>F. Vogelsteller, V. Buterin, “EIP-20: Token Standard,” 2015.</li>
+  <li>W. Entriken, D. Shirley, J. Evans, N. Sachs, “EIP-721: Non-Fungible Token Standard,” 2018.</li>
+  <li>Anders et al., “EIP-4906: EIP-721 Metadata Update Extension,” 2022.</li>
+  <li>“EIP-3855: PUSH0 instruction”, “EIP-5656: MCOPY”, “EIP-1153: Transient storage opcodes,” Ethereum Improvement Proposals.</li>
+  <li>OpenZeppelin, “OpenZeppelin Contracts 5.x documentation,” docs.openzeppelin.com/contracts/5.x.</li>
+  <li>J. Benet, “IPFS – Content Addressed, Versioned, P2P File System,” arXiv:1407.3561, 2014.</li>
+  <li>Multiformats, “CID (Content IDentifier) specification,” github.com/multiformats/cid.</li>
+  <li>R. Rombach et al., “High-Resolution Image Synthesis with Latent Diffusion Models,” CVPR 2022.</li>
+  <li>A. Sauer, D. Lorenz, A. Blattmann, R. Rombach, “Adversarial Diffusion Distillation,” arXiv:2311.17042, 2023.</li>
+  <li>A. Radford et al., “Learning Transferable Visual Models From Natural Language Supervision” (CLIP), ICML 2021.</li>
+  <li>Truffle Suite, “Ganache documentation”; Remix Project, “Remix IDE documentation,” remix-ide.readthedocs.io.</li>
+</ol>
+
+<!-- ===================================================================== appendices -->
+<h2 id="appA"><span class="num">أ</span> ملحق: الشيفرة المصدرية PortunusCoin.sol</h2>
+<!--CODE contracts/PortunusCoin.sol solidity-->
+
+<h2 id="appB"><span class="num">ب</span> ملحق: الشيفرة المصدرية SentientNodes.sol</h2>
+<!--CODE contracts/SentientNodes.sol solidity-->
+
+<h2 id="appC"><span class="num">ج</span> ملحق: خط إنتاج الذكاء الاصطناعي (generate_nft.py)</h2>
+<!--CODE ai-pipeline/generate_nft.py python-->
+
+<h2 id="appD"><span class="num">د</span> ملحق: طريقة إعادة الإنتاج</h2>
+<h4>1. سلسلة الكتل</h4>
+<p>تشغيل Ganache 2.7.1 ← <i>New Workspace</i> (المنفذ 7545، تحديث Merge) ← <i>Start</i>.</p>
+<h4>2. العقود (Remix Desktop)</h4>
+<p>فتح مجلّد المشروع ← Solidity Compiler 0.8.34، ‏EVM ‏<code>paris</code>، المُحسِّن 200 ← ترجمة العقدين ← Deploy &amp; Run: ‏Dev ← Ganache Provider ‏(<code>http://127.0.0.1:7545</code>) ← نشر PortunusCoin ثم <span class="ltr">SentientNodes(<i>PortunusCoin address</i>, <code>50000000000000000000</code>)</span>.</p>
+<h4>3. رسومات الذكاء الاصطناعي والبيانات الوصفية</h4>
+<pre class="code"><code><span class="ln">cd ai-pipeline</span><span class="ln">python -m venv .venv &amp;&amp; .venv/Scripts/pip install -r requirements.txt</span><span class="ln">.venv/Scripts/python generate_nft.py --token-id 1 --name "The Lattice of First Light" \</span><span class="ln">    --node-class Oracle --core-color "Neon Cyan" --level 1 --achievement "Blockchain Pioneer" --seed 2026</span></code></pre>
+<h4>4. السكّ في Remix</h4>
+<p>من حساب طالب: <code>claimFaucet()</code> ← <span class="ltr"><code>approve(SentientNodes, 50000000000000000000)</code></span> ← <span class="ltr"><code>mint("ipfs://&lt;metadata CID&gt;")</code></span>.</p>
+<h4>5. الاختبارات</h4>
+<pre class="code"><code><span class="ln">cd tests &amp;&amp; npm install</span><span class="ln">npm test                                                    # 32 automated checks</span><span class="ln">node security-check.js &lt;PortunusCoin&gt; &lt;SentientNodes&gt; --reentrancy   # 9 live checks on Ganache</span><span class="ln">node ganache-summary.js                                     # decoded transaction table</span></code></pre>
+<h4>6. هذا التقرير</h4>
+<pre class="code"><code><span class="ln">python reports/build_reports.py        # edit reports/report_config.json first (name, university)</span></code></pre>
+
+</body>
+</html>

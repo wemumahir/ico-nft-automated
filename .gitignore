@@ -1,0 +1,26 @@
+# Secrets & local environment
+.env
+**/.env
+*.pem
+*.key
+
+# Dependencies & virtual environments
+node_modules/
+**/node_modules/
+.venv/
+**/.venv/
+.deps/
+**/.deps/
+__pycache__/
+**/__pycache__/
+
+# Build & local caches
+cache/
+**/cache/
+artifacts/
+**/artifacts/
+tmp/
+**/tmp/
+deployments/*.json
+**/deployments/*.json
+!**/deployments/.gitkeep

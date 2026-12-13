@@ -1,0 +1,21 @@
+{
+  "name": "nft-polygon-amoy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent Polygon Amoy deployment project for PortunusCOIN and SentientNodes",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:amoy": "hardhat run scripts/deploy-amoy.js --network amoy",
+    "check:amoy": "node scripts/check-amoy.js",
+    "wallets:create": "node scripts/create-test-wallets.js",
+    "preflight:amoy": "node scripts/preflight-amoy.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.1.0",
+    "@openzeppelin/contracts": "5.4.0",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.15.0",
+    "hardhat": "^2.29.1"
+  }
+}

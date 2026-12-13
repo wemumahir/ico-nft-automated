@@ -1,0 +1,36 @@
+{
+  "shared": {
+    "short_title": "PortunusCOIN × SentientNodes — AI & Blockchain Project",
+    "ptc_address": "0x526B7Bf8Fe36d6e09573cD185F931f07CFa0BB12",
+    "sn_address": "0x1A4442D69244fd480c53c7db236A402FE5FE8141",
+    "attacker_address": "0xbA9E2C6a153573bA30317551f5fF17c0945F8716",
+    "admin": "0xA406Df4d2Ea967470B358A1b2C09398A869CF23d",
+    "alice": "0x1E8aA3B569d5d6D33f680dFc4fce676dd561E369",
+    "bob": "0xAb8Fb1186F181FC092e5b945B27419a06Ee0A345",
+    "oracle": "0x641d4ab164d1410c3EA6b70172e1D64129ec3F41"
+  },
+  "en": {
+    "output_file": "SentientNodes_Project_Report_EN.pdf",
+    "title": "PortunusCOIN × SentientNodes: AI-Generated University Reward NFTs on Ethereum",
+    "student_name": "MAHIR MOHAMED",
+    "university": "University Name",
+    "faculty": "Faculty / Department",
+    "program": "Master in Artificial Intelligence — Semester 3",
+    "module": "AI and Blockchain",
+    "supervisor": "Pr. TALI Abdelhak",
+    "academic_year": "Academic year 2026–2027",
+    "date": "October 2026"
+  },
+  "ar": {
+    "output_file": "SentientNodes_Project_Report_AR.pdf",
+    "title": "PortunusCOIN × SentientNodes: شارات مكافآت جامعية مولَّدة بالذكاء الاصطناعي على شبكة إيثريوم",
+    "student_name": "ماهر محمد",
+    "university": "اسم الجامعة",
+    "faculty": "الكلية / القسم",
+    "program": "ماستر الذكاء الاصطناعي — السداسي الثالث",
+    "module": "الذكاء الاصطناعي وتقنية البلوكشين",
+    "supervisor": "الأستاذ طالي عبد الحق",
+    "academic_year": "السنة الجامعية 2026–2027",
+    "date": "أكتوبر 2026"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "portunus-rewards-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web platform for the PortunusCOIN × SentientNodes university rewards project: Ganache contracts, AI pipeline and IPFS metadata in one dApp",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "deploy:local": "node deploy-local.js",
+    "ipfs:pin": "node pin-to-kubo.js"
+  },
+  "dependencies": {
+    "ethers": "^6.17.0",
+    "express": "^5.3.0"
+  }
+}

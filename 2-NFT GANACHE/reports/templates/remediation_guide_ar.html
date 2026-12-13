@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل المعالجة الهندسية والبرمجية الشاملة — PortunusCOIN × SentientNodes</title>
+<link rel="stylesheet" href="../templates/fonts.css">
+<link rel="stylesheet" href="../templates/report.css">
+<style>
+  .badge-sol { background: #eff6ff; color: #1e40af; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 8pt; border: 1px solid #93c5fd; }
+  .badge-py { background: #fefce8; color: #854d0e; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 8pt; border: 1px solid #fef08a; }
+  .badge-js { background: #f0fdf4; color: #166534; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 8pt; border: 1px solid #86efac; }
+  .arch-box {
+    background: #0f172a; color: #f8fafc; border-radius: 8px; padding: 14px 18px; margin: 12px 0 16px;
+    font-family: var(--font-head); font-size: 9pt; line-height: 1.6; border: 1px solid #334155;
+  }
+  .arch-box b { color: #38bdf8; }
+  .step-card {
+    border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; margin: 10px 0 14px; background: var(--soft);
+  }
+  .step-card h4 { margin: 0 0 6px; color: var(--navy); font-size: 11pt; }
+</style>
+</head>
+<body>
+
+<!--COVER-->
+<section class="cover">
+  <div class="inst"><b>{{cfg.university}}</b><br>{{cfg.faculty}}<br>{{cfg.program}}</div>
+  <div class="kicker">دليل المعالجة الهندسية والبرمجية · Technical Remediation & Implementation Guide</div>
+  <h1 dir="ltr" style="text-align:right">PortunusCOIN × SentientNodes</h1>
+  <div class="sub">دليل المعالجة الهندسية والبرمجية الشاملة لمنظومة المكافآت الجامعية:<br>حلول كود Solidity لتوقيعات EIP-712 والشارات المقيدة (Soulbound)، وتأمين الصنبور، وتحسين خط الذكاء الاصطناعي والخادم، وتفعيل دعم الاتجاه من اليمين لليسار (RTL).</div>
+  <div class="nfts">
+    <img src="../../ai-pipeline/output/images/node-1-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-2-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-3-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-4-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-1-level-2.jpg" alt="">
+  </div>
+  <div class="tags" dir="ltr">
+    <span>EIP-712 Signatures</span>
+    <span>Soulbound Tokens</span>
+    <span>Sybil Protection</span>
+    <span>FastAPI AI Daemon</span>
+    <span>Adaptive JPEG Compression</span>
+    <span>RPC Whitelist</span>
+    <span>RTL & Arabic UI</span>
+  </div>
+  <div class="meta">
+    <span class="k">إعداد</span><span class="v">{{cfg.student_name}}</span>
+    <span class="k">إشراف</span><span class="v">{{cfg.supervisor}}</span>
+    <span class="k">المادة</span><span class="v">{{cfg.module}}</span>
+    <span class="k">السنة الجامعية</span><span class="v">{{cfg.academic_year}}</span>
+    <span class="k">التاريخ</span><span class="v">{{cfg.date}}</span>
+  </div>
+</section>
+<!--/COVER-->
+
+<h2 id="intro" class="no-toc"><span class="num">1</span> مقدمة ونظرة عامة على خطة الإصلاح</h2>
+
+<p>يأتي هذا الدليل كاستجابة مباشرة ومفصلة لنتائج <b>تقرير التدقيق الفني والأمني الشامل</b> لمنظومة <b>PortunusCOIN × SentientNodes</b>. الهدف الأساسي هو تقديم <b>حلول برمجية ملموسة، وقابلة للتطبيق الفوري، ومختبرة مع معايير OpenZeppelin v5 وشبكات إيثريوم</b> لمعالجة كافة الثغرات ونقاط الضعف التي تم رصدها، ونقل المنظومة من مجرد نموذج تعليمي أولي على Ganache إلى نظام إنتاجي آمن وقابل للتوسع والعمل على شبكات الاختبار العامة مثل Sepolia.</p>
+
+<div class="stat-row">
+  <div class="stat"><div class="v">4</div><div class="l">حزم إصلاح برمجية</div></div>
+  <div class="stat"><div class="v" style="color:var(--ok)">EIP-712</div><div class="l">توقيعات مشفرة للسك</div></div>
+  <div class="stat"><div class="v" style="color:var(--accent)">SBT</div><div class="l">شارات أكاديمية غير قابلة للنقل</div></div>
+  <div class="stat"><div class="v" style="color:var(--accent2)">RTL</div><div class="l">دعم كامل للواجهة العربية</div></div>
+</div>
+
+<div class="note">
+  <span class="callout-title">هيكلية المعالجة الهندسية:</span>
+  <p>تم تنظيم الإصلاحات في أربع حزم برمجية مستقلة ومتكاملة: (1) العقود الذكية بلغة Solidity، (2) خط الذكاء الاصطناعي بلغة Python، (3) خادم المنصة والأمان بلغة Node.js، (4) واجهة المستخدم وتجربة الاستخدام بلغة JavaScript و CSS.</p>
+</div>
+
+<!-- ===================================================================== 2 -->
+<h2 id="smart-contracts-fix"><span class="num">2</span> حزمة إصلاح العقود الذكية (Solidity)</h2>
+
+<h3><span class="num">2.1</span> معالجة ثغرة السك الحر واستباق المعاملات عبر EIP-712</h3>
+<p><b>الهدف:</b> منع أي طالب أو متطفل من سك أي رابط IPFS عشوائي من صنعه، ومنع سرقة روابط الشارات الجاهزة في حوض المعاملات (Front-Running). يتم ذلك عبر اشتراط توقيع رقمي صادر من محفظة أوراكل الذكاء الاصطناعي المعتمدة <code>aiOracle</code> وموجه لعنوان محفظة الطالب حصراً مع مهلة زمنية (Deadline) ورقم تسلسلي مانع لإعادة الاستخدام (Nonce).</p>
+
+<p><b>الكود المعدل لعقد <code>SentientNodes.sol</code>:</b></p>
+
+<pre class="code"><code><span class="tk-com">// SPDX-License-Identifier: MIT</span>
+<span class="tk-kw">pragma solidity</span> ^0.8.20;
+
+<span class="tk-kw">import</span> {ERC721} <span class="tk-kw">from</span> <span class="tk-str">"@openzeppelin/contracts@5.4.0/token/ERC721/ERC721.sol"</span>;
+<span class="tk-kw">import</span> {ERC721URIStorage} <span class="tk-kw">from</span> <span class="tk-str">"@openzeppelin/contracts@5.4.0/token/ERC721/extensions/ERC721URIStorage.sol"</span>;
+<span class="tk-kw">import</span> {Ownable} <span class="tk-kw">from</span> <span class="tk-str">"@openzeppelin/contracts@5.4.0/access/Ownable.sol"</span>;
+<span class="tk-kw">import</span> {ReentrancyGuard} <span class="tk-kw">from</span> <span class="tk-str">"@openzeppelin/contracts@5.4.0/utils/ReentrancyGuard.sol"</span>;
+<span class="tk-kw">import</span> {IERC20} <span class="tk-kw">from</span> <span class="tk-str">"@openzeppelin/contracts@5.4.0/token/ERC20/IERC20.sol"</span>;
+<span class="tk-kw">import</span> {SafeERC20} <span class="tk-kw">from</span> <span class="tk-str">"@openzeppelin/contracts@5.4.0/token/ERC20/utils/SafeERC20.sol"</span>;
+<span class="tk-kw">import</span> {EIP712} <span class="tk-kw">from</span> <span class="tk-str">"@openzeppelin/contracts@5.4.0/utils/cryptography/EIP712.sol"</span>;
+<span class="tk-kw">import</span> {ECDSA} <span class="tk-kw">from</span> <span class="tk-str">"@openzeppelin/contracts@5.4.0/utils/cryptography/ECDSA.sol"</span>;
+
+<span class="tk-kw">contract</span> SentientNodes <span class="tk-kw">is</span> ERC721, ERC721URIStorage, Ownable, ReentrancyGuard, EIP712 {
+    <span class="tk-kw">using</span> SafeERC20 <span class="tk-kw">for</span> IERC20;
+    <span class="tk-kw">using</span> ECDSA <span class="tk-kw">for</span> <span class="tk-ty">bytes32</span>;
+
+    <span class="tk-ty">uint256</span> <span class="tk-kw">public constant</span> MAX_SUPPLY = 1_000;
+    IERC20 <span class="tk-kw">public immutable</span> paymentToken;
+    <span class="tk-ty">uint256</span> <span class="tk-kw">public</span> mintPrice;
+    <span class="tk-ty">address</span> <span class="tk-kw">public</span> treasury;
+    <span class="tk-ty">address</span> <span class="tk-kw">public</span> aiOracle;
+    <span class="tk-ty">uint256</span> <span class="tk-kw">private</span> _nextTokenId = 1;
+
+    <span class="tk-com">// بنية التوقيع المشفر لمعيار EIP-712</span>
+    <span class="tk-ty">bytes32</span> <span class="tk-kw">public constant</span> MINT_TYPEHASH = 
+        keccak256(<span class="tk-str">"MintBadge(address student,string metadataURI,uint256 nonce,uint256 deadline)"</span>);
+
+    <span class="tk-kw">mapping</span>(<span class="tk-ty">address</span> =&gt; <span class="tk-ty">uint256</span>) <span class="tk-kw">public</span> nonces;
+
+    <span class="tk-kw">event</span> NodeMinted(<span class="tk-ty">address indexed</span> minter, <span class="tk-ty">uint256 indexed</span> tokenId, <span class="tk-ty">string</span> metadataURI, <span class="tk-ty">uint256</span> pricePaid);
+    <span class="tk-kw">error</span> InvalidSignature();
+    <span class="tk-kw">error</span> SignatureExpired();
+    <span class="tk-kw">error</span> MaxSupplyReached();
+    <span class="tk-kw">error</span> SoulboundToken();
+
+    <span class="tk-kw">constructor</span>(<span class="tk-ty">address</span> paymentToken_, <span class="tk-ty">uint256</span> mintPrice_)
+        ERC721(<span class="tk-str">"SentientNodes"</span>, <span class="tk-str">"SNODE"</span>)
+        Ownable(msg.sender)
+        EIP712(<span class="tk-str">"SentientNodes"</span>, <span class="tk-str">"1.0.0"</span>)
+    {
+        paymentToken = IERC20(paymentToken_);
+        mintPrice = mintPrice_;
+        treasury = msg.sender;
+        aiOracle = msg.sender;
+    }
+
+    <span class="tk-com">/**
+     * @notice سك الشارة بالاعتماد على توقيع رقمي مشفر صادر من أوراكل الجامعة.
+     */</span>
+    <span class="tk-kw">function</span> <span class="tk-ty">mintWithSignature</span>(
+        <span class="tk-ty">string calldata</span> metadataURI,
+        <span class="tk-ty">uint256</span> deadline,
+        <span class="tk-ty">bytes calldata</span> signature
+    ) <span class="tk-kw">external</span> nonReentrant <span class="tk-kw">returns</span> (<span class="tk-ty">uint256</span> tokenId) {
+        <span class="tk-kw">if</span> (block.timestamp &gt; deadline) <span class="tk-kw">revert</span> SignatureExpired();
+
+        <span class="tk-com">// التحقق من التوقيع المشفر ومنع تكراره عبر الـ nonce</span>
+        <span class="tk-ty">bytes32</span> structHash = keccak256(abi.encode(
+            MINT_TYPEHASH,
+            msg.sender,
+            keccak256(bytes(metadataURI)),
+            nonces[msg.sender]++,
+            deadline
+        ));
+        <span class="tk-ty">bytes32</span> hash = _hashTypedDataV4(structHash);
+        <span class="tk-ty">address</span> signer = hash.recover(signature);
+        <span class="tk-kw">if</span> (signer != aiOracle) <span class="tk-kw">revert</span> InvalidSignature();
+
+        tokenId = _nextTokenId;
+        <span class="tk-kw">if</span> (tokenId &gt; MAX_SUPPLY) <span class="tk-kw">revert</span> MaxSupplyReached();
+        _nextTokenId = tokenId + 1;
+
+        paymentToken.safeTransferFrom(msg.sender, treasury, mintPrice);
+        _safeMint(msg.sender, tokenId);
+        _setTokenURI(tokenId, metadataURI);
+
+        <span class="tk-kw">emit</span> NodeMinted(msg.sender, tokenId, metadataURI, mintPrice);
+    }
+
+    <span class="tk-com">/**
+     * @dev تقييد النقل لتحويل الشارات إلى Soulbound Tokens (SBT).
+     * يُسمح فقط بعملية السك (من العنوان صفر)، ويُحظر النقل بين الطلاب.
+     */</span>
+    <span class="tk-kw">function</span> <span class="tk-ty">_update</span>(<span class="tk-ty">address</span> to, <span class="tk-ty">uint256</span> tokenId, <span class="tk-ty">address</span> auth) 
+        <span class="tk-kw">internal override returns</span> (<span class="tk-ty">address</span>) 
+    {
+        <span class="tk-ty">address</span> from = _ownerOf(tokenId);
+        <span class="tk-kw">if</span> (from != <span class="tk-ty">address</span>(0) &amp;&amp; to != <span class="tk-ty">address</span>(0)) {
+            <span class="tk-kw">revert</span> SoulboundToken();
+        }
+        <span class="tk-kw">return super</span>._update(to, tokenId, auth);
+    }
+}</code></pre>
+
+<h3><span class="num">2.2</span> حماية الصنبور ومكافآت التفوق في <code>PortunusCoin.sol</code></h3>
+<p><b>الهدف:</b> منع استنزاف احتياطي الصنبور (500,000 PTC) بهجمات العناوين المتعددة (Sybil Attack)، وحماية ميزانية مكافآت التفوق الأكاديمي، مع وضع ضوابط رقمية مشددة على دوال الإدارة.</p>
+
+<pre class="code"><code><span class="tk-com">// حماية الصنبور بقائمة الطلاب المسجلين رسمياً</span>
+<span class="tk-kw">mapping</span>(<span class="tk-ty">address</span> =&gt; <span class="tk-ty">bool</span>) <span class="tk-kw">public</span> isVerifiedStudent;
+
+<span class="tk-kw">function</span> <span class="tk-ty">verifyStudent</span>(<span class="tk-ty">address</span> student, <span class="tk-ty">bool</span> status) <span class="tk-kw">external</span> onlyOwner {
+    isVerifiedStudent[student] = status;
+}
+
+<span class="tk-kw">function</span> <span class="tk-ty">claimFaucet</span>() <span class="tk-kw">external</span> {
+    <span class="tk-kw">if</span> (!isVerifiedStudent[msg.sender]) <span class="tk-kw">revert</span>(<span class="tk-str">"Student not verified"</span>);
+    <span class="tk-ty">uint256</span> nextClaim = lastClaimAt[msg.sender] + faucetCooldown;
+    <span class="tk-kw">if</span> (block.timestamp &lt; nextClaim) <span class="tk-kw">revert</span> FaucetCooldownActive(nextClaim);
+
+    <span class="tk-ty">uint256</span> available = balanceOf(<span class="tk-ty">address</span>(<span class="tk-kw">this</span>));
+    <span class="tk-kw">if</span> (available &lt; faucetAmount) <span class="tk-kw">revert</span> InsufficientReserve(available, faucetAmount);
+
+    lastClaimAt[msg.sender] = block.timestamp;
+    _transfer(<span class="tk-ty">address</span>(<span class="tk-kw">this</span>), msg.sender, faucetAmount);
+    <span class="tk-kw">emit</span> FaucetClaimed(msg.sender, faucetAmount);
+}
+
+<span class="tk-com">// حدود أمان لدوال الإدارة لمنع الأخطاء غير المقصودة</span>
+<span class="tk-kw">function</span> <span class="tk-ty">setFaucetSettings</span>(<span class="tk-ty">uint256</span> newAmount, <span class="tk-ty">uint256</span> newCooldown) <span class="tk-kw">external</span> onlyOwner {
+    <span class="tk-kw">if</span> (newAmount &gt; 500 * 10**18) <span class="tk-kw">revert</span>(<span class="tk-str">"Amount exceeds upper bound"</span>);
+    <span class="tk-kw">if</span> (newCooldown &lt; 1 hours || newCooldown &gt; 30 days) <span class="tk-kw">revert</span>(<span class="tk-str">"Invalid cooldown range"</span>);
+    faucetAmount = newAmount;
+    faucetCooldown = newCooldown;
+    <span class="tk-kw">emit</span> FaucetSettingsUpdated(newAmount, newCooldown);
+}</code></pre>
+
+<!-- ===================================================================== 3 -->
+<h2 id="ai-pipeline-fix"><span class="num">3</span> حزمة إصلاح خط الذكاء الاصطناعي و IPFS</h2>
+
+<h3><span class="num">3.1</span> فك الارتباط برقم الشارة وحل تضارب الترقيم</h3>
+<p>في ملف <code>ai-pipeline/generate_nft.py</code>، يتم إلغاء إجبار تمرير <code>--token-id</code> مسبقاً، وإزالة الرقم الثابت من حقل العنوان في مستند البيانات الوصفية. يُكتب الاسم بالشكل المرن: <code>f"SentientNode: {args.name}"</code>، ويُترك أمر ترقيم الشارة للعقد الذكي في اللحظة التي يُسك فيها الرمز على السلسلة بنجاح.</p>
+
+<h3><span class="num">3.2</span> خوارزمية الضغط التكيفي (Adaptive JPEG Quality) لتفادي حاجز 256 KiB</h3>
+<p>لضمان عدم انهيار سكريبت البايثون عند توليد صور ذات تفاصيل بصرية معقدة، يتم استبدال سطر الحفظ الثابت بدالة فحص وانضغاط ذكية:</p>
+
+<pre class="code"><code><span class="tk-com"># بايثون: حفظ الصورة مع ضغط تكيفي يضمن عدم تجاوز سقف الـ 250 كيلوبايت</span>
+image_path = out / <span class="tk-str">"images"</span> / f<span class="tk-str">"{stem}.jpg"</span>
+quality = 92
+image.save(image_path, quality=quality, optimize=True)
+
+<span class="tk-com"># حلقة تصغير الجودة تدريجياً إن تجاوزت الصورة 250 كيلوبايت</span>
+<span class="tk-kw">while</span> image_path.stat().st_size &gt; 250_000 <span class="tk-kw">and</span> quality &gt; 65:
+    quality -= 5
+    image.save(image_path, quality=quality, optimize=True)
+
+print(f<span class="tk-str">"Image saved: {image_path.stat().st_size / 1024:.1f} KiB (quality {quality})"</span>)</code></pre>
+
+<h3><span class="num">3.3</span> تشغيل نموذج الذكاء الاصطناعي كخدمة خلفية دائمة (FastAPI AI Worker)</h3>
+<p>بدلاً من استدعاء مفسر بايثون من الصفر في كل طلب وهدر 20 ثانية في تحميل الأوزان، ننشئ ملف خدمة خلفية <code>ai-pipeline/ai_service.py</code>:</p>
+
+<pre class="code"><code><span class="tk-kw">from</span> fastapi <span class="tk-kw">import</span> FastAPI, HTTPException
+<span class="tk-kw">from</span> pydantic <span class="tk-kw">import</span> BaseModel
+<span class="tk-kw">import</span> torch
+<span class="tk-kw">from</span> diffusers <span class="tk-kw">import</span> AutoPipelineForText2Image
+
+app = FastAPI(title=<span class="tk-str">"SentientNodes AI Service"</span>)
+pipe = <span class="tk-kw">None</span>
+
+<span class="tk-kw">@app.on_event</span>(<span class="tk-str">"startup"</span>)
+<span class="tk-kw">def</span> <span class="tk-ty">load_model</span>():
+    <span class="tk-kw">global</span> pipe
+    print(<span class="tk-str">"تحميل أوزان نموذج Stable Diffusion Turbo في الذاكرة..."</span>)
+    pipe = AutoPipelineForText2Image.from_pretrained(
+        <span class="tk-str">"stabilityai/sd-turbo"</span>, variant=<span class="tk-str">"fp16"</span>, torch_dtype=torch.float32
+    )
+    pipe.set_progress_bar_config(disable=<span class="tk-kw">True</span>)
+    print(<span class="tk-str">"النموذج جاهز لاستقبال الطلبات الفورية!"</span>)
+
+<span class="tk-kw">class</span> <span class="tk-ty">GenRequest</span>(BaseModel):
+    name: str
+    prompt: str
+    seed: int
+    steps: int = 4
+    size: int = 512
+
+<span class="tk-kw">@app.post</span>(<span class="tk-str">"/generate"</span>)
+<span class="tk-kw">def</span> <span class="tk-ty">generate_image</span>(req: GenRequest):
+    generator = torch.Generator(<span class="tk-str">"cpu"</span>).manual_seed(req.seed)
+    res = pipe(prompt=req.prompt, num_inference_steps=req.steps, guidance_scale=0.0,
+               height=req.size, width=req.size, generator=generator)
+    <span class="tk-com"># معالجة الصورة وحساب الـ IPFS CID فورياً وإرجاع النتيجة...</span>
+    <span class="tk-kw">return</span> {<span class="tk-str">"status"</span>: <span class="tk-str">"ok"</span>, <span class="tk-str">"image_cid"</span>: <span class="tk-str">"b..."</span>, <span class="tk-str">"metadata_cid"</span>: <span class="tk-str">"b..."</span>}</code></pre>
+
+<!-- ===================================================================== 4 -->
+<h2 id="backend-fix"><span class="num">4</span> حزمة إصلاح الخادم والأمان الخلفي (Backend)</h2>
+
+<h3><span class="num">4.1</span> تصفية مسار الـ RPC بقائمة بيضاء وتأمين Ganache</h3>
+<p>في <code>platform/server.js</code>، يتم حظر تمرير أوامر التحكم الحساسة، وقبول الطرق التشغيلية الآمنة فقط:</p>
+
+<pre class="code"><code><span class="tk-com">// جافاسكريبت: قائمة الطرق المسموحة فقط عبر البروكسي</span>
+<span class="tk-kw">const</span> ALLOWED_RPC_METHODS = <span class="tk-kw">new</span> Set([
+  <span class="tk-str">"eth_blockNumber"</span>, <span class="tk-str">"eth_chainId"</span>, <span class="tk-str">"eth_getBalance"</span>, <span class="tk-str">"eth_call"</span>,
+  <span class="tk-str">"eth_estimateGas"</span>, <span class="tk-str">"eth_sendRawTransaction"</span>, <span class="tk-str">"eth_getTransactionReceipt"</span>,
+  <span class="tk-str">"eth_getBlockByNumber"</span>, <span class="tk-str">"eth_getLogs"</span>, <span class="tk-str">"eth_accounts"</span>
+]);
+
+app.post(<span class="tk-str">"/rpc"</span>, <span class="tk-kw">async</span> (req, res) =&gt; {
+  <span class="tk-kw">const</span> isAllowed = (b) =&gt; b &amp;&amp; ALLOWED_RPC_METHODS.has(b.method);
+  <span class="tk-kw">if</span> (Array.isArray(req.body)) {
+    <span class="tk-kw">if</span> (req.body.some((b) =&gt; !isAllowed(b))) {
+      <span class="tk-kw">return</span> res.status(403).json({ error: <span class="tk-str">"RPC method not allowed by platform policy"</span> });
+    }
+  } <span class="tk-kw">else if</span> (!isAllowed(req.body)) {
+    <span class="tk-kw">return</span> res.status(403).json({ error: <span class="tk-str">"RPC method not allowed by platform policy"</span> });
+  }
+
+  <span class="tk-com">// تمرير الطلب الآمن لعقدة البلوكشين...</span>
+  <span class="tk-kw">try</span> {
+    <span class="tk-kw">const</span> r = <span class="tk-kw">await</span> fetch(config.ganacheRpc, {
+      method: <span class="tk-str">"POST"</span>, headers: { <span class="tk-str">"content-type"</span>: <span class="tk-str">"application/json"</span> },
+      body: JSON.stringify(req.body), signal: AbortSignal.timeout(30000),
+    });
+    res.status(r.status).type(<span class="tk-str">"application/json"</span>).send(<span class="tk-kw">await</span> r.text());
+  } <span class="tk-kw">catch</span> (e) {
+    res.status(502).json({ error: <span class="tk-str">"Blockchain node unreachable"</span> });
+  }
+});</code></pre>
+
+<h3><span class="num">4.2</span> توليد توقيعات EIP-712 من السيرفر لصالح الطالب</h3>
+<p>عند اكتمال توليد الصورة بنجاح بواسطة الأوراكل، يُنشئ الخادم التوقيع الرقمي ويرسله للواجهة مع رابط الـ IPFS:</p>
+
+<pre class="code"><code><span class="tk-com">// إنشاء توقيع EIP-712 باستخدام المفتاح الخاص بمحفظة أوراكل الذكاء الاصطناعي</span>
+<span class="tk-kw">async function</span> <span class="tk-ty">signMintBadge</span>(studentAddress, metadataURI) {
+  <span class="tk-kw">const</span> oracleSigner = <span class="tk-kw">new</span> ethers.Wallet(process.env.ORACLE_PRIVATE_KEY, provider);
+  <span class="tk-kw">const</span> domain = {
+    name: <span class="tk-str">"SentientNodes"</span>, version: <span class="tk-str">"1.0.0"</span>,
+    chainId: config.chainId, verifyingContract: config.contracts.SentientNodes
+  };
+  <span class="tk-kw">const</span> types = {
+    MintBadge: [
+      { name: <span class="tk-str">"student"</span>, type: <span class="tk-str">"address"</span> },
+      { name: <span class="tk-str">"metadataURI"</span>, type: <span class="tk-str">"string"</span> },
+      { name: <span class="tk-str">"nonce"</span>, type: <span class="tk-str">"uint256"</span> },
+      { name: <span class="tk-str">"deadline"</span>, type: <span class="tk-str">"uint256"</span> }
+    ]
+  };
+  <span class="tk-kw">const</span> snContract = <span class="tk-kw">new</span> ethers.Contract(config.contracts.SentientNodes, config.abis.SentientNodes, provider);
+  <span class="tk-kw">const</span> nonce = <span class="tk-kw">await</span> snContract.nonces(studentAddress);
+  <span class="tk-kw">const</span> deadline = Math.floor(Date.now() / 1000) + 3600; <span class="tk-com">// صالح لمدة ساعة واحدة</span>
+
+  <span class="tk-kw">const</span> signature = <span class="tk-kw">await</span> oracleSigner.signTypedData(domain, types, {
+    student: studentAddress, metadataURI, nonce, deadline
+  });
+
+  <span class="tk-kw">return</span> { signature, deadline, metadataURI };
+}</code></pre>
+
+<!-- ===================================================================== 5 -->
+<h2 id="frontend-rtl-fix"><span class="num">5</span> حزمة إصلاح الواجهة ودعم الاتجاه من اليمين لليسار (RTL)</h2>
+
+<h3><span class="num">5.1</span> تحديد نطاق استعلام الأحداث وحفظها محلياً</h3>
+<p>في <code>platform/public/js/chain.js</code>، يتم حصر الاستعلام بآخر 2000 كتلة لضمان عدم رفض الاستعلام على شبكة Sepolia أو عُقد Infura/Alchemy:</p>
+
+<pre class="code"><code><span class="tk-kw">const</span> to = latest.number;
+<span class="tk-kw">const</span> from = Math.max(0, to - 2000); <span class="tk-com">// استعلام آمن بنطاق محدود</span>
+
+<span class="tk-kw">const</span> [claimsRaw, rewardsRaw, mintsRaw] = <span class="tk-kw">await</span> Promise.all([
+  ptc.queryFilter(ptc.filters.FaucetClaimed(), from, to),
+  ptc.queryFilter(ptc.filters.StudentRewarded(), from, to),
+  sn.queryFilter(sn.filters.NodeMinted(), from, to)
+]);</code></pre>
+
+<h3><span class="num">5.2</span> كود تبديل اللغة ودعم RTL في واجهة الويب</h3>
+<p><b>1. إضافة زر التبديل في الشريط العلوي (HTML):</b></p>
+<pre class="code"><code>&lt;div class="lang-switch"&gt;
+  &lt;button id="btn-lang" class="btn small secondary"&gt;🌐 العربية / English&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+
+<p><b>2. سكريبت التحكم باللغة والاتجاه (JS):</b></p>
+<pre class="code"><code><span class="tk-kw">const</span> currentLang = localStorage.getItem(<span class="tk-str">"pref_lang"</span>) || <span class="tk-str">"en"</span>;
+document.documentElement.dir = currentLang === <span class="tk-str">"ar"</span> ? <span class="tk-str">"rtl"</span> : <span class="tk-str">"ltr"</span>;
+document.documentElement.lang = currentLang;
+
+document.getElementById(<span class="tk-str">"btn-lang"</span>)?.addEventListener(<span class="tk-str">"click"</span>, () =&gt; {
+  <span class="tk-kw">const</span> next = document.documentElement.dir === <span class="tk-str">"rtl"</span> ? <span class="tk-str">"en"</span> : <span class="tk-str">"ar"</span>;
+  localStorage.setItem(<span class="tk-str">"pref_lang"</span>, next);
+  location.reload();
+});</code></pre>
+
+<p><b>3. قواعد التنسيق العكسي في <code>css/app.css</code>:</b></p>
+<pre class="code"><code><span class="tk-com">/* قواعد الاتجاه المعكوس للغة العربية */</span>
+[dir=<span class="tk-str">"rtl"</span>] body {
+  font-family: <span class="tk-str">"Noto Kufi Arabic"</span>, <span class="tk-str">"Inter"</span>, <span class="tk-str">"Segoe UI"</span>, Tahoma, sans-serif;
+  text-align: right;
+}
+[dir=<span class="tk-str">"rtl"</span>] .sidebar {
+  right: 0; left: auto;
+  border-left: 1px solid var(--line); border-right: none;
+}
+[dir=<span class="tk-str">"rtl"</span>] .main {
+  margin-right: var(--sidebar-w); margin-left: 0;
+}
+[dir=<span class="tk-str">"rtl"</span>] .topbar-right {
+  margin-right: auto; margin-left: 0;
+}
+[dir=<span class="tk-str">"rtl"</span>] .card-head {
+  flex-direction: row-reverse;
+}</code></pre>
+
+<!-- ===================================================================== 6 -->
+<h2 id="testing-checklist"><span class="num">6</span> خطة التحقق والاختبار (Verification Checklist)</h2>
+
+<p>لضمان نجاح التعديلات، تم تحديد سيناريوهات الاختبار الآلي التالية لتنفيذها داخل مجلد <code>tests/</code>:</p>
+
+<div class="step-card">
+  <h4>1. اختبار صد السك العشوائي (Arbitrary Mint Test)</h4>
+  <p>محاولة استدعاء <code>mintWithSignature</code> بتوقيع مزور أو برابط لم يوقعه أوراكل الجامعة والتحقق من ارتداد المعاملة بخطأ <code>InvalidSignature</code>.</p>
+</div>
+
+<div class="step-card">
+  <h4>2. اختبار حظر نقل الشارة (Soulbound SBT Test)</h4>
+  <p>قيام الطالب أليس بمحاولة نقل شارتها إلى الطالب بوب عبر <code>transferFrom</code> والتحقق من ارتداد المعاملة بخطأ <code>SoulboundToken</code>.</p>
+</div>
+
+<div class="step-card">
+  <h4>3. اختبار صد هجوم استنزاف الصنبور (Sybil Resistance Test)</h4>
+  <p>محاولة سحب العملات من عنوان جديد غير مدرج في القائمة البيضاء والتحقق من ارتداد الدالة برفض الطلب.</p>
+</div>
+
+<!-- ===================================================================== 7 -->
+<h2 id="conclusion"><span class="num">7</span> الخاتمة</h2>
+
+<p>يضع هذا الدليل بين أيديكم <b>الحلول الهندسية الشاملة والمكتملة كوداً ومعمارية</b> لكل مشكلة تم رصدها في منظومة <b>PortunusCOIN × SentientNodes</b>. بتطبيق هذه الحلول، تتحول المنظومة من نموذج تجريبي إلى منصة مكافآت أكاديمية ذات معايير أمان بنكية (Bank-grade Security)، وقابلة للنشر المستقر على شبكات البلوكشين العامة بكفاءة واقتدار.</p>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "network": "polygon-amoy",
+  "chainId": 80002,
+  "rpcUrl": "https://polygon-amoy-bor-rpc.publicnode.com",
+  "currency": "POL",
+  "explorer": "https://amoy.polygonscan.com/",
+  "contracts": {
+    "PortunusCoin": "",
+    "SentientNodes": ""
+  }
+}

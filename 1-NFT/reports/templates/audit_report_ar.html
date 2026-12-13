@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تقرير التدقيق الفني والأمني الشامل — PortunusCOIN × SentientNodes</title>
+<link rel="stylesheet" href="../templates/fonts.css">
+<link rel="stylesheet" href="../templates/report.css">
+<style>
+  .badge-crit { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 8pt; border: 1px solid #f87171; }
+  .badge-high { background: #ffedd5; color: #9a3412; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 8pt; border: 1px solid #fb923c; }
+  .badge-med { background: #fef9c3; color: #854d0e; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 8pt; border: 1px solid #facc15; }
+  .badge-low { background: #e0f2fe; color: #075985; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 8pt; border: 1px solid #38bdf8; }
+  .arch-diagram {
+    background: #0f172a; color: #f8fafc; border-radius: 8px; padding: 14px 18px; margin: 12px 0 16px;
+    font-family: var(--font-head); font-size: 9pt; line-height: 1.6; border: 1px solid #334155;
+  }
+  .arch-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
+  .arch-box {
+    background: #1e293b; border: 1px solid #475569; border-radius: 6px; padding: 8px 12px; flex: 1; text-align: center;
+  }
+  .arch-box.alert { border-color: #ef4444; background: #2a1215; }
+  .arch-box.warning { border-color: #f59e0b; background: #291e0a; }
+  .arch-box.safe { border-color: #10b981; background: #062b1b; }
+  .arch-box b { display: block; color: #38bdf8; font-size: 9.5pt; }
+  .arch-box.alert b { color: #f87171; }
+  .arch-box.warning b { color: #fbbf24; }
+  .arch-box.safe b { color: #34d399; }
+  .arch-arrow { color: #94a3b8; font-size: 14pt; font-weight: bold; }
+  .page-break { break-before: page; }
+</style>
+</head>
+<body>
+
+<!--COVER-->
+<section class="cover">
+  <div class="inst"><b>{{cfg.university}}</b><br>{{cfg.faculty}}<br>{{cfg.program}}</div>
+  <div class="kicker">تقرير فحص وتدقيق أمني ومعماري · Security & Architectural Audit Report</div>
+  <h1 dir="ltr" style="text-align:right">PortunusCOIN × SentientNodes</h1>
+  <div class="sub">تقرير التدقيق الفني والأمني الشامل لمنظومة مكافآت البلوكشين والذكاء الاصطناعي:<br>فحص وتحليل الثغرات البرمجية في العقود الذكية، وخط إنتاج الذكاء الاصطناعي، وخادم المنصة، مع خارطة طريق للمعالجة والتطوير.</div>
+  <div class="nfts">
+    <img src="../../ai-pipeline/output/images/node-1-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-2-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-3-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-4-level-1.jpg" alt="">
+    <img src="../../ai-pipeline/output/images/node-1-level-2.jpg" alt="">
+  </div>
+  <div class="tags" dir="ltr">
+    <span>Security Audit</span>
+    <span>Solidity 0.8.34</span>
+    <span>EIP-712 Signed Minting</span>
+    <span>Soulbound Tokens (SBT)</span>
+    <span>Sybil Resistance</span>
+    <span>SD-Turbo Optimization</span>
+    <span>Ganache & Sepolia Readiness</span>
+  </div>
+  <div class="meta">
+    <span class="k">إعداد</span><span class="v">{{cfg.student_name}}</span>
+    <span class="k">إشراف</span><span class="v">{{cfg.supervisor}}</span>
+    <span class="k">المادة</span><span class="v">{{cfg.module}}</span>
+    <span class="k">السنة الجامعية</span><span class="v">{{cfg.academic_year}}</span>
+    <span class="k">التاريخ</span><span class="v">{{cfg.date}}</span>
+  </div>
+</section>
+<!--/COVER-->
+
+<h2 id="exec" class="no-toc"><span class="num">1</span> الملخص التنفيذي ونطاق الفحص</h2>
+
+<p>يهدف هذا التقرير إلى تقديم <b>تدقيق فني ومعماري وأمني شامل (End-to-End Audit)</b> لمنظومة <b>PortunusCOIN × SentientNodes</b>، وهي منصة مكافآت جامعية قائمة على تقنية سلسلة الكتل (البلوكشين) والذكاء الاصطناعي التوليدي. يحصل الطلاب على عملة ERC-20 تُدعى <code>PortunusCOIN (PTC)</code> لاستخدامها في سك شارات تفوق رقمية ERC-721 تُدعى <code>SentientNodes (SNODE)</code> تُنتج رسوماتها بنموذج <code>Stable Diffusion Turbo</code> وتُعنون بياناتها الوصفية عبر شبكة <code>IPFS</code>.</p>
+
+<p>أظهر الفحص الدقيق والعميق لجميع طبقات المنظومة أن البناء الحالي يمثل <b>نموذجاً تعليمياً متماسكاً وناجحاً محلياً على Ganache</b>، إلا أنه يحتوي على <b>ثغرات أمنية حرجة، ونقاط ضعف في تكامل الذكاء الاصطناعي، وقيود توسع واضحة</b> تحول دون استخدامه في بيئة إنتاجية حقيقية أو على شبكات اختبار عامة (مثل Sepolia) دون معالجة وإصلاح.</p>
+
+<div class="stat-row">
+  <div class="stat"><div class="v">9</div><div class="l">مواضع خلل تم تدقيقها</div></div>
+  <div class="stat"><div class="v" style="color:var(--bad)">1 حرج</div><div class="l">ثغرة سك حر دون توقيع</div></div>
+  <div class="stat"><div class="v" style="color:var(--gold)">4 عالية</div><div class="l">مخاطر سيبيل وتزامن وأداء</div></div>
+  <div class="stat"><div class="v" style="color:var(--ok)">100%</div><div class="l">توصيات معالجة بكود كامل</div></div>
+</div>
+
+<div class="note">
+  <span class="callout-title">نطاق الفحص والمراجعة (Audit Scope):</span>
+  <p>شمل الفحص أربعة محاور مترابطة: (1) العقود الذكية <code>PortunusCoin.sol</code> و <code>SentientNodes.sol</code>، (2) خط معالجة الذكاء الاصطناعي <code>generate_nft.py</code> وعنونة IPFS، (3) خادم المنصة الخلفي <code>server.js</code> ونقاط نهاية RPC و AI API، (4) واجهة الويب التفاعلية <code>chain.js</code> ودعم اللغة والاتجاه.</p>
+</div>
+
+<!-- ===================================================================== 2 -->
+<h2 id="matrix"><span class="num">2</span> مصفوفة تقييم المخاطر وتصنيفها</h2>
+
+<p>يلخص الجدول التالي جميع الثغرات ونقاط الضعف التي تم رصدها، مرتبة بحسب درجة الخطورة وتأثيرها على سلامة المنظومة واستقرارها:</p>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:11%">المعرّف</th>
+      <th style="width:26%">المشكلة ونقطة الضعف</th>
+      <th style="width:19%">المكون البرمجي</th>
+      <th style="width:14%">مستوى الخطورة</th>
+      <th style="width:30%">الأثر والنتيجة التشغيلية</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>SEC-01</b></td>
+      <td>سك حر دون توقيع أو إثبات</td>
+      <td><code>SentientNodes.sol</code></td>
+      <td><span class="badge-crit">حرج (Critical)</span></td>
+      <td>تزوير الشارات الأكاديمية وسك أي رابط خارجي عشوائي</td>
+    </tr>
+    <tr>
+      <td><b>SEC-02</b></td>
+      <td>استباق المعاملات وسرقة الشارات</td>
+      <td><code>SentientNodes.sol</code></td>
+      <td><span class="badge-high">عالي (High)</span></td>
+      <td>سرقة روابط الـ IPFS المكشوفة في حوض المعاملات</td>
+    </tr>
+    <tr>
+      <td><b>SEC-03</b></td>
+      <td>هجمات السيبيل على الصنبور</td>
+      <td><code>PortunusCoin.sol</code></td>
+      <td><span class="badge-high">عالي (High)</span></td>
+      <td>استنزاف كامل احتياطي الـ 500,000 PTC بعناوين وهمية</td>
+    </tr>
+    <tr>
+      <td><b>SYNC-01</b></td>
+      <td>تضارب رقم الشارة التوليدي مع السلسلة</td>
+      <td><code>generate_nft.py</code></td>
+      <td><span class="badge-high">عالي (High)</span></td>
+      <td>اختلاف رقم الشارة المطبوع في الصورة عن رقم الرمز المسكوك</td>
+    </tr>
+    <tr>
+      <td><b>DOS-01</b></td>
+      <td>حجب الخدمة واستهلاك المعالج</td>
+      <td><code>server.js</code></td>
+      <td><span class="badge-high">عالي (High)</span></td>
+      <td>شل خادم المنصة لعدة ساعات بطلبات رسم متتالية</td>
+    </tr>
+    <tr>
+      <td><b>SEC-04</b></td>
+      <td>بروكسي RPC مفتوح دون تصفية</td>
+      <td><code>server.js</code></td>
+      <td><span class="badge-med">متوسط (Med)</span></td>
+      <td>تسريب أوامر التحكم الإدارية في شبكة Ganache</td>
+    </tr>
+    <tr>
+      <td><b>ARC-01</b></td>
+      <td>قابلية بيع ونقل الشارات الأكاديمية</td>
+      <td><code>SentientNodes.sol</code></td>
+      <td><span class="badge-med">متوسط (Med)</span></td>
+      <td>فقدان الشارة لصفتها الأكاديمية التوثيقية كرمز Soulbound</td>
+    </tr>
+    <tr>
+      <td><b>SCL-01</b></td>
+      <td>استعلامات الأحداث من الكتلة 0</td>
+      <td><code>chain.js</code></td>
+      <td><span class="badge-med">متوسط (Med)</span></td>
+      <td>فشل وانهيار الواجهة فور محاولة النشر على شبكة Sepolia</td>
+    </tr>
+    <tr>
+      <td><b>UX-01</b></td>
+      <td>غياب دعم اللغة العربية والاتجاه (RTL)</td>
+      <td><code>Frontend UI</code></td>
+      <td><span class="badge-low">منخفض (Low)</span></td>
+      <td>تعارض الواجهة مع تقرير المشروع الأكاديمي المكتوب بالعربية</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ===================================================================== 3 -->
+<h2 id="contracts"><span class="num">3</span> التدقيق الأمني المفصل للعقود الذكية</h2>
+
+<h3><span class="num">3.1</span> الثغرة الحرجة: إمكانية السك العشوائي (Arbitrary Metadata Minting)</h3>
+<p>في عقد <code>SentientNodes.sol</code>، تم تنفيذ دالة السك بالشكل التالي:</p>
+
+<pre class="code" style="counter-reset: ln 108"><code><span class="tk-kw">function</span> <span class="tk-ty">mint</span>(<span class="tk-ty">string</span> <span class="tk-kw">calldata</span> metadataURI) <span class="tk-kw">external</span> nonReentrant <span class="tk-kw">returns</span> (<span class="tk-ty">uint256</span> tokenId) {
+    tokenId = _nextTokenId;
+    <span class="tk-kw">if</span> (tokenId &gt; MAX_SUPPLY) <span class="tk-kw">revert</span> MaxSupplyReached();
+    <span class="tk-kw">if</span> (!_isIpfsURI(metadataURI)) <span class="tk-kw">revert</span> InvalidMetadataURI();
+
+    _nextTokenId = tokenId + 1;
+    paymentToken.safeTransferFrom(<span class="tk-kw">msg.sender</span>, treasury, mintPrice);
+
+    _safeMint(<span class="tk-kw">msg.sender</span>, tokenId);
+    _setTokenURI(tokenId, metadataURI);
+    <span class="tk-kw">emit</span> NodeMinted(<span class="tk-kw">msg.sender</span>, tokenId, metadataURI, mintPrice);
+}</code></pre>
+
+<p><b>تحليل مكمن الخطر:</b> لا يوجد في الدالة أي تحقق من مصدر الرابط. طالما دفع المستخدم 50 PTC وكان النص يبدأ بـ <code>ipfs://</code>، يقبل العقد الرابط ويسك الرمز فوراً. يستطيع أي مستخدم استدعاء الدالة مباشرة من Remix أو سكريبت خارجي ممرراً رابطاً لبيانات وصفية من صنعه يدعي فيها الحصول على المركز الأول في الدفعة وبندرة أسطورية (Legendary)، دون أن يمر عبر خط توليد الذكاء الاصطناعي أو يحصل على موافقة الجامعة.</p>
+
+<div class="warn">
+  <span class="callout-title">خطر استباق المعاملات (Front-Running / Badge Theft):</span>
+  <p>عندما يُنهي الطالب توليد صورة عبر المنصة، تظهر الصورة في قائمة الشارات المتاحة للسك مع رابطها العام. إذا أرسل الطالب معاملة السك إلى الشبكة، يستطيع أي متطفل مراقبة حوض المعاملات (Mempool) ونسخ رابط الطالب وإرسال معاملة سك بنفس الرابط مع دفع عمولة غاز أعلى، فيتم سك شارة الطالب للمهاجم قبله.</p>
+</div>
+
+<h3><span class="num">3.2</span> هجمات السيبيل (Sybil Attack) وتفريغ الصنبور الاحتياطي</h3>
+<p>في عقد <code>PortunusCoin.sol</code>، تنص دالة الصنبور على:</p>
+
+<pre class="code" style="counter-reset: ln 79"><code><span class="tk-kw">function</span> <span class="tk-ty">claimFaucet</span>() <span class="tk-kw">external</span> {
+    <span class="tk-ty">uint256</span> nextClaim = lastClaimAt[<span class="tk-kw">msg.sender</span>] + faucetCooldown;
+    <span class="tk-kw">if</span> (block.timestamp &lt; nextClaim) <span class="tk-kw">revert</span> FaucetCooldownActive(nextClaim);
+
+    <span class="tk-ty">uint256</span> available = balanceOf(<span class="tk-ty">address</span>(<span class="tk-kw">this</span>));
+    <span class="tk-kw">if</span> (available &lt; faucetAmount) <span class="tk-kw">revert</span> InsufficientReserve(available, faucetAmount);
+
+    lastClaimAt[<span class="tk-kw">msg.sender</span>] = block.timestamp;
+    _transfer(<span class="tk-ty">address</span>(<span class="tk-kw">this</span>), <span class="tk-kw">msg.sender</span>, faucetAmount);
+    <span class="tk-kw">emit</span> FaucetClaimed(<span class="tk-kw">msg.sender</span>, faucetAmount);
+}</code></pre>
+
+<p><b>تحليل مكمن الخطر:</b> تقييد الصنبور بـ 24 ساعة يتم عبر خريطة <code>lastClaimAt[msg.sender]</code>. في شبكات البلوكشين، توليد العناوين الجديدة مجاني ولا يتطلب أي إثبات هوية. يستطيع أي مهاجم استخدام سكريبت بسيط لتوليد 5,000 عنوان محفظة وسحب 100 PTC من كل منها، مما يؤدي لاستنزاف كامل احتياطي الصنبور (500,000 PTC) خلال بضع دقائق.</p>
+
+<p><b>تأثير مضاعف:</b> نظراً لأن دالة مكافآت التفوق <code>rewardStudent</code> تسحب أيضاً من نفس رصيد العقد <code>balanceOf(address(this))</code>، فإن استنزاف الصنبور يؤدي مباشرة إلى حرمان إدارة الجامعة من مكافأة الطلاب المتميزين، حيث ترتد معاملات المكافأة بخطأ <code>InsufficientReserve</code>.</p>
+
+<h3><span class="num">3.3</span> شارات التفوق قابلة للتحويل والبيع (ليست Soulbound)</h3>
+<p>ترث شارات <code>SentientNodes</code> معيار ERC-721 القياسي دون تقييد دوال النقل، مما يتيح لأي طالب نقل شارة استحقاقه أو بيعها لطالب آخر على منصات التداول. الشارات الجامعية تعبر عن إنجاز شخصي وثائقي، وينبغي هندسياً أن تكون رموزاً غير قابلة للنقل (Soulbound Tokens - SBT) ترتبط بعنوان محفظة الطالب الأكاديمية طوال مسيرته الجامعية.</p>
+
+<!-- ===================================================================== 4 -->
+<h2 id="ai-pipeline"><span class="num">4</span> تدقيق خط الذكاء الاصطناعي والتخزين اللامركزي</h2>
+
+<h3><span class="num">4.1</span> مشكلة تضارب رقم الشارة التوليدي (Token ID Desynchronization)</h3>
+<p>يطلب سكريبت <code>generate_nft.py</code> تمرير معامل <code>--token-id</code> مسبقاً، ويقوم بدمجه في البيانات الوصفية كقيمة نصية ثابتة:</p>
+<pre class="code"><code>"name": f"SentientNode #{args.token_id} - {args.name}"</code></pre>
+<p>في المقابل، فإن العقد الذكي يسند معرّف الرمز بناءً على تسلسل المعاملات الواصلة لكتل البلوكشين (<code>_nextTokenId++</code>). عند وجود أكثر من طالب في نفس الوقت، إذا ولّد الطالب الأول عملاً للشارة #6، ثم سك طالب آخر شارة قبله، فإن شارة الطالب الأول ستأخذ الرقم #7 على السلسلة، في حين أن صورتها ومستندها الوصفي على IPFS سيظلان يحملان العنوان <code>SentientNode #6</code> إلى الأبد.</p>
+
+<h3><span class="num">4.2</span> حاجز الـ 256 كيلوبايت لروابط الـ Raw Block</h3>
+<p>تستخدم دالة التشفير <code>ipfs_cid_v1</code> الحساب المباشر لكتل IPFS الخام (Raw Block multihash):</p>
+<pre class="code"><code><span class="tk-kw">if</span> len(data) &gt; 262_144:
+    <span class="tk-kw">raise</span> ValueError("file &gt; 256 KiB would be chunked into a UnixFS DAG; keep images smaller")</code></pre>
+<p>يتم حفظ الصور المولدة بصيغة JPEG بجودة 92% وبدقة 512×512. في الصور المعقدة بصرياً (إضاءة نيون كثيفة، تفاصيل هندسية دقيقة)، يتجاوز حجم الملف 256 كيلوبايت بسهولة، مما يؤدي إما لانهيار عملية التوليد بخطأ <code>ValueError</code> أو لتجاهل الخادم للملف وظهور خطأ 404 عند عرضه.</p>
+
+<h3><span class="num">4.3</span> العبء الزائد لإعادة تحميل النموذج (Reloading Overhead)</h3>
+<p>استدعاء سكريبت البايثون كعملية مستقلة <code>child_process.spawn</code> عند كل طلب يجبر النظام على استيراد مكتبات <code>PyTorch</code> و <code>Diffusers</code> وقراءة ملفات النموذج من القرص الصلب في كل مرة. يتسبب ذلك في هدر 15–20 ثانية إضافية لكل شارة قبل بدء الرسم، فضلاً عن استنزاف الذاكرة العشوائية.</p>
+
+<!-- ===================================================================== 5 -->
+<h2 id="backend-frontend"><span class="num">5</span> تدقيق خادم المنصة وواجهة المستخدم</h2>
+
+<h3><span class="num">5.1</span> ثغرة بروكسي RPC وانعدام حماية حجب الخدمة (DoS)</h3>
+<p>المسار <code>POST /rpc</code> في خادم Node.js يمرر كل ما يستقبله إلى عقدة Ganache دون فحص. يتيح ذلك لأي عميل إرسال استدعاءات تحكم في حالة الشبكة (مثل <code>evm_revert</code>). بالإضافة إلى ذلك، فإن مسار توليد الصور <code>POST /api/ai/generate</code> مفتوح دون قيود لمعدل الطلبات (Rate Limiting)؛ نظراً لأن توليد الرسمة بالمعالج يستغرق حوالي 85 ثانية، فإن إرسال 15 طلباً متتالياً يشل الخادم ويجمد موارد الجهاز بالكامل.</p>
+
+<h3><span class="num">5.2</span> استعلامات الأحداث غير المقيدة ومشاكل التوسع</h3>
+<p>في ملف <code>chain.js</code>، يتم استدعاء الأحداث بالكامل من الكتلة 0:</p>
+<pre class="code"><code>ptc.queryFilter(ptc.filters.FaucetClaimed(), 0, to)</code></pre>
+<p>هذا النمط يعمل في بيئة Ganache المحلية لقصر عمر السلسلة. لكن عند الانتقال لشبكة عامة مثل Sepolia أو إيثريوم الرئيسية، تفرض بوابات RPC مثل Infura و Alchemy حداً أقصى لنطاق الكتل (غالباً 2,000 إلى 10,000 كتلة)، مما يؤدي لتعطل استعلامات الواجهة وظهور خطأ <code>block range exceeds limit</code> فوراً.</p>
+
+<h3><span class="num">5.3</span> غياب دعم اللغة العربية والاتجاه من اليمين لليسار (RTL)</h3>
+<p>على الرغم من إعداد تقرير كامل باللغة العربية، فإن واجهة المنصة بالكامل مصممة باللغة الإنجليزية واتجاه LTR. تفتقر المنصة لزر تبديل اللغة، وتتطلب تعديل هيكلية الـ CSS لدعم الاتجاه الطبيعي للنصوص والقوائم العربية.</p>
+
+<!-- ===================================================================== 6 -->
+<h2 id="roadmap"><span class="num">6</span> خارطة طريق المعالجة والتوصيات البرمجية</h2>
+
+<p>لتأهيل المنظومة للنشر الحقيقي والإنتاجي، نوصي بتطبيق التعديلات البرمجية التالية:</p>
+
+<h3><span class="num">6.1</span> حماية السك بتوقيع أوراكل مشفر (EIP-712 Signed Minting)</h3>
+<p>تعديل عقد <code>SentientNodes.sol</code> لرفض أي معاملة سك ما لم تتضمن توقيعاً رقمياً صادراً من المحفظة المعتمدة لأوراكل الجامعة، يربط بين عنوان الطالب المستحق، ورابط الـ IPFS، وتاريخ انتهاء الصلاحية:</p>
+
+<pre class="code"><code><span class="tk-com">// Solidity: نمط السك المشفر EIP-712</span>
+<span class="tk-kw">bytes32</span> <span class="tk-kw">public constant</span> MINT_TYPEHASH = 
+    keccak256(<span class="tk-str">"MintBadge(address student,string metadataURI,uint256 nonce,uint256 deadline)"</span>);
+
+<span class="tk-kw">function</span> <span class="tk-ty">mintWithSignature</span>(
+    <span class="tk-ty">string</span> <span class="tk-kw">calldata</span> metadataURI,
+    <span class="tk-ty">uint256</span> deadline,
+    <span class="tk-ty">bytes</span> <span class="tk-kw">calldata</span> signature
+) <span class="tk-kw">external</span> nonReentrant <span class="tk-kw">returns</span> (<span class="tk-ty">uint256</span> tokenId) {
+    <span class="tk-kw">if</span> (block.timestamp &gt; deadline) <span class="tk-kw">revert</span> SignatureExpired();
+    
+    <span class="tk-ty">bytes32</span> structHash = keccak256(abi.encode(
+        MINT_TYPEHASH, <span class="tk-kw">msg.sender</span>, keccak256(bytes(metadataURI)), nonces[<span class="tk-kw">msg.sender</span>]++, deadline
+    ));
+    <span class="tk-ty">bytes32</span> hash = _hashTypedDataV4(structHash);
+    <span class="tk-ty">address</span> signer = ECDSA.recover(hash, signature);
+    <span class="tk-kw">if</span> (signer != aiOracle) <span class="tk-kw">revert</span> UnauthorizedOracle();
+
+    <span class="tk-com">// إتمام السك بعد التحقق الصارم</span>
+    tokenId = _nextTokenId++;
+    paymentToken.safeTransferFrom(<span class="tk-kw">msg.sender</span>, treasury, mintPrice);
+    _safeMint(<span class="tk-kw">msg.sender</span>, tokenId);
+    _setTokenURI(tokenId, metadataURI);
+    <span class="tk-kw">emit</span> NodeMinted(<span class="tk-kw">msg.sender</span>, tokenId, metadataURI, mintPrice);
+}</code></pre>
+
+<h3><span class="num">6.2</span> جعل الشارات غير قابلة للنقل (Soulbound Implementation)</h3>
+<p>في معيار OpenZeppelin Contracts v5، يتم تقييد النقل عبر تجاوز الدالة الداخلية <code>_update</code>:</p>
+
+<pre class="code"><code><span class="tk-kw">function</span> <span class="tk-ty">_update</span>(<span class="tk-ty">address</span> to, <span class="tk-ty">uint256</span> tokenId, <span class="tk-ty">address</span> auth) 
+    <span class="tk-kw">internal</span> <span class="tk-kw">override</span> <span class="tk-kw">returns</span> (<span class="tk-ty">address</span>) 
+{
+    <span class="tk-ty">address</span> from = _ownerOf(tokenId);
+    <span class="tk-com">// السماح فقط بالسك الأولي (من العنوان صفر)، وحظر النقل بين الطلاب</span>
+    <span class="tk-kw">if</span> (from != <span class="tk-ty">address</span>(0) &amp;&amp; to != <span class="tk-ty">address</span>(0)) {
+        <span class="tk-kw">revert</span>(<span class="tk-str">"SentientNodes: Academic badges are soulbound and non-transferable"</span>);
+    }
+    <span class="tk-kw">return</span> <span class="tk-kw">super</span>._update(to, tokenId, auth);
+}</code></pre>
+
+<h3><span class="num">6.3</span> تحويل خط الذكاء الاصطناعي إلى خدمة خلفية دائمة (FastAPI Daemon)</h3>
+<p>بدلاً من استدعاء مفسر بايثون من الصفر في كل مرة، يُشغل سكريبت الذكاء الاصطناعي كخدمة مصغرة دائمة (Microservice) تحتفظ بأوزان النموذج داخل الذاكرة وتستقبل طلبات التوليد عبر REST API فوري، مما يوفر 20 ثانية لكل شارة ويسمح بإدارة طوابير التوليد بأمان.</p>
+
+<!-- ===================================================================== 7 -->
+<h2 id="update"><span class="num">7</span> تحديث مراجعة التنفيذ الحالي</h2>
+
+<p>أُجريت مراجعة إضافية مباشرة لنسخة الكود الموجودة في المشروع بعد إعداد النتائج السابقة. يوضح هذا القسم الفرق بين الملاحظات التاريخية وبين ما هو مطبق فعلياً في النسخة الحالية، حتى لا يُفهم التقرير على أنه وصف لحالة قديمة.</p>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:17%">المحور</th>
+      <th style="width:27%">الحالة الحالية</th>
+      <th style="width:26%">نقطة القوة</th>
+      <th style="width:30%">العمل المتبقي</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>سلامة السك</b></td>
+      <td><span class="badge-crit">حرج</span> تقبل <code>mint()</code> أي URI يبدأ بـ <code>ipfs://</code> بعد دفع السعر.</td>
+      <td>استخدام <code>SafeERC20</code> و<code>nonReentrant</code>، وفحص حد المعروض وصيغة URI.</td>
+      <td>فرض تفويض موقّع EIP-712 يربط الطالب والرابط والـ nonce وتاريخ الانتهاء، مع منع إعادة استخدام التفويض.</td>
+    </tr>
+    <tr>
+      <td><b>ملكية الشارة</b></td>
+      <td><span class="badge-low">تمت المعالجة</span> الدالة <code>_update</code> تمنع النقل بين العناوين.</td>
+      <td>الشارات أصبحت Soulbound، وهو ملائم لشهادات وإنجازات الطلبة.</td>
+      <td>توثيق سياسة الإلغاء أو الاسترداد بوضوح إن احتاجت الإدارة إلى معالجة فقدان المحفظة.</td>
+    </tr>
+    <tr>
+      <td><b>الصنبور والاحتياطي</b></td>
+      <td><span class="badge-high">عالٍ</span> المهلة مرتبطة بالمحفظة فقط، والصنبور والمكافآت يشتركان في الرصيد نفسه.</td>
+      <td>الإمداد ثابت، وهناك تحقق من الرصيد وحدود إعدادات الصنبور.</td>
+      <td>ربط المطالبات بقائمة طلاب موثقة أو Merkle proof، وفصل ميزانية الصنبور عن ميزانية مكافآت الاستحقاق.</td>
+    </tr>
+    <tr>
+      <td><b>خادم المنصة</b></td>
+      <td><span class="badge-med">متوسط</span> إضافة أسماء الطلبة عبر <code>POST /api/people</code> لا تتطلب مصادقة إدارية.</td>
+      <td>الخادم يستمع محلياً فقط، وبروكسي RPC يستخدم قائمة بيضاء للطرق، ومسار التوليد يملك طابوراً وحداً زمنياً لكل عميل.</td>
+      <td>إضافة مصادقة وصلاحيات للإدارة، وتخزين دائم مع سجل تدقيق، ووضع حماية أمامية عند النشر خارج الجهاز المحلي.</td>
+    </tr>
+    <tr>
+      <td><b>الذكاء الاصطناعي وIPFS</b></td>
+      <td><span class="badge-high">عالٍ</span> رقم الرمز يدخل قبل نجاح معاملة السك، كما يعاد تحميل النموذج لكل طلب.</td>
+      <td>تسجل البيانات الوصفية مصدر الصورة والبذرة والإعدادات، وضغط JPEG تكيفي يقلل احتمال تجاوز حد 256 KiB.</td>
+      <td>إسناد الرقم بعد تأكيد السك، وتشغيل النموذج كخدمة دائمة، واستخدام عميل IPFS/UnixFS حقيقي للملفات الكبيرة.</td>
+    </tr>
+    <tr>
+      <td><b>الواجهة والتوسع</b></td>
+      <td><span class="badge-low">محسّن</span> نطاق قراءة الأحداث أصبح مقتصراً على آخر 2000 كتلة، وتوجد واجهة RTL وتبديل للغة.</td>
+      <td>تقل مخاطر فشل طلبات RPC على الشبكات العامة، وتحسنت قابلية الاستخدام العربية.</td>
+      <td>اعتماد فهرس أحداث أو قاعدة بيانات عند تجاوز حجم الشبكة العامة للنطاق المتاح، وإكمال تعريب كل النصوص والرسائل.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <span class="callout-title">نقاط القوة المؤكدة في نسخة الكود الحالية:</span>
+  <p>العقود مبنية على OpenZeppelin بإصدارات محددة، العرض الكلي لعملة PTC ثابت، السك محمي من إعادة الدخول، المدفوعات تستخدم <code>SafeERC20</code>، أحداث المكافآت والتغييرات الإدارية تسهل التتبع، وبيانات الأعمال الفنية تسجل خصائص التوليد ومصدرها. كما توجد اختبارات آلية واختبار عملي لمحاولة إعادة الدخول.</p>
+</div>
+
+<div class="warn">
+  <span class="callout-title">حكم الجاهزية:</span>
+  <p>المنظومة مناسبة كنموذج أولي تعليمي وتشغيل محلي على Ganache. لا ينبغي استخدامها لإصدار شهادات أو مكافآت جامعية حقيقية أو نشرها على شبكة عامة قبل معالجة تفويض السك، وأهلية الطالب، ومصادقة الإدارة، وخدمة توليد الصور والتخزين الفعلي على IPFS.</p>
+</div>
+
+<!-- ===================================================================== 8 -->
+<h2 id="conclusion"><span class="num">8</span> الخاتمة والتوصيات الختامية</h2>
+
+<p>أثبت مشروع <b>PortunusCOIN × SentientNodes</b> كفاءة ملحوظة كنموذج أولي متكامل يربط بين الذكاء الاصطناعي التوليدي وسلسلة الكتل في بيئة أكاديمية. النسخة الحالية عالجت بالفعل قابلية نقل الشارات، وتصفية RPC، وتقييد نطاق الأحداث، ودعم RTL. تبقى الأولوية لتفويض السك المشفر، والتحقق من أهلية الطالب، وفصل الاحتياطيات، ومصادقة الإدارة، وتحويل خط الذكاء الاصطناعي إلى خدمة دائمة قبل أي تشغيل عام.</p>
+
+</body>
+</html>

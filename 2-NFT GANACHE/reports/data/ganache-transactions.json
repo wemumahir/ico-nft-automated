@@ -1,0 +1,141 @@
+{
+  "rpc": "http://127.0.0.1:7545",
+  "chainId": 1337,
+  "accounts": [
+    "0xa406df4d2ea967470b358a1b2c09398a869cf23d",
+    "0x1e8aa3b569d5d6d33f680dfc4fce676dd561e369",
+    "0xab8fb1186f181fc092e5b945b27419a06ee0a345",
+    "0x641d4ab164d1410c3ea6b70172e1d64129ec3f41"
+  ],
+  "transactions": [
+    {
+      "block": 1,
+      "hash": "0x6fa1f42d356b91657086021482eb5b4758e9e67cb2a9825b05211b0ac625d47a",
+      "from": "University Admin",
+      "contract": "PortunusCoin",
+      "action": "deploy PortunusCoin",
+      "gasUsed": 936993,
+      "status": "success",
+      "address": "0x526B7Bf8Fe36d6e09573cD185F931f07CFa0BB12"
+    },
+    {
+      "block": 2,
+      "hash": "0x9ba6d5ffdea4bcce236a24576f770b27018670a34ebbe68b8b3032442d6caf7f",
+      "from": "University Admin",
+      "contract": "SentientNodes",
+      "action": "deploy SentientNodes",
+      "gasUsed": 1740011,
+      "status": "success",
+      "address": "0x1A4442D69244fd480c53c7db236A402FE5FE8141"
+    },
+    {
+      "block": 3,
+      "hash": "0xf55bad194048de0d931ed30c9338de67dad716983e31d2e10ed51399fb49727e",
+      "from": "Student Alice",
+      "contract": "PortunusCoin",
+      "action": "claimFaucet",
+      "gasUsed": 79211,
+      "status": "success"
+    },
+    {
+      "block": 4,
+      "hash": "0x794fd37a1f7763c30db66b0688ddc75b4744510a07990d26e7e1d1249890adb1",
+      "from": "Student Alice",
+      "contract": "PortunusCoin",
+      "action": "approve",
+      "gasUsed": 46450,
+      "status": "success"
+    },
+    {
+      "block": 5,
+      "hash": "0xaede926ac7e631f01c5c65b8892a5ca6d05691ca62ace7a606b04382998acaa9",
+      "from": "Student Alice",
+      "contract": "SentientNodes",
+      "action": "mint",
+      "gasUsed": 192693,
+      "status": "success"
+    },
+    {
+      "block": 6,
+      "hash": "0x53674e10bf0dd55f251877ebfa3bb8aecca57e7b7d19795ea3fc891a39552635",
+      "from": "Student Alice",
+      "contract": "PortunusCoin",
+      "action": "claimFaucet",
+      "gasUsed": 25742,
+      "status": "reverted"
+    },
+    {
+      "block": 7,
+      "hash": "0xb403a65cb4e9122ff2f4f3e80d5cd1c047203c5038d99bfa0cfc1ab81d6b95a2",
+      "from": "University Admin",
+      "contract": "PortunusCoin",
+      "action": "rewardStudent",
+      "gasUsed": 40169,
+      "status": "success"
+    },
+    {
+      "block": 8,
+      "hash": "0x58074c34ac82dc7a226126e1512c74ae628451dbd31dae85314b18d7f2a5c656",
+      "from": "University Admin",
+      "contract": "SentientNodes",
+      "action": "setAIOracle",
+      "gasUsed": 30133,
+      "status": "success"
+    },
+    {
+      "block": 9,
+      "hash": "0x49dfbe765cf2b526d3a5d9650063d1f54d2765812b1069ef7636c906605a9884",
+      "from": "AI Oracle",
+      "contract": "SentientNodes",
+      "action": "evolveNode",
+      "gasUsed": 49705,
+      "status": "success"
+    },
+    {
+      "block": 10,
+      "hash": "0x87c17af9e65ef259c712e3d582b386035a4bc43dedd3a58ccdb0c8e6781561e0",
+      "from": "Student Bob",
+      "contract": "PortunusCoin",
+      "action": "claimFaucet",
+      "gasUsed": 79211,
+      "status": "success"
+    },
+    {
+      "block": 11,
+      "hash": "0x1c8d5e5a892ac08757fa0e7c98e4b064b183c4f7f07eedce1762937426640372",
+      "from": "Student Bob",
+      "contract": "PortunusCoin",
+      "action": "approve",
+      "gasUsed": 46450,
+      "status": "success"
+    },
+    {
+      "block": 12,
+      "hash": "0xe449ea8fe12eb8a7e619956378fdf1433b1cb74254f44d01876a3ec4035f1dd1",
+      "from": "Student Bob",
+      "contract": "SentientNodes",
+      "action": "mint",
+      "gasUsed": 192693,
+      "status": "success"
+    },
+    {
+      "block": 13,
+      "hash": "0xa20bc8f79397a7da255d693a0df48caee73c2bf327d01e2bced4c9191ed31e02",
+      "from": "University Admin",
+      "contract": "ReentrantMinter",
+      "action": "deploy ReentrantMinter",
+      "gasUsed": 275162,
+      "status": "success",
+      "address": "0xbA9E2C6a153573bA30317551f5fF17c0945F8716"
+    },
+    {
+      "block": 14,
+      "hash": "0xa1b128adf02e9ab0d9c0e6b6d6c379b8374bdd2107a4c24e3edf3c9d651d2a1d",
+      "from": "University Admin",
+      "contract": "PortunusCoin",
+      "action": "transfer",
+      "gasUsed": 51632,
+      "status": "success"
+    }
+  ]
+}
